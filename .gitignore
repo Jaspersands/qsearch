@@ -12,9 +12,14 @@ tmp/
 .claude/
 formal/.lake/
 
-# Local only (owner decision 2026-11-09): unreviewed Rees paper drafts and full copies,
-# outreach drafts to named people, third-party paper texts and PDFs, and outputs over 10 MB.
-docs/papers/rees-hsp/
+# Local only (owner decision 2026-11-09, updated 2026-12-14 to publish the two Nov 13 Rees PDFs + README):
+# keep Rees TeX sources, emails, archive, build files, outreach drafts, third-party papers, and outputs over 10 MB local.
+docs/papers/rees-hsp/*
+!docs/papers/rees-hsp/README.md
+!docs/papers/rees-hsp/main.pdf
+!docs/papers/rees-hsp/core/
+docs/papers/rees-hsp/core/*
+!docs/papers/rees-hsp/core/main-core.pdf
 tests/tools/test_rees_paper_numbers.py
 docs/outreach/04-*
 docs/outreach/05-*
