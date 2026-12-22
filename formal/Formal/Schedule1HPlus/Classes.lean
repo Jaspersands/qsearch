@@ -86,7 +86,7 @@ def xiPow {D : ℕ} (i : ZMod D) : K := C.xi ^ i.val
 theorem xiPow_ne {D : ℕ} (i : ZMod D) : C.xiPow i ≠ 0 := pow_ne_zero _ C.xi_ne
 
 theorem cl_xiPow {D : ℕ} (hD : D ∣ N) (i : ZMod D) : C.cl D (C.xiPow i) = i := by
-  haveI := C.neZero_of_dvd hD
+  have := C.neZero_of_dvd hD
   rw [xiPow, C.cl_xi_pow hD, ZMod.natCast_zmod_val]
 
 theorem xiPow_zero {D : ℕ} : C.xiPow (0 : ZMod D) = 1 := by simp [xiPow]
@@ -155,12 +155,14 @@ theorem cl_eq_zero_iff_pow (C : ClassMap K N) {D h : ℕ} (hD : D ∣ N)
 noncomputable def dlog (g : K) (x : K) : ℕ :=
   open Classical in if h : ∃ k : ℕ, g ^ k = x then Nat.find h else 0
 
+omit [Fintype K] in
 theorem pow_dlog {g x : K} (h : ∃ k : ℕ, g ^ k = x) : g ^ dlog g x = x := by
   classical
   unfold dlog
   rw [dite_eq_left h]
   exact Nat.find_spec h
 
+omit [DecidableEq K] in
 /-- A generator of `Kˣ` reaches every nonzero element. -/
 theorem exists_pow_of_gen {g : Kˣ} (hg : ∀ x : Kˣ, x ∈ Subgroup.zpowers g) {x : K}
     (hx : x ≠ 0) : ∃ k : ℕ, (g : K) ^ k = x := by

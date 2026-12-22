@@ -35,6 +35,12 @@ either one without the owner's say-so: the disk is about 98% full.
 - In the owner's interactive shell, `gap` and `gp` are git aliases. Always
   use the full `$E/...` path.
 - GAP prints a harmless "#I ... package ... not present" line.
+- Do not trust dense `GF(P)` `echelonize()` on large matrices (found
+  2026-12-02, iteration 169's computation referee). On a 1500 × 3125
+  matrix, the default and `linbox_noefd` returned wrong echelon rows,
+  nondeterministically, at P = 65521, 1000003 and 8388593, while `rank()`
+  was right. `algorithm='gauss'` and sparse matrices were correct. Check
+  kernels against a known kernel vector.
 
 ## Classical-attack recipes (each tested 2026-10-30)
 

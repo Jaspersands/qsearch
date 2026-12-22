@@ -61,7 +61,7 @@ theorem plusStage_stepSpec {κ : ℕ} (hκ : κ ∣ N) {m : ZMod κ} (hm : m ≠
         have hnm : ¬ C.cl κ (x ν) = m := fun h => hm (h.symm.trans h1)
         have hc1 : x ν ≠ 0 ∧ C.cl κ (x ν) = 0 := ⟨h0, h1⟩
         have hc2 : ¬ (x ν ≠ 0 ∧ C.cl κ (x ν) = m) := fun h => hnm h.2
-        rw [show ρ ν = rt (x ν) from if_pos hc1, show σ ν = 0 from if_neg hc2, hrt _ hP,
+        rw [show ρ ν = rt (x ν) from ite_eq_left hc1, show σ ν = 0 from ite_eq_right hc2, hrt _ hP,
           zero_pow hκ0.ne', mul_zero, add_zero]
       · have h1' : C.cl κ (x ν) = m := h1
         have hn0 : ¬ C.cl κ (x ν) = 0 := fun h => hm (h1'.symm.trans h)
@@ -70,7 +70,7 @@ theorem plusStage_stepSpec {κ : ℕ} (hκ : κ ∣ N) {m : ZMod κ} (hm : m ≠
           rw [C.cl_div hκ h0 hq, h1', hclq, sub_self]
         have hc1 : ¬ (x ν ≠ 0 ∧ C.cl κ (x ν) = 0) := fun h => hn0 h.2
         have hc2 : x ν ≠ 0 ∧ C.cl κ (x ν) = m := ⟨h0, h1'⟩
-        rw [show ρ ν = 0 from if_neg hc1, show σ ν = rt (x ν / q) from if_pos hc2, hrt _ hP,
+        rw [show ρ ν = 0 from ite_eq_right hc1, show σ ν = rt (x ν / q) from ite_eq_left hc2, hrt _ hP,
           zero_pow hκ0.ne', zero_add]
         field_simp
   refine ⟨?_, ?_, ?_⟩

@@ -1,10 +1,8 @@
 # Traps
 
-These rules distill about 1,250 "do not" sentences in the handoff, priority
-and mechanical-plan archives, plus the registry audits (October 2026).
-Read this page instead of those archives. Add traps after they cost a pass;
-delete closed ones and keep this under120 lines. Paths are relative to
-`research/`; commands run from the repo root.
+Read this page instead of the archives. Add traps after they cost a pass.
+Remove closed traps and keep this under 120 lines. Paths are relative
+to `research/` and commands run from the repo root.
 
 ## Choosing what to work on
 1. Choose the next pass by its value outside this repo, not by the gap the
@@ -34,8 +32,7 @@ delete closed ones and keep this under120 lines. Paths are relative to
 ## Claims
 - Trace signs: P_i(T)=det(1-TF) has linear coefficient -Tr(F). For smooth
   surfaces with H1=H3=0, #X=1+q²-[T]P2; do not reuse the curve sign.
-7. Finite scans and fixtures can only falsify. Never use them as evidence
-   for all n.
+7. Finite scans and fixtures can only falsify, never prove all n.
 8. An incomplete attack, an UNKNOWN, a missing backend or a mixing
    obstruction does not show hardness or a general no-go.
 9. Never claim a speedup, novelty or a "Shor-like" result. Polynomial query
@@ -51,7 +48,6 @@ delete closed ones and keep this under120 lines. Paths are relative to
     handoff entry on the topic.
 
 ## Scope guards to keep word for word
-
 - "The corrected search contract is: specify a motivated native input and
   verifiable output; give a paid coherent reduction with fixed promises;
   choose the strongest applicable quantum upper bound; run each classical
@@ -73,30 +69,30 @@ delete closed ones and keep this under120 lines. Paths are relative to
   (INVERSE_TRACE_GIBBS_TARGET.md)
 
 ## Process
-
-12. Codex does the theory. Low-judgment wiring (registry, CLI, runner,
-    README, UI), artifact refreshes and mechanical test expansion go to
-    Gemini through `MECHANICAL_FOLLOW_UP_PLAN.md`. Research notes and the
-    handoff stay with Codex.
+12. Codex handles theory, notes and handoff. Assign registry, CLI, runner,
+    README and UI wiring, artifact refreshes and mechanical test expansion
+    to Gemini through `MECHANICAL_FOLLOW_UP_PLAN.md`.
 13. Use `/opt/anaconda3/bin/python` for everything, and say so in every
     helper brief. `/usr/local/bin/python3` has no flint or z3.
-14. Run only the tests the change affects. Never claim the full suite is
-    green. Failures listed in `../tests/KNOWN_FAILURES.txt` predate you;
-    leave them to Gemini. Never edit claims or repin evidence to make
-    tests pass.
+14. Run affected tests only. Never claim full-suite success. Leave existing
+    failures in `../tests/KNOWN_FAILURES.txt` to Gemini. Never edit claims
+    or repin evidence to make tests pass.
 15. Never test against a file another actor is still writing. Codex
     doesn't commit or push; Git checkpoints are Gemini's.
 16. Don't re-acknowledge closed reviews or repeat status boilerplate
     ("PROGRESS; goal ACTIVE", the registry hash, dirty-file lists).
 17. Never run `docs/papers/rees-hsp/make_numbers.py`, not even with
     `--check`: it rewrites `numbers.tex` before checking. Use
-    `tests/tools/test_rees_paper_numbers.py`, or import its functions
-    read-only.
+    `tests/tools/test_rees_paper_numbers.py` or import its functions read-only.
 18. An `lrat-check` built from upstream drat-trim is unsound: it verifies
     empty-clause proofs of satisfiable CNFs (10 of 12 bogus controls). Use
     only `research/audits/reviews/2026-11-09-lrat-checker-fix/lrat-check`
     and run its `controls.sh` (zsh) first; a solver's UNSAT without that
     check is "not independently proof-checked".
+
+19. Sage dense cyclotomic products gave stale values after slice edits
+    and diverged at step 49 of a Pauli pullback. Use fresh matrices and
+    check large products with sparse arithmetic (2026-12-23-state-width.py).
 
 ## Usage: spend it on thinking, not overhead
 - **Batch.** One command reading several files or running several checks

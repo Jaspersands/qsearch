@@ -1,7 +1,7 @@
 import Formal.Schedule1HPlus.Refine
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Schedule 1H⁺, part 6: Lemma `lem:plus-sm`(i), its counting skeleton
@@ -53,6 +53,7 @@ theorem card_translate (x : G) (A : Finset G) :
   · intro c _; simp
   · intro y _; simp
 
+omit [AddCommGroup G] [DecidableEq G] in
 theorem card_pi_filter (P : I → G → Prop) [∀ i, DecidablePred (P i)] :
     (Finset.univ.filter fun b : I → G => ∀ i, P i (b i)).card =
       ∏ i, (Finset.univ.filter (P i)).card := by
@@ -267,8 +268,8 @@ theorem rc_of_good {D : ℕ} (hD : D ∣ N) {Δ : Finset (ZMod D)} {Ω : Set (ZM
       rw [hb0, add_zero, add_zero]
       refine ⟨h1.1, ?_⟩
       by_cases hj : j = 0
-      · rw [if_pos hj] at h1; subst hj; rw [add_zero, h1.2]; exact h0Ω
-      · rw [if_neg hj] at h1; exact h1.2
+      · rw [ite_eq_left hj] at h1; subst hj; rw [add_zero, h1.2]; exact h0Ω
+      · rw [ite_eq_right hj] at h1; exact h1.2
     · have hmem : i ∈ Δ.erase 0 := Finset.mem_erase.mpr ⟨hi0, hi⟩
       have h1 := (hα j).2 ⟨i, hmem⟩
       simp only [Aset, Finset.mem_filter, Finset.mem_univ, true_and] at h1
@@ -308,7 +309,7 @@ theorem plus_sm_i {D : ℕ} (hD : D ∣ N) {Δ : Finset (ZMod D)} {Ω : Set (ZMo
           (((A0set C D Ω j).card : ℝ) * ∏ i : DI Δ, ((Aset C D Ω i.1 j).card : ℝ)) +
         (Fintype.card (DI Δ → K) : ℝ) * (∏ i, γ j i) /
           (∏ i : DI Δ, ((Aset C D Ω i.1 j).card : ℝ)) ^ 2))) ≤ (s.card : ℝ) := by
-  haveI := C.neZero_of_dvd hD
+  have := C.neZero_of_dvd hD
   refine ⟨Finset.univ.filter fun b => ∀ j, nj C D Δ Ω j b ≠ 0, ?_,
     good_count (fun j => A0set C D Ω j) (fun j (i : DI Δ) => Aset C D Ω i.1 j) γ hγ hN hS⟩
   intro b hb

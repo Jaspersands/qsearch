@@ -121,6 +121,7 @@ variable {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*} [Fintype ι]
 /-- Gaussian elimination, scaled so that one coefficient is `1`. -/
 noncomputable def gauss (col : ι → V) : ι → K := normalize (depOf (K := K) col)
 
+omit [DecidableEq K] in
 /-- **Gaussian elimination is a `ℤ_D`-node** of arity `a + 1` (any `D`; the paper: a
 `ℤ_1`-node at modulus `1` and a `ℤ_κ`-node at modulus `κ`). -/
 theorem gauss_spec [FiniteDimensional K V] (D : ℕ) (hcard : finrank K V < Fintype.card ι) :
@@ -166,7 +167,7 @@ noncomputable def refine (D : ℕ) (Δ : Finset (ZMod D)) (α β' : ZMod D → K
   let η := normalize (depOf (K := K) U)
   fun p => (α 0 + β' 0)⁻¹ * (η p.1 * (α (C.cl D (η p.1)) + β' (C.cl D (c p.1 p.2))) * c p.1 p.2)
 
-omit [Fintype ι] in
+omit [DecidableEq K] [Fintype ι] in
 theorem finrank_blocks [FiniteDimensional K V] (D : ℕ) (Δ : Finset (ZMod D))
     (h0 : (0 : ZMod D) ∈ Δ) :
     finrank K ((Δ.erase 0) → V) = (Δ.card - 1) * finrank K V := by
@@ -332,6 +333,7 @@ theorem chain_spec [FiniteDimensional K V] {D0 : ℕ} {Ω0 : Set (ZMod D0)} {ι 
     intro col
     exact refine_spec C hdvd hDN hΔ hrc (chain_spec h0 l hl) (by simp) col
 
+omit [Field K] [DecidableEq K] in
 /-- **Corollary `cor:plus-chain` (arity)**: `|ι| · ∏_t ((|Δ_t| - 1) a + 1)`. -/
 theorem card_chainIdx (a : ℕ) (ι : Type) [Fintype ι] :
     ∀ l : List (Step K), Fintype.card (chainIdx a ι l) =
@@ -343,6 +345,7 @@ theorem card_chainIdx (a : ℕ) (ι : Type) [Fintype ι] :
       List.prod_cons]
     ring
 
+omit [Field K] [DecidableEq K] in
 /-- **Corollary `cor:plus-chain` (degree and constant).** If `|ι| ≤ K_0 (a+1)^{e_0}` and
 every `|Δ_t| ≥ 2`, the chain has arity at most
 `K_0 ∏_t (|Δ_t| - 1) · (a+1)^{e_0 + L}`. -/
@@ -401,6 +404,7 @@ theorem rootSol_of_rel {κ : ℕ} (hκ : κ ∣ N) (rt : K → K) (hrt : ∀ x �
     exact zero_ne_one this
   · simp_rw [hpow]; exact h.2.2
 
+omit [DecidableEq K] in
 /-- **A `D`-solver output, scaled, is a `{0}`-relation at modulus `D`** (paragraph after
 Definition `def:plus-node`). -/
 theorem rel_of_rootSol {D : ℕ} (hD : D ∣ N) {col : ι → V} {r : ι → K}
@@ -419,11 +423,13 @@ theorem rel_of_rootSol {D : ℕ} (hD : D ∣ N) {col : ι → V} {r : ι → K}
     C.cl_of_mem_pow hD ⟨hν, r ν, rfl⟩, C.cl_of_mem_pow hD ⟨hrb, r b, rfl⟩]
   simp
 
+omit [DecidableEq K] in
 /-- The class mod `κ` of an element of `P_D` (`D ∣ κ ∣ N`) lies in `lift_κ {0}`. -/
 theorem cl_mem_lift_of_mem_pow {D κ : ℕ} (hDκ : D ∣ κ) (hκN : κ ∣ N) {x : K}
     (hx : x ∈ Pow D) : C.cl κ x ∈ ClassMap.lift κ ({0} : Set (ZMod D)) :=
   (C.mem_lift_iff hDκ hκN _ hx.1).mpr (C.cl_of_mem_pow (hDκ.trans hκN) hx)
 
+omit [DecidableEq K] in
 /-- **A `D`-solver output, scaled, is a `Dℤ_κ`-relation at modulus `κ`** (paragraph
 after Definition `def:plus-node`; `lift_κ {0} = Dℤ_κ` by `mem_lift_zero_iff`). -/
 theorem rel_of_rootSol' {D κ : ℕ} (hDκ : D ∣ κ) (hκN : κ ∣ N) {col : ι → V} {r : ι → K}

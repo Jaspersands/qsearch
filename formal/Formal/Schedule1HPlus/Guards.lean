@@ -38,7 +38,7 @@ theorem isRC_zero_iff_check (C : ClassMap K N) {D h : ℕ} (hD : D ∣ N)
     IsRC C D ↑Δ {0} α β ↔
       ((α 0 + β 0 ≠ 0 ∧ (α 0 + β 0) ^ h = 1) ∧
         ∀ i ∈ Δ, ∀ j : ZMod D, α j + β i = 0 ∨ ((α j + β i) * C.xi ^ (i + j).val) ^ h = 1) := by
-  haveI := C.neZero_of_dvd hD
+  have := C.neZero_of_dvd hD
   have hcl : ∀ (x : K) (i j : ZMod D), x ≠ 0 →
       (C.cl D x + i + j = 0 ↔ (x * C.xi ^ (i + j).val) ^ h = 1) := by
     intro x i j hx
@@ -197,6 +197,7 @@ section EllOne
 
 variable {K : Type*} [Field K] [DecidableEq K] {N : ℕ} (C : ClassMap K N)
 
+omit [DecidableEq K] in
 /-- **Non-vacuity of Definition `def:plus-ell`**: at level `ℓ = 1`, `C_m = z_m` is an
 `ℓ`-level `ℤ_κ`-contraction (it gives back Gaussian elimination, a `ℤ_κ`-node). There is
 no level-`1` `{0}`-contraction for `κ ≥ 2`. The paper's five level-`3`/`4` tables are
@@ -215,7 +216,7 @@ theorem ell1_contraction {κ : ℕ} [NeZero κ] :
     simp_rw [hupd, smul_eq_mul] at h
     rw [← h]
     exact (Fintype.sum_equiv (Equiv.funUnique (Fin 1) (ZMod κ)) _ _ (fun y => by
-      congr 2 <;> (funext r; fin_cases r; rfl))).trans rfl
+      congr 2; funext r; fin_cases r; rfl)).trans rfl
 
 end EllOne
 

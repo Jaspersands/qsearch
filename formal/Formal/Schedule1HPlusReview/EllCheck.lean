@@ -21,7 +21,7 @@ open QSearch.Schedule1H QSearch.Schedule1HPlus Finset
 
 section Checker
 
-variable {K : Type*} [Field K] [DecidableEq K] {N : ℕ} (C : ClassMap K N)
+variable {K : Type*} [Field K] {N : ℕ} (C : ClassMap K N)
 variable {κ : ℕ} [NeZero κ]
 
 /-- Contract the first axis with `x ↦ x_a - z^a x_0`. -/
@@ -34,13 +34,12 @@ def fullContr (z : K) : (n : ℕ) → ((Fin n → ZMod κ) → K) → (Fin n →
   | 0, Ct, y' => Ct y'
   | n + 1, Ct, y' => fullContr z n (contr1 z Ct (y' 0)) (Fin.tail y')
 
-omit [DecidableEq K] [NeZero κ] in
+omit [NeZero κ] in
 theorem sum_pi_succ {α : Type*} [Fintype α] {n : ℕ} (F : (Fin (n + 1) → α) → K) :
     ∑ y, F y = ∑ a, ∑ t : Fin n → α, F (Fin.cons a t) := by
   rw [← Fintype.sum_prod_type' (fun a (t : Fin n → α) => F (Fin.cons a t))]
   exact (Fintype.sum_equiv (Fin.consEquiv fun _ => α) _ _ (fun _ => rfl)).symm
 
-omit [DecidableEq K] in
 theorem sum_axis (z : K) {a : ZMod κ} (ha : a ≠ 0) (g : ZMod κ → K) :
     ∑ u, ecoefz z u a * g u = g a - z ^ a.val * g 0 := by
   rw [Fintype.sum_eq_add 0 a (Ne.symm ha)]
@@ -49,7 +48,6 @@ theorem sum_axis (z : K) {a : ZMod κ} (ha : a ≠ 0) (g : ZMod κ → K) :
   · intro x ⟨hx0, hxa⟩
     simp [ecoefz, ha, hx0, hxa]
 
-omit [DecidableEq K] in
 theorem sum_E_eq_fullContr (z : K) : ∀ (n : ℕ) (Ct : (Fin n → ZMod κ) → K)
     (y' : Fin n → ZMod κ), (∀ r, y' r ≠ 0) → ∑ y, Ct y * Ecoefz z y y' = fullContr z n Ct y'
   | 0, Ct, y', _ => by
@@ -103,13 +101,13 @@ theorem isEll_zero_iff' {K : Type*} [Field K] [Fintype K] [DecidableEq K] {N : �
         ∀ y' : Fin ℓ → ZMod κ, (∀ r, y' r ≠ 0) → fullContr C.xi ℓ Ct y' = 0) := by
   rw [isEll_zero_iff C hκ hκh hh, ← ann_iff_check, ann_iff_fullContr]
 
-omit [DecidableEq K] [NeZero κ] in
+omit [NeZero κ] in
 theorem forall_fin3 {P : (Fin 3 → ZMod κ) → Prop} (h : ∀ a b c, P ![a, b, c]) : ∀ y, P y := by
   intro y
   have : y = ![y 0, y 1, y 2] := by funext r; fin_cases r <;> rfl
   rw [this]; exact h _ _ _
 
-omit [DecidableEq K] [NeZero κ] in
+omit [NeZero κ] in
 theorem forall_fin4 {P : (Fin 4 → ZMod κ) → Prop} (h : ∀ a b c d, P ![a, b, c, d]) :
     ∀ y, P y := by
   intro y

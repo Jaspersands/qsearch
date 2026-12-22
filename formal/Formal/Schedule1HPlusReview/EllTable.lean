@@ -31,7 +31,7 @@ open QSearch.Schedule1H QSearch.Schedule1HPlus Finset
 
 section Expand
 
-variable {K : Type*} [Field K] [DecidableEq K] {N : ℕ} (C : ClassMap K N)
+variable {K : Type*} [Field K] {N : ℕ} (C : ClassMap K N)
 variable {κ : ℕ} [NeZero κ]
 
 /-- One-axis coefficient, with `z` the value of `ξ`. -/
@@ -41,6 +41,7 @@ def ecoefz (z : K) (k m : ZMod κ) : K :=
 /-- `E(y, y') = ∏_r e(y_r, y'_r)`. -/
 def Ecoefz (z : K) {ℓ : ℕ} (y y' : Fin ℓ → ZMod κ) : K := ∏ r, ecoefz z (y r) (y' r)
 
+omit [NeZero κ] in
 theorem prod_update_ecoef {ℓ : ℕ} (y y' : Fin ℓ → ZMod κ) (r : Fin ℓ) (m : ZMod κ) :
     Ecoefz C.xi (Function.update y r m) y' =
       ecoefz C.xi m (y' r) * ∏ s ∈ Finset.univ.erase r, ecoefz C.xi (y s) (y' s) := by

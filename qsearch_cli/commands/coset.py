@@ -6535,3 +6535,24 @@ def command_coset_multiplicity_carrier_trilemma(args: argparse.Namespace) -> int
     print(f"Artifact: {REPORT}")
     print(f"Registry valid: {validation['valid']}")
     return 0 if validation["valid"] else 1
+
+
+# --- Wired unwired commands, hooks, and theorem CLIs ---
+
+def add_coset_missing_sign_source_adaptation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'coset-missing-sign-source-adaptation',
+        help='Source-adaptive missing-sign queries: exact ranks and physical controls.',
+    )
+    p.set_defaults(func=command_coset_missing_sign_source_adaptation)
+
+
+def command_coset_missing_sign_source_adaptation(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.coset_missing_sign_source_adaptation import build_source_adaptive_audit as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+

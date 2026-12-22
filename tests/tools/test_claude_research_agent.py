@@ -16,6 +16,8 @@ def repo(tmp_path, monkeypatch):
     root = tmp_path / "repo"
     root.mkdir()
     monkeypatch.setattr(runner, "REPO_ROOT", root)
+    # Exercise the historical SDK path only with the fake client.
+    monkeypatch.setattr(runner, "DEFAULT_ANT_PROFILE", None)
 
     def forbidden():
         pytest.fail("Unexpected live client or credential access")
@@ -27,6 +29,51 @@ def repo(tmp_path, monkeypatch):
 
 def read_result(bundle):
     return json.loads((bundle / "result.json").read_text())
+
+
+@pytest.mark.parametrize("failure", [None, "refusal", "transport", "budget", "dry"])
+def test_oauth_stdin_and_usage(repo, monkeypatch, capsys, failure):
+    monkeypatch.setattr(runner, "DEFAULT_ANT_PROFILE", "default")
+    calls = []
+
+    def fake(argv, *, input, capture_output, timeout):
+        assert argv[:-1] == ["/usr/local/bin/ant", "--profile", "default", "--format",
+                            "json", "--no-color", "messages"]
+        assert capture_output and timeout > 0
+        body = json.loads(input)
+        assert body["messages"][0]["content"][0]["text"] == "line one\nline two"
+        calls.append(argv[-1])
+        if argv[-1] == "count-tokens":
+            assert "max_tokens" not in body
+            return NS(returncode=0, stdout=b'{"input_tokens":100}')
+        if failure == "transport":
+            return NS(returncode=1, stderr=b"401 authentication_error SECRET-DIAGNOSTIC")
+        result = dict(content=[dict(type="text", text="proof")] if not failure else [],
+                      usage=dict(input_tokens=100, output_tokens=50),
+                      stop_reason=failure or "end_turn")
+        return NS(returncode=0, stdout=json.dumps(result).encode())
+
+    monkeypatch.setattr(runner.subprocess, "run", fake)
+    bundle = repo / "ant"
+    args = ["line one\nline two", "--model", "claude-fable-5-2", "--output-dir", str(bundle)]
+    if failure == "dry":
+        args.append("--dry-run")
+    if failure == "budget":
+        args.extend(["--max-budget-usd", "0.01"])
+    code = runner.main(args)
+    result = read_result(bundle)
+    assert result["transport"] == "ant"
+    assert calls == ([] if failure == "dry" else ["count-tokens"] if failure == "budget"
+                     else ["count-tokens", "create"])
+    if failure == "transport":
+        assert code == 1 and result["http_status"] == 401 and result["billing_status"] == "unknown"
+        assert "SECRET-DIAGNOSTIC" not in str(result) + str(capsys.readouterr())
+    elif failure in ("dry", "budget"):
+        assert result["billing_status"] == "not_started"
+    else:
+        assert result["usage_cost_estimate_usd"] == pytest.approx(0.0028)
+        assert result["status"] == ("refused" if failure else "completed")
+        assert (bundle / "response.md").read_text() == ("" if failure else "proof")
 
 
 class FakeStream:
@@ -222,6 +269,8 @@ def test_context_rejects_unsafe_paths_before_client_or_bundle(repo, kind):
 @pytest.mark.parametrize("args", [
     ["Question", "--prompt-file", "note.md"],
     ["Question", "--model", "unknown-model"],
+    ["Question", "--direct-answer"],
+    ["Question", "--model", "claude-sonnet-5-5", "--direct-answer", "--effort", "max"],
     ["Question", "--model", "claude-sonnet-4-5", "--effort", "max"],
     ["Question", "--max-budget-usd", "NaN"],
     ["Question", "--max-budget-usd", "201"],
@@ -239,3 +288,42 @@ def test_explicit_bundle_is_never_overwritten(repo):
     (bundle / "response.md").write_text("Keep this result")
     assert runner.main(["Question", "--dry-run", "--output-dir", str(bundle)]) == 2
     assert (bundle / "response.md").read_text() == "Keep this result"
+
+
+def test_direct_answer_snapshot(repo):
+    bundle = repo / "direct"
+    assert runner.main(["Check one identity", "--model", "claude-sonnet-5-5",
+                        "--direct-answer", "--dry-run", "--output-dir", str(bundle)]) == 0
+    request = json.loads((bundle / "request.json").read_text())
+    assert request["thinking"] == {"type": "between_tools"}
+    assert "tools" not in request
+
+
+def test_ant_profile_none_reaches_sdk_and_ant_persists_raw_response(repo, monkeypatch):
+    # --ant-profile none reaches direct SDK path even when DEFAULT_ANT_PROFILE is "default"
+    monkeypatch.setattr(runner, "DEFAULT_ANT_PROFILE", "default")
+    client = FakeClient()
+    monkeypatch.setattr(runner, "make_client", lambda: client)
+    bundle_sdk = repo / "sdk_via_none"
+    assert runner.main(["Question", "--ant-profile", "none", "--output-dir", str(bundle_sdk)]) == 0
+    res_sdk = read_result(bundle_sdk)
+    assert res_sdk["status"] == "completed"
+    assert "transport" not in res_sdk
+    assert "No automatic retries." in res_sdk["cost_note"]
+
+    # ant path persists provider-response.json and survives null/missing usage without losing text
+    def fake_ant(argv, *, input, capture_output, timeout):
+        if argv[-1] == "count-tokens":
+            return NS(returncode=0, stdout=b'{"input_tokens":50}')
+        raw = {"id": "msg_raw_1", "stop_reason": "end_turn", "usage": None,
+               "content": [{"type": "text", "text": "preserved paid text"}]}
+        return NS(returncode=0, stdout=json.dumps(raw).encode())
+
+    monkeypatch.setattr(runner.subprocess, "run", fake_ant)
+    bundle_ant = repo / "ant_raw"
+    assert runner.main(["Question", "--ant-profile", "default", "--output-dir", str(bundle_ant)]) == 0
+    assert (bundle_ant / "provider-response.json").is_file()
+    assert (bundle_ant / "response.md").read_text() == "preserved paid text"
+    res_ant = read_result(bundle_ant)
+    assert res_ant["billing_status"] == "unknown"
+    assert "does not expose a max-retries=0 flag" in res_ant["cost_note"]

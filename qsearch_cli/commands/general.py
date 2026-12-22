@@ -4042,3 +4042,5166 @@ def command_lattice_qft_precision(args: argparse.Namespace) -> int:
     print(f"Artifact: {REPORT}")
     print("Joint QFT precision is budgeted. Rare conditional accuracy and full source/hardware correctness remain separate.")
     return 0
+
+
+# --- Wired unwired commands, hooks, and theorem CLIs ---
+
+def add_planted_qary_macwilliams_dual_weight_enumerator_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'planted-qary-macwilliams-dual-weight-enumerator-bridge',
+        help='Planted q-ary MacWilliams dual weight enumerator and noisy QFT check survival bridge.',
+    )
+    p.set_defaults(func=command_planted_qary_macwilliams_dual_weight_enumerator_bridge)
+
+
+def command_planted_qary_macwilliams_dual_weight_enumerator_bridge(args: argparse.Namespace) -> int:
+    from theorems.planted_qary_macwilliams_dual_weight_enumerator_bridge import generate_planted_qary_macwilliams_dual_weight_enumerator_certificate
+    cert = generate_planted_qary_macwilliams_dual_weight_enumerator_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_abelian_quotient_torsion(subparsers) -> None:
+    p = subparsers.add_parser(
+        'abelian-quotient-torsion',
+        help='Full p-torsion words from a public integer relation lattice.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.abelian_quotient_torsion.main.")
+    p.set_defaults(func=command_abelian_quotient_torsion)
+
+
+def command_abelian_quotient_torsion(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.abelian_quotient_torsion import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/abelian_quotient_torsion.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_affine_cluster_native_probe(subparsers) -> None:
+    p = subparsers.add_parser(
+        'affine-cluster-native-probe',
+        help='Attack the BPQM sampling hypothesis with its actual classical competitor.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.affine_cluster_native_probe.main.")
+    p.set_defaults(func=command_affine_cluster_native_probe)
+
+
+def command_affine_cluster_native_probe(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.affine_cluster_native_probe import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/affine_cluster_native_probe.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_affine_phase_channel_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'affine-phase-channel-audit',
+        help='Independent finite density-matrix audit of the affine phase instrument.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.affine_phase_channel_audit.main.")
+    p.set_defaults(func=command_affine_phase_channel_audit)
+
+
+def command_affine_phase_channel_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.affine_phase_channel_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/affine_phase_channel_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_affine_vs_mixed_phase_and_nonmetabelian_gap_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'affine-vs-mixed-phase-and-nonmetabelian-gap-audit',
+        help='Pure-affine vs mixed-coherence polynomial-phase support and non-metabelian orbit-gap audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.affine_vs_mixed_phase_and_nonmetabelian_gap_audit.main.")
+    p.set_defaults(func=command_affine_vs_mixed_phase_and_nonmetabelian_gap_audit)
+
+
+def command_affine_vs_mixed_phase_and_nonmetabelian_gap_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.affine_vs_mixed_phase_and_nonmetabelian_gap_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/affine_vs_mixed_phase_and_nonmetabelian_gap_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ambient_filtered_induced(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ambient-filtered-induced',
+        help='Ambient-filtered public compiler for the metabelian-derived HSP proposal.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ambient_filtered_induced.main.")
+    p.set_defaults(func=command_ambient_filtered_induced)
+
+
+def command_ambient_filtered_induced(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ambient_filtered_induced import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ambient_filtered_induced.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_arbitrary_h_recursive_oracle_and_resource_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'arbitrary-h-recursive-oracle-and-resource-audit',
+        help='Arbitrary-H black-box oracle pullback, reversible representative cleanup vs leaked-workspace verifier, advice-free fi...',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.arbitrary_h_recursive_oracle_and_resource_audit.main.")
+    p.set_defaults(func=command_arbitrary_h_recursive_oracle_and_resource_audit)
+
+
+def command_arbitrary_h_recursive_oracle_and_resource_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.arbitrary_h_recursive_oracle_and_resource_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/arbitrary_h_recursive_oracle_and_resource_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_balanced_codeword_filter(subparsers) -> None:
+    p = subparsers.add_parser(
+        'balanced-codeword-filter',
+        help='Exact certificates for a balanced-predicate codeword filter.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.balanced_codeword_filter.main.")
+    p.set_defaults(func=command_balanced_codeword_filter)
+
+
+def command_balanced_codeword_filter(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.balanced_codeword_filter import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/balanced_codeword_filter.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_balanced_filter_channel_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'balanced-filter-channel-audit',
+        help='Exact register-level audit of the existing balanced codeword filter.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.balanced_filter_channel_audit.main.")
+    p.set_defaults(func=command_balanced_filter_channel_audit)
+
+
+def command_balanced_filter_channel_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.balanced_filter_channel_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/balanced_filter_channel_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_balanced_mpi_heatbath_trap(subparsers) -> None:
+    p = subparsers.add_parser(
+        'balanced-mpi-heatbath-trap',
+        help='Interval certificate for a fixed-state coordinate heat-bath mixing obstruction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.balanced_mpi_heatbath_trap.main.")
+    p.set_defaults(func=command_balanced_mpi_heatbath_trap)
+
+
+def command_balanced_mpi_heatbath_trap(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.balanced_mpi_heatbath_trap import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/balanced_mpi_heatbath_trap.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_balanced_mpi_product_target(subparsers) -> None:
+    p = subparsers.add_parser(
+        'balanced-mpi-product-target',
+        help='Average-center transfer to a product-weight classical sampling target.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.balanced_mpi_product_target.main.")
+    p.set_defaults(func=command_balanced_mpi_product_target)
+
+
+def command_balanced_mpi_product_target(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.balanced_mpi_product_target import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/balanced_mpi_product_target.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_balanced_signed_mpi(subparsers) -> None:
+    p = subparsers.add_parser(
+        'balanced-signed-mpi',
+        help='Balanced signed pilots for public log-Cauchy decoding.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.balanced_signed_mpi.main.")
+    p.set_defaults(func=command_balanced_signed_mpi)
+
+
+def command_balanced_signed_mpi(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.balanced_signed_mpi import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/balanced_signed_mpi.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_binary_error_hensel_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'binary-error-hensel-decoder',
+        help='Certified mod-four linearization and Hensel lifting for binary-error LWE.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.binary_error_hensel_decoder.main.")
+    p.set_defaults(func=command_binary_error_hensel_decoder)
+
+
+def command_binary_error_hensel_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.binary_error_hensel_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/binary_error_hensel_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_binary_gs_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'binary-gs-decoder',
+        help='Known deterministic binary-field GS ingredients and complete-list controls.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.binary_gs_decoder.main.")
+    p.set_defaults(func=command_binary_gs_decoder)
+
+
+def command_binary_gs_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.binary_gs_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/binary_gs_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_bpqm_gibbs_frontier(subparsers) -> None:
+    p = subparsers.add_parser(
+        'bpqm-gibbs-frontier',
+        help='Binary BPQM tree certificates versus Prange and affine-cluster baselines.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.bpqm_gibbs_frontier.main.")
+    p.set_defaults(func=command_bpqm_gibbs_frontier)
+
+
+def command_bpqm_gibbs_frontier(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.bpqm_gibbs_frontier import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/bpqm_gibbs_frontier.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_bpqm_log_reliability(subparsers) -> None:
+    p = subparsers.add_parser(
+        'bpqm-log-reliability',
+        help='Certified classical reference for finite-register BPQM arithmetic.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.bpqm_log_reliability.main.")
+    p.set_defaults(func=command_bpqm_log_reliability)
+
+
+def command_bpqm_log_reliability(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.bpqm_log_reliability import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/bpqm_log_reliability.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_campaign_negative_claim_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'campaign-negative-claim-audit',
+        help='Exact countercontrols to unsupported campaign-wide negative conclusions.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.campaign_negative_claim_audit.main.")
+    p.set_defaults(func=command_campaign_negative_claim_audit)
+
+
+def command_campaign_negative_claim_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.campaign_negative_claim_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/campaign_negative_claim_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_central_character_descent(subparsers) -> None:
+    p = subparsers.add_parser(
+        'central-character-descent',
+        help='Bounded full-matrix controls for mixed central-character descent.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.central_character_descent.main.")
+    p.set_defaults(func=command_central_character_descent)
+
+
+def command_central_character_descent(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.central_character_descent import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/central_character_descent.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_central_instrument_and_dual_weight_bounds_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'central-instrument-and-dual-weight-bounds-audit',
+        help='Complete central Fourier instrument verifier, nontrivial H-intersect-C zero-mass falsifier, and dual-weight class-thr...',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.central_instrument_and_dual_weight_bounds_audit.main.")
+    p.set_defaults(func=command_central_instrument_and_dual_weight_bounds_audit)
+
+
+def command_central_instrument_and_dual_weight_bounds_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.central_instrument_and_dual_weight_bounds_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/central_instrument_and_dual_weight_bounds_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_chain_support_budget(subparsers) -> None:
+    p = subparsers.add_parser(
+        'chain-support-budget',
+        help='Support-budgeted guides on the ORIGINAL nonlinear residual chain.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.chain_support_budget.main.")
+    p.set_defaults(func=command_chain_support_budget)
+
+
+def command_chain_support_budget(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.chain_support_budget import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/chain_support_budget.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_class_four_complete_budget(subparsers) -> None:
+    p = subparsers.add_parser(
+        'class-four-complete-budget',
+        help='Exact conservative schedule for the proposed class-four quotient-image call.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.class_four_complete_budget.main.")
+    p.set_defaults(func=command_class_four_complete_budget)
+
+
+def command_class_four_complete_budget(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.class_four_complete_budget import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/class_four_complete_budget.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_class_three_ambient_frontend(subparsers) -> None:
+    p = subparsers.add_parser(
+        'class-three-ambient-frontend',
+        help='Ambient Lie filtration certifier, M/K normalizer-quotient transport, unrolled Solve(L,f) recursion, and two-tree reso...',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.class_three_ambient_frontend.main.")
+    p.set_defaults(func=command_class_three_ambient_frontend)
+
+
+def command_class_three_ambient_frontend(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.class_three_ambient_frontend import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/class_three_ambient_frontend.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_coherent_bpqm_erasure(subparsers) -> None:
+    p = subparsers.add_parser(
+        'coherent-bpqm-erasure',
+        help='Known BPQM/linear-erasure mechanism, executed with every record retained.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.coherent_bpqm_erasure.main.")
+    p.set_defaults(func=command_coherent_bpqm_erasure)
+
+
+def command_coherent_bpqm_erasure(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.coherent_bpqm_erasure import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/coherent_bpqm_erasure.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_coherent_bpqm_split(subparsers) -> None:
+    p = subparsers.add_parser(
+        'coherent-bpqm-split',
+        help='Paid ENU channel splitting and cyclic computation-tree BPQM controls.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.coherent_bpqm_split.main.")
+    p.set_defaults(func=command_coherent_bpqm_split)
+
+
+def command_coherent_bpqm_split(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.coherent_bpqm_split import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/coherent_bpqm_split.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_coherent_bpqm_tree(subparsers) -> None:
+    p = subparsers.add_parser(
+        'coherent-bpqm-tree',
+        help='Actual binary tree BPQM gates with retained coherent parity heralds.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.coherent_bpqm_tree.main.")
+    p.set_defaults(func=command_coherent_bpqm_tree)
+
+
+def command_coherent_bpqm_tree(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.coherent_bpqm_tree import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/coherent_bpqm_tree.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_coherent_gibbs_readout(subparsers) -> None:
+    p = subparsers.add_parser(
+        'coherent-gibbs-readout',
+        help='Matched classical Pauli readout for conditional-product canonical TFDs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.coherent_gibbs_readout.main.")
+    p.set_defaults(func=command_coherent_gibbs_readout)
+
+
+def command_coherent_gibbs_readout(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.coherent_gibbs_readout import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/coherent_gibbs_readout.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_coherent_local_gibbs(subparsers) -> None:
+    p = subparsers.add_parser(
+        'coherent-local-gibbs',
+        help='Gate-level covariant local-PGM decoder and unconditional soft Gibbs readout.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.coherent_local_gibbs.main.")
+    p.set_defaults(func=command_coherent_local_gibbs)
+
+
+def command_coherent_local_gibbs(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.coherent_local_gibbs import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/coherent_local_gibbs.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_composed_full_jet_erasure_and_section_pullback_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'composed-full-jet-erasure-and-section-pullback-audit',
+        help='Composed full-jet erasure verifier, terminal unit-character kernel check, non-homomorphic section pullback audit, and...',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.composed_full_jet_erasure_and_section_pullback_audit.main.")
+    p.set_defaults(func=command_composed_full_jet_erasure_and_section_pullback_audit)
+
+
+def command_composed_full_jet_erasure_and_section_pullback_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.composed_full_jet_erasure_and_section_pullback_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/composed_full_jet_erasure_and_section_pullback_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_conditional_boson_dynamics(subparsers) -> None:
+    p = subparsers.add_parser(
+        'conditional-boson-dynamics',
+        help='Natural-dynamics candidate test: controlled displacement vs scalar readout.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.conditional_boson_dynamics.main.")
+    p.set_defaults(func=command_conditional_boson_dynamics)
+
+
+def command_conditional_boson_dynamics(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.conditional_boson_dynamics import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/conditional_boson_dynamics.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_conjugate_chirp_repair(subparsers) -> None:
+    p = subparsers.add_parser(
+        'conjugate-chirp-repair',
+        help='Decisive native test of a proposed conjugate-register quadratic-DQI repair.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.conjugate_chirp_repair.main.")
+    p.set_defaults(func=command_conjugate_chirp_repair)
+
+
+def command_conjugate_chirp_repair(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.conjugate_chirp_repair import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/conjugate_chirp_repair.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_cubic_orbit_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'cubic-orbit-decoder',
+        help='Three-point anisotropic residual DQI, using ONE polynomial syndrome.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.cubic_orbit_decoder.main.")
+    p.set_defaults(func=command_cubic_orbit_decoder)
+
+
+def command_cubic_orbit_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.cubic_orbit_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/cubic_orbit_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_cyclic_centre_state_hsp_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'cyclic-centre-state-hsp-receiver',
+        help='Costed odd-prime cyclic-centre StateHSP receiver and finite controls.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.cyclic_centre_state_hsp_receiver.main.")
+    p.set_defaults(func=command_cyclic_centre_state_hsp_receiver)
+
+
+def command_cyclic_centre_state_hsp_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.cyclic_centre_state_hsp_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/cyclic_centre_state_hsp_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_cyclotomic_fiber_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'cyclotomic-fiber-receiver',
+        help='Costed full-secret ternary frequency/fiber receiver reference.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.cyclotomic_fiber_receiver.main.")
+    p.set_defaults(func=command_cyclotomic_fiber_receiver)
+
+
+def command_cyclotomic_fiber_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.cyclotomic_fiber_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/cyclotomic_fiber_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_cyclotomic_rescaling_gate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'cyclotomic-rescaling-gate',
+        help='Native cyclotomic rescaling: legal Gaussian levels and ramification gate.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.cyclotomic_rescaling_gate.main.")
+    p.set_defaults(func=command_cyclotomic_rescaling_gate)
+
+
+def command_cyclotomic_rescaling_gate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.cyclotomic_rescaling_gate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/cyclotomic_rescaling_gate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dhsp_codomain_instrument(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dhsp-codomain-instrument',
+        help='Physical codomain instruments and a shared-oracle correlation audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dhsp_codomain_instrument.main.")
+    p.set_defaults(func=command_dhsp_codomain_instrument)
+
+
+def command_dhsp_codomain_instrument(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dhsp_codomain_instrument import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dhsp_codomain_instrument.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dhsp_codomain_sample_simulation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dhsp-codomain-sample-simulation',
+        help='Classical-query / quantum-processing simulation of a codomain instrument.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dhsp_codomain_sample_simulation.main.")
+    p.set_defaults(func=command_dhsp_codomain_sample_simulation)
+
+
+def command_dhsp_codomain_sample_simulation(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dhsp_codomain_sample_simulation import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dhsp_codomain_sample_simulation.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dhsp_domain_collision_walk(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dhsp-domain-collision-walk',
+        help='Costed full-oracle, domain-retaining collision funnel workbench.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dhsp_domain_collision_walk.main.")
+    p.set_defaults(func=command_dhsp_domain_collision_walk)
+
+
+def command_dhsp_domain_collision_walk(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dhsp_domain_collision_walk import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dhsp_domain_collision_walk.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_explicit_cubic_opi(subparsers) -> None:
+    p = subparsers.add_parser(
+        'explicit-cubic-opi',
+        help='Compact cubic-target RS interpolation versus constructive classical attacks.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.explicit_cubic_opi.main.")
+    p.set_defaults(func=command_explicit_cubic_opi)
+
+
+def command_explicit_cubic_opi(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.explicit_cubic_opi import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/explicit_cubic_opi.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_explicit_quadratic_opi(subparsers) -> None:
+    p = subparsers.add_parser(
+        'explicit-quadratic-opi',
+        help='Explicit balanced quadratic OPI inputs versus structural classical attacks.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.explicit_quadratic_opi.main.")
+    p.set_defaults(func=command_explicit_quadratic_opi)
+
+
+def command_explicit_quadratic_opi(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.explicit_quadratic_opi import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/explicit_quadratic_opi.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_finite_difference_log_filter(subparsers) -> None:
+    p = subparsers.add_parser(
+        'finite-difference-log-filter',
+        help='Bounded exact regression for a false finite-difference log linearization.',
+    )
+    p.set_defaults(func=command_finite_difference_log_filter)
+
+
+def command_finite_difference_log_filter(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.finite_difference_log_filter import report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_folded_balanced_filter(subparsers) -> None:
+    p = subparsers.add_parser(
+        'folded-balanced-filter',
+        help='Proof certificates for a DIFFERENT, block-balanced inverse-trace relation.',
+    )
+    p.set_defaults(func=command_folded_balanced_filter)
+
+
+def command_folded_balanced_filter(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.folded_balanced_filter import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_folded_norm_attacks(subparsers) -> None:
+    p = subparsers.add_parser(
+        'folded-norm-attacks',
+        help='Matched explicit folded norm predicates and classical square completions.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.folded_norm_attacks.main.")
+    p.set_defaults(func=command_folded_norm_attacks)
+
+
+def command_folded_norm_attacks(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.folded_norm_attacks import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/folded_norm_attacks.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_folded_norm_mq(subparsers) -> None:
+    p = subparsers.add_parser(
+        'folded-norm-mq',
+        help='Global native square-completion probe using a real finite-field solver.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.folded_norm_mq.main.")
+    p.set_defaults(func=command_folded_norm_mq)
+
+
+def command_folded_norm_mq(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.folded_norm_mq import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/folded_norm_mq.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_folded_norm_source(subparsers) -> None:
+    p = subparsers.add_parser(
+        'folded-norm-source',
+        help='Explicit folded norm-character source, base-field rank and finite readout.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.folded_norm_source.main.")
+    p.set_defaults(func=command_folded_norm_source)
+
+
+def command_folded_norm_source(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.folded_norm_source import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/folded_norm_source.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_folded_rs_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'folded-rs-decoder',
+        help='Executed known folded-RS interpolation and pruning, not a quantum algorithm.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.folded_rs_decoder.main.")
+    p.set_defaults(func=command_folded_rs_decoder)
+
+
+def command_folded_rs_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.folded_rs_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/folded_rs_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_free_lazard_pullback(subparsers) -> None:
+    p = subparsers.add_parser(
+        'free-lazard-pullback',
+        help='Public free-domain pullback for exponent-p, bounded-class HSP inputs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.free_lazard_pullback.main.")
+    p.set_defaults(func=command_free_lazard_pullback)
+
+
+def command_free_lazard_pullback(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.free_lazard_pullback import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/free_lazard_pullback.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_full_jet_channel_and_logical_gap_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'full-jet-channel-and-logical-gap-audit',
+        help='Full-jet Hilbert-space density-matrix channel verifier and logical-gate population-gap / access-matched baseline audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.full_jet_channel_and_logical_gap_audit.main.")
+    p.set_defaults(func=command_full_jet_channel_and_logical_gap_audit)
+
+
+def command_full_jet_channel_and_logical_gap_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.full_jet_channel_and_logical_gap_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/full_jet_channel_and_logical_gap_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_full_jet_complement_and_weighted_pullback_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'full-jet-complement-and-weighted-pullback-audit',
+        help='Public full-jet residual-complement pullback verifier and weighted triangular matrix law audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.full_jet_complement_and_weighted_pullback_audit.main.")
+    p.set_defaults(func=command_full_jet_complement_and_weighted_pullback_audit)
+
+
+def command_full_jet_complement_and_weighted_pullback_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.full_jet_complement_and_weighted_pullback_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/full_jet_complement_and_weighted_pullback_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_full_jet_resource_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'full-jet-resource-certificate',
+        help='Exact resource certificate for the proposed full-jet image receiver.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.full_jet_resource_certificate.main.")
+    p.set_defaults(func=command_full_jet_resource_certificate)
+
+
+def command_full_jet_resource_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.full_jet_resource_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/full_jet_resource_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_gibbs_orbit_parent(subparsers) -> None:
+    p = subparsers.add_parser(
+        'gibbs-orbit-parent',
+        help='Test local orbit-span repair against an EXACT matched classical Gibbs walk.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.gibbs_orbit_parent.main.")
+    p.set_defaults(func=command_gibbs_orbit_parent)
+
+
+def command_gibbs_orbit_parent(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.gibbs_orbit_parent import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/gibbs_orbit_parent.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_graded_hsp_phase_descent(subparsers) -> None:
+    p = subparsers.add_parser(
+        'graded-hsp-phase-descent',
+        help='Public linear/cubic cancellation and finite class-three HSP Gram controls.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.graded_hsp_phase_descent.main.")
+    p.set_defaults(func=command_graded_hsp_phase_descent)
+
+
+def command_graded_hsp_phase_descent(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.graded_hsp_phase_descent import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/graded_hsp_phase_descent.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hdqi_predecessor_uniform(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hdqi-predecessor-uniform',
+        help='Test the independent-Pauli predecessor-uniform HDQI construction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hdqi_predecessor_uniform.main.")
+    p.set_defaults(func=command_hdqi_predecessor_uniform)
+
+
+def command_hdqi_predecessor_uniform(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hdqi_predecessor_uniform import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hdqi_predecessor_uniform.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hermite_compact_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hermite-compact-decoder',
+        help='Compact polynomial-module Hermite decoder, with recomputation instead of a dense basis.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hermite_compact_decoder.main.")
+    p.set_defaults(func=command_hermite_compact_decoder)
+
+
+def command_hermite_compact_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hermite_compact_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hermite_compact_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hermite_module_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hermite-module-certificate',
+        help='Independent CRT/codimension audit of the Hermite interpolation module.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hermite_module_certificate.main.")
+    p.set_defaults(func=command_hermite_module_certificate)
+
+
+def command_hermite_module_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hermite_module_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hermite_module_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hermite_parameter_theorem(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hermite-parameter-theorem',
+        help='Exact arithmetic for a uniform Hermite streaming theorem proposal.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hermite_parameter_theorem.main.")
+    p.set_defaults(func=command_hermite_parameter_theorem)
+
+
+def command_hermite_parameter_theorem(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hermite_parameter_theorem import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hermite_parameter_theorem.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hermite_pinned_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hermite-pinned-decoder',
+        help='Pinned Hasse-differential decoding; no native quantum execution or novelty claim.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hermite_pinned_decoder.main.")
+    p.set_defaults(func=command_hermite_pinned_decoder)
+
+
+def command_hermite_pinned_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hermite_pinned_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hermite_pinned_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hermite_reversible_workspace(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hermite-reversible-workspace',
+        help='Classical reversal controls for a proposed hybrid reversible Hermite decoder.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hermite_reversible_workspace.main.")
+    p.set_defaults(func=command_hermite_reversible_workspace)
+
+
+def command_hermite_reversible_workspace(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hermite_reversible_workspace import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hermite_reversible_workspace.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hermite_streaming_composition(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hermite-streaming-composition',
+        help='Finite identity controls for the proposed Hermite streaming composition.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hermite_streaming_composition.main.")
+    p.set_defaults(func=command_hermite_streaming_composition)
+
+
+def command_hermite_streaming_composition(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hermite_streaming_composition import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hermite_streaming_composition.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hermitian_qutrit_pilot(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hermitian-qutrit-pilot',
+        help='Physical qutrit pilot test: Hermitian completion and a matched MPS baseline.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hermitian_qutrit_pilot.main.")
+    p.set_defaults(func=command_hermitian_qutrit_pilot)
+
+
+def command_hermitian_qutrit_pilot(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hermitian_qutrit_pilot import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hermitian_qutrit_pilot.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_hidden_shift_public_evaluator_admission_theorem(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hidden-shift-public-evaluator-admission-theorem',
+        help='Admission theorem for explicit public-base hidden-shift phase families.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_hidden_shift_public_evaluator_admission_theorem)
+
+
+def command_hidden_shift_public_evaluator_admission_theorem(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.hidden_shift_public_evaluator_admission_theorem import write_public_evaluator_admission_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_public_evaluator_admission_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_public_evaluator_admission_report()
+    validation = validate_registry()
+    print('hidden_shift_public_evaluator_admission_theorem complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_hpgp_coset_interface(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hpgp-coset-interface',
+        help='Scope controls for reducing nilpotent cosets to known polynomial graphs.',
+    )
+    p.set_defaults(func=command_hpgp_coset_interface)
+
+
+def command_hpgp_coset_interface(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.hpgp_coset_interface import report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_hsp_campaign_claim_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'hsp-campaign-claim-audit',
+        help='Scoped corrections to campaign HSP and hidden-shift impossibility claims.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.hsp_campaign_claim_audit.main.")
+    p.set_defaults(func=command_hsp_campaign_claim_audit)
+
+
+def command_hsp_campaign_claim_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.hsp_campaign_claim_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/hsp_campaign_claim_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_babai(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-babai',
+        help='Exact classical Babai test on the frozen integer-character lattice.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_babai.main.")
+    p.set_defaults(func=command_integer_character_babai)
+
+
+def command_integer_character_babai(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_babai import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_babai.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_feedback(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-feedback',
+        help='Full-target feedback, multilevel beam search, J16 scaling, and 924-bit cosine attacks.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_feedback.main.")
+    p.set_defaults(func=command_integer_character_feedback)
+
+
+def command_integer_character_feedback(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_feedback import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_feedback.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_interpolation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-interpolation',
+        help='Public prime-power character interpolation via bounded rational decoding.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_interpolation.main.")
+    p.set_defaults(func=command_integer_character_interpolation)
+
+
+def command_integer_character_interpolation(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_interpolation import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_interpolation.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_near_vector(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-near-vector',
+        help='Guarded Fourier-to-near-vector reduction for an explicit dual lattice.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_near_vector.main.")
+    p.set_defaults(func=command_integer_character_near_vector)
+
+
+def command_integer_character_near_vector(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_near_vector import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_near_vector.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_primitive_coset(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-primitive-coset',
+        help='Classical primitive-coset attack on the weighted resonance task.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_primitive_coset.main.")
+    p.set_defaults(func=command_integer_character_primitive_coset)
+
+
+def command_integer_character_primitive_coset(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_primitive_coset import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_primitive_coset.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_readset(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-readset',
+        help='Conditional scaling test for target-blind candidate lists, not CVP hardness.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_readset.main.")
+    p.set_defaults(func=command_integer_character_readset)
+
+
+def command_integer_character_readset(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_readset import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_readset.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_resonance(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-resonance',
+        help='Primitive-character application of the guarded sampler, not a speedup.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_resonance.main.")
+    p.set_defaults(func=command_integer_character_resonance)
+
+
+def command_integer_character_resonance(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_resonance import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_resonance.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_sine_box(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-sine-box',
+        help='Parameterized simultaneous phase alignment using a decoded sine-box source.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_sine_box.main.")
+    p.set_defaults(func=command_integer_character_sine_box)
+
+
+def command_integer_character_sine_box(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_sine_box import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_sine_box.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_integer_character_uniform(subparsers) -> None:
+    p = subparsers.add_parser(
+        'integer-character-uniform',
+        help='Review-pending uniform algorithm and error budget, not a speedup claim.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.integer_character_uniform.main.")
+    p.set_defaults(func=command_integer_character_uniform)
+
+
+def command_integer_character_uniform(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.integer_character_uniform import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/integer_character_uniform.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_interval_character_rounding(subparsers) -> None:
+    p = subparsers.add_parser(
+        'interval-character-rounding',
+        help='Constructive classical interval RS-ISIS using a bounded character basis.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.interval_character_rounding.main.")
+    p.set_defaults(func=command_interval_character_rounding)
+
+
+def command_interval_character_rounding(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.interval_character_rounding import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/interval_character_rounding.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_interval_local_lemma(subparsers) -> None:
+    p = subparsers.add_parser(
+        'interval-local-lemma',
+        help='Local-resampling classical interval search on VERIFIED sparse RS frames.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.interval_local_lemma.main.")
+    p.set_defaults(func=command_interval_local_lemma)
+
+
+def command_interval_local_lemma(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.interval_local_lemma import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/interval_local_lemma.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_interval_soft_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'interval-soft-decoder',
+        help='Explicit full-RS interval search: execute a known receiver and try to kill it.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.interval_soft_decoder.main.")
+    p.set_defaults(func=command_interval_soft_decoder)
+
+
+def command_interval_soft_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.interval_soft_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/interval_soft_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_interval_split_fibers(subparsers) -> None:
+    p = subparsers.add_parser(
+        'interval-split-fibers',
+        help='Divisor-free public kernel construction from two split polynomial fibers.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.interval_split_fibers.main.")
+    p.set_defaults(func=command_interval_split_fibers)
+
+
+def command_interval_split_fibers(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.interval_split_fibers import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/interval_split_fibers.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_interval_subgroup_rounding(subparsers) -> None:
+    p = subparsers.add_parser(
+        'interval-subgroup-rounding',
+        help='Sparse translation-frame classical attack on full-prime RS interval search.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.interval_subgroup_rounding.main.")
+    p.set_defaults(func=command_interval_subgroup_rounding)
+
+
+def command_interval_subgroup_rounding(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.interval_subgroup_rounding import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/interval_subgroup_rounding.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_inverse_trace_gibbs_target(subparsers) -> None:
+    p = subparsers.add_parser(
+        'inverse-trace-gibbs-target',
+        help='Native inverse-trace Gibbs target: a conditional classical attack reduction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.inverse_trace_gibbs_target.main.")
+    p.set_defaults(func=command_inverse_trace_gibbs_target)
+
+
+def command_inverse_trace_gibbs_target(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.inverse_trace_gibbs_target import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/inverse_trace_gibbs_target.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_inverse_trace_quadratic_closure(subparsers) -> None:
+    p = subparsers.add_parser(
+        'inverse-trace-quadratic-closure',
+        help='Binary degree-two closure countercertificates, not an algebraic lower bound.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.inverse_trace_quadratic_closure.main.")
+    p.set_defaults(func=command_inverse_trace_quadratic_closure)
+
+
+def command_inverse_trace_quadratic_closure(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.inverse_trace_quadratic_closure import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/inverse_trace_quadratic_closure.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_jacobi_known_norm_reduction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'jacobi-known-norm-reduction',
+        help='Public Jacobi data meet a classical known-norm recovery theorem.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.jacobi_known_norm_reduction.main.")
+    p.set_defaults(func=command_jacobi_known_norm_reduction)
+
+
+def command_jacobi_known_norm_reduction(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.jacobi_known_norm_reduction import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/jacobi_known_norm_reduction.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_jacobi_surface_reconstruction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'jacobi-surface-reconstruction',
+        help='Exact Jacobi/CM experiment for split Fermat SURFACES, not a quantum oracle.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.jacobi_surface_reconstruction.main.")
+    p.set_defaults(func=command_jacobi_surface_reconstruction)
+
+
+def command_jacobi_surface_reconstruction(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.jacobi_surface_reconstruction import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/jacobi_surface_reconstruction.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_jet_oracle_homogenization(subparsers) -> None:
+    p = subparsers.add_parser(
+        'jet-oracle-homogenization',
+        help='Public query compiler for the deterministic polynomial-jet oracle lift.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.jet_oracle_homogenization.main.")
+    p.set_defaults(func=command_jet_oracle_homogenization)
+
+
+def command_jet_oracle_homogenization(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.jet_oracle_homogenization import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/jet_oracle_homogenization.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_jet_tuple_oracle_central_descent_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'jet-tuple-oracle-central-descent-audit',
+        help='Deterministic tuple-oracle to nondestructive central-character descent verifier and arbitrary-H filtered-chart rebuil...',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.jet_tuple_oracle_central_descent_audit.main.")
+    p.set_defaults(func=command_jet_tuple_oracle_central_descent_audit)
+
+
+def command_jet_tuple_oracle_central_descent_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.jet_tuple_oracle_central_descent_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/jet_tuple_oracle_central_descent_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_known_preparation_coherent_reflection(subparsers) -> None:
+    p = subparsers.add_parser(
+        'known-preparation-coherent-reflection',
+        help='Costed fixed-bank pure-seed reflections and source-contract falsifiers.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.known_preparation_coherent_reflection.main.")
+    p.set_defaults(func=command_known_preparation_coherent_reflection)
+
+
+def command_known_preparation_coherent_reflection(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.known_preparation_coherent_reflection import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/known_preparation_coherent_reflection.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_known_preparation_packet_simulation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'known-preparation-packet-simulation',
+        help='Same-original-data simulation of measured native phase compression.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.known_preparation_packet_simulation.main.")
+    p.set_defaults(func=command_known_preparation_packet_simulation)
+
+
+def command_known_preparation_packet_simulation(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.known_preparation_packet_simulation import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/known_preparation_packet_simulation.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_known_reflection_tensor_simulation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'known-reflection-tensor-simulation',
+        help='Exact rational tensor counterpart for known full-system seed reflections.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.known_reflection_tensor_simulation.main.")
+    p.set_defaults(func=command_known_reflection_tensor_simulation)
+
+
+def command_known_reflection_tensor_simulation(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.known_reflection_tensor_simulation import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/known_reflection_tensor_simulation.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_lattice_product_phase_source(subparsers) -> None:
+    p = subparsers.add_parser(
+        'lattice-product-phase-source',
+        help='Product-group Fourier readout of the public sine-localized lattice parent.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.lattice_product_phase_source.main.")
+    p.set_defaults(func=command_lattice_product_phase_source)
+
+
+def command_lattice_product_phase_source(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.lattice_product_phase_source import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/lattice_product_phase_source.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_mersenne_carry_walsh(subparsers) -> None:
+    p = subparsers.add_parser(
+        'mersenne-carry-walsh',
+        help='Exact 2-adic moment/carry evaluation, with explicit optional work caps.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.mersenne_carry_walsh.main.")
+    p.set_defaults(func=command_mersenne_carry_walsh)
+
+
+def command_mersenne_carry_walsh(args: argparse.Namespace) -> int:
+    from theorems.mersenne_carry_walsh import main as _mod_main
+    try:
+        rc = _mod_main(list(args.extra_args))
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    return 0 if rc is None else int(rc)
+
+
+def add_mersenne_global_structure(subparsers) -> None:
+    p = subparsers.add_parser(
+        'mersenne-global-structure',
+        help='Exact certificates for MDS completion moments and coordinate Schmidt ranks.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.mersenne_global_structure.main.")
+    p.set_defaults(func=command_mersenne_global_structure)
+
+
+def command_mersenne_global_structure(args: argparse.Namespace) -> int:
+    from theorems.mersenne_global_structure import main as _mod_main
+    try:
+        rc = _mod_main(list(args.extra_args))
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    return 0 if rc is None else int(rc)
+
+
+def add_mersenne_partial_norm_filter(subparsers) -> None:
+    p = subparsers.add_parser(
+        'mersenne-partial-norm-filter',
+        help='Exact filter for balanced low-degree partial-norm factors, not native search.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.mersenne_partial_norm_filter.main.")
+    p.set_defaults(func=command_mersenne_partial_norm_filter)
+
+
+def command_mersenne_partial_norm_filter(args: argparse.Namespace) -> int:
+    from theorems.mersenne_partial_norm_filter import main as _mod_main
+    try:
+        rc = _mod_main(list(args.extra_args))
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    return 0 if rc is None else int(rc)
+
+
+def add_mersenne_reciprocal_access(subparsers) -> None:
+    p = subparsers.add_parser(
+        'mersenne-reciprocal-access',
+        help='Bounded access controls for the tagged Mersenne reciprocal family.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.mersenne_reciprocal_access.main.")
+    p.set_defaults(func=command_mersenne_reciprocal_access)
+
+
+def command_mersenne_reciprocal_access(args: argparse.Namespace) -> int:
+    from theorems.mersenne_reciprocal_access import main as _mod_main
+    try:
+        rc = _mod_main(list(args.extra_args))
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    return 0 if rc is None else int(rc)
+
+
+def add_mersenne_reciprocal_curve(subparsers) -> None:
+    p = subparsers.add_parser(
+        'mersenne-reciprocal-curve',
+        help='Bounded primitives for explicitly tagged Mersenne reciprocal-trace inputs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.mersenne_reciprocal_curve.main.")
+    p.set_defaults(func=command_mersenne_reciprocal_curve)
+
+
+def command_mersenne_reciprocal_curve(args: argparse.Namespace) -> int:
+    from theorems.mersenne_reciprocal_curve import main as _mod_main
+    try:
+        rc = _mod_main(list(args.extra_args))
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    return 0 if rc is None else int(rc)
+
+
+def add_mersenne_scalar_flats(subparsers) -> None:
+    p = subparsers.add_parser(
+        'mersenne-scalar-flats',
+        help='Bounded direct accepted-flat classical attack on strict Mersenne inputs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.mersenne_scalar_flats.main.")
+    p.set_defaults(func=command_mersenne_scalar_flats)
+
+
+def command_mersenne_scalar_flats(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.mersenne_scalar_flats import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/mersenne_scalar_flats.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_module_ideal_metric_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'module-ideal-metric-audit',
+        help='Exact literature-linked falsifiers for missing module-to-ideal bridges.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.module_ideal_metric_audit.main.")
+    p.set_defaults(func=command_module_ideal_metric_audit)
+
+
+def command_module_ideal_metric_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.module_ideal_metric_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/module_ideal_metric_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_moment_target_masking(subparsers) -> None:
+    p = subparsers.add_parser(
+        'moment-target-masking',
+        help='Fixed-target classical moment-square search by paid native-variable masking.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.moment_target_masking.main.")
+    p.set_defaults(func=command_moment_target_masking)
+
+
+def command_moment_target_masking(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.moment_target_masking import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/moment_target_masking.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_moore_common_algebra_stabilizer_backend(subparsers) -> None:
+    p = subparsers.add_parser(
+        'moore-common-algebra-stabilizer-backend',
+        help='Elementary common-matrix-algebra (J^nu = 0, nu <= p) Moore-form stabilizer',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.moore_common_algebra_stabilizer_backend.main.")
+    p.set_defaults(func=command_moore_common_algebra_stabilizer_backend)
+
+
+def command_moore_common_algebra_stabilizer_backend(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.moore_common_algebra_stabilizer_backend import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/moore_common_algebra_stabilizer_backend.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_moore_gradient_filter(subparsers) -> None:
+    p = subparsers.add_parser(
+        'moore-gradient-filter',
+        help='Semantic Moore-form recognition from a public division-free circuit.',
+    )
+    p.set_defaults(func=command_moore_gradient_filter)
+
+
+def command_moore_gradient_filter(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.moore_gradient_filter import report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_nil3_cocycle_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'nil3-cocycle-receiver',
+        help='Explicit class-three BCH groups and a finite cyclic-HSP receiver control.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.nil3_cocycle_receiver.main.")
+    p.set_defaults(func=command_nil3_cocycle_receiver)
+
+
+def command_nil3_cocycle_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.nil3_cocycle_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/nil3_cocycle_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_nil3_complete_budget(subparsers) -> None:
+    p = subparsers.add_parser(
+        'nil3-complete-budget',
+        help='Exact resource/error envelope for the PROPOSED class-three composition.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.nil3_complete_budget.main.")
+    p.set_defaults(func=command_nil3_complete_budget)
+
+
+def command_nil3_complete_budget(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.nil3_complete_budget import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/nil3_complete_budget.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_nil3_guarded_cyclic_dispatch(subparsers) -> None:
+    p = subparsers.add_parser(
+        'nil3-guarded-cyclic-dispatch',
+        help='Standalone guarded trivial/normal/transverse/abelian cyclic-H dispatcher.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.nil3_guarded_cyclic_dispatch.main.")
+    p.set_defaults(func=command_nil3_guarded_cyclic_dispatch)
+
+
+def command_nil3_guarded_cyclic_dispatch(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.nil3_guarded_cyclic_dispatch import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/nil3_guarded_cyclic_dispatch.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_nil3_normal_word_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'nil3-normal-word-bridge',
+        help='Public normal-word to class-three Lie-coordinate bridge, p>3.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.nil3_normal_word_bridge.main.")
+    p.set_defaults(func=command_nil3_normal_word_bridge)
+
+
+def command_nil3_normal_word_bridge(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.nil3_normal_word_bridge import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/nil3_normal_word_bridge.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_nil3_polynomial_hiding_attack(subparsers) -> None:
+    p = subparsers.add_parser(
+        'nil3-polynomial-hiding-attack',
+        help='Classical baseline for polynomial-valued bounded-class HSP instances.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.nil3_polynomial_hiding_attack.main.")
+    p.set_defaults(func=command_nil3_polynomial_hiding_attack)
+
+
+def command_nil3_polynomial_hiding_attack(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.nil3_polynomial_hiding_attack import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/nil3_polynomial_hiding_attack.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_noisy_coset_lpn_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'noisy-coset-lpn-boundary',
+        help='Exact noisy-coset access reduction and scoped purification cost controls.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.noisy_coset_lpn_boundary.main.")
+    p.set_defaults(func=command_noisy_coset_lpn_boundary)
+
+
+def command_noisy_coset_lpn_boundary(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.noisy_coset_lpn_boundary import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/noisy_coset_lpn_boundary.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_nonabelian_jet_homogenization(subparsers) -> None:
+    p = subparsers.add_parser(
+        'nonabelian-jet-homogenization',
+        help='Exact control algebra for a provisional nonabelian polynomial-jet lift.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.nonabelian_jet_homogenization.main.")
+    p.set_defaults(func=command_nonabelian_jet_homogenization)
+
+
+def command_nonabelian_jet_homogenization(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.nonabelian_jet_homogenization import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/nonabelian_jet_homogenization.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_nonlinear_filter_pinning(subparsers) -> None:
+    p = subparsers.add_parser(
+        'nonlinear-filter-pinning',
+        help='Can positive sparse residual pinning replace a nonlinear DQI filter?',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.nonlinear_filter_pinning.main.")
+    p.set_defaults(func=command_nonlinear_filter_pinning)
+
+
+def command_nonlinear_filter_pinning(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.nonlinear_filter_pinning import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/nonlinear_filter_pinning.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_nonlinear_residual_lift(subparsers) -> None:
+    p = subparsers.add_parser(
+        'nonlinear-residual-lift',
+        help="Exact feasibility audit of the nonlinear residual chain's quadratic lift.",
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.nonlinear_residual_lift.main.")
+    p.set_defaults(func=command_nonlinear_residual_lift)
+
+
+def command_nonlinear_residual_lift(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.nonlinear_residual_lift import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/nonlinear_residual_lift.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_opi_filter_tail_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'opi-filter-tail-certificate',
+        help='Exact OPI filter moments and independently checked rational tail bounds.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.opi_filter_tail_certificate.main.")
+    p.set_defaults(func=command_opi_filter_tail_certificate)
+
+
+def command_opi_filter_tail_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.opi_filter_tail_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/opi_filter_tail_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_outer_coded_chirp_probe(subparsers) -> None:
+    p = subparsers.add_parser(
+        'outer-coded-chirp-probe',
+        help='Test an outer-coded quadratic-phase receiver against native classical search.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.outer_coded_chirp_probe.main.")
+    p.set_defaults(func=command_outer_coded_chirp_probe)
+
+
+def command_outer_coded_chirp_probe(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.outer_coded_chirp_probe import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/outer_coded_chirp_probe.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_paired_residual_classical(subparsers) -> None:
+    p = subparsers.add_parser(
+        'paired-residual-classical',
+        help="Feasible classical search in the paired residual problem's information manifold.",
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.paired_residual_classical.main.")
+    p.set_defaults(func=command_paired_residual_classical)
+
+
+def command_paired_residual_classical(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.paired_residual_classical import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/paired_residual_classical.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_paired_residual_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'paired-residual-decoder',
+        help='Single-polynomial paired DQI with an observable-guarded collaborative decoder.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.paired_residual_decoder.main.")
+    p.set_defaults(func=command_paired_residual_decoder)
+
+
+def command_paired_residual_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.paired_residual_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/paired_residual_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_planted_mis_pair_closure(subparsers) -> None:
+    p = subparsers.add_parser(
+        'planted-mis-pair-closure',
+        help='Graph-only recovery of a planted independent set with a two-seed separator.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.planted_mis_pair_closure.main.")
+    p.set_defaults(func=command_planted_mis_pair_closure)
+
+
+def command_planted_mis_pair_closure(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.planted_mis_pair_closure import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/planted_mis_pair_closure.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_planted_mis_star_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'planted-mis-star-certificate',
+        help='Optimality certificate for protected planting with disjoint-star deletions.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.planted_mis_star_certificate.main.")
+    p.set_defaults(func=command_planted_mis_star_certificate)
+
+
+def command_planted_mis_star_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.planted_mis_star_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/planted_mis_star_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_polar_conditional_sampler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'polar-conditional-sampler',
+        help='Exact-arithmetic polar SC shaping as a classical Gibbs competitor.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.polar_conditional_sampler.main.")
+    p.set_defaults(func=command_polar_conditional_sampler)
+
+
+def command_polar_conditional_sampler(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.polar_conditional_sampler import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/polar_conditional_sampler.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_polar_source_design(subparsers) -> None:
+    p = subparsers.add_parser(
+        'polar-source-design',
+        help='Finite certified polar source design for native random-sign Gibbs sampling.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.polar_source_design.main.")
+    p.set_defaults(func=command_polar_source_design)
+
+
+def command_polar_source_design(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.polar_source_design import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/polar_source_design.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_polynomial_orbit_module(subparsers) -> None:
+    p = subparsers.add_parser(
+        'polynomial-orbit-module',
+        help='Capped classical orbit-span discovery from a public polynomial evaluator.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.polynomial_orbit_module.main.")
+    p.set_defaults(func=command_polynomial_orbit_module)
+
+
+def command_polynomial_orbit_module(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.polynomial_orbit_module import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/polynomial_orbit_module.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_prime_character_exterior_bound(subparsers) -> None:
+    p = subparsers.add_parser(
+        'prime-character-exterior-bound',
+        help='A fixed-input classical OPI bound using exterior-power character traces.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.prime_character_exterior_bound.main.")
+    p.set_defaults(func=command_prime_character_exterior_bound)
+
+
+def command_prime_character_exterior_bound(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.prime_character_exterior_bound import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/prime_character_exterior_bound.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_prime_character_interleaved_probe(subparsers) -> None:
+    p = subparsers.add_parser(
+        'prime-character-interleaved-probe',
+        help='Test a shared-support interleaved-decoder bypass without changing its objective.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.prime_character_interleaved_probe.main.")
+    p.set_defaults(func=command_prime_character_interleaved_probe)
+
+
+def command_prime_character_interleaved_probe(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.prime_character_interleaved_probe import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/prime_character_interleaved_probe.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_prime_character_morse_attack(subparsers) -> None:
+    p = subparsers.add_parser(
+        'prime-character-morse-attack',
+        help='Fixed-input classical OPI certificates via tame Morse rational maps.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.prime_character_morse_attack.main.")
+    p.set_defaults(func=command_prime_character_morse_attack)
+
+
+def command_prime_character_morse_attack(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.prime_character_morse_attack import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/prime_character_morse_attack.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_prime_character_norm_attack(subparsers) -> None:
+    p = subparsers.add_parser(
+        'prime-character-norm-attack',
+        help='Classical quadratic-extension norm attack on explicit mixed-coset OPI.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.prime_character_norm_attack.main.")
+    p.set_defaults(func=command_prime_character_norm_attack)
+
+
+def command_prime_character_norm_attack(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.prime_character_norm_attack import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/prime_character_norm_attack.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_prime_character_opi(subparsers) -> None:
+    p = subparsers.add_parser(
+        'prime-character-opi',
+        help='Explicit prime-field character OPI and a constructive power-completion attack.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.prime_character_opi.main.")
+    p.set_defaults(func=command_prime_character_opi)
+
+
+def command_prime_character_opi(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.prime_character_opi import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/prime_character_opi.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_prime_character_phase_feedback(subparsers) -> None:
+    p = subparsers.add_parser(
+        'prime-character-phase-feedback',
+        help='Execute an auxiliary-measurement repair and charge its encoded phase action.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.prime_character_phase_feedback.main.")
+    p.set_defaults(func=command_prime_character_phase_feedback)
+
+
+def command_prime_character_phase_feedback(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.prime_character_phase_feedback import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/prime_character_phase_feedback.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_product_channel_erasure_ceiling(subparsers) -> None:
+    p = subparsers.add_parser(
+        'product-channel-erasure-ceiling',
+        help='Scalable affine-erasure ceiling, with named minimum-error benchmarks.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.product_channel_erasure_ceiling.main.")
+    p.set_defaults(func=command_product_channel_erasure_ceiling)
+
+
+def command_product_channel_erasure_ceiling(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.product_channel_erasure_ceiling import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/product_channel_erasure_ceiling.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_reciprocal_affine_pencil(subparsers) -> None:
+    p = subparsers.add_parser(
+        'reciprocal-affine-pencil',
+        help='Complete classical search on a chosen reciprocal-affine pencil.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.reciprocal_affine_pencil.main.")
+    p.set_defaults(func=command_reciprocal_affine_pencil)
+
+
+def command_reciprocal_affine_pencil(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.reciprocal_affine_pencil import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/reciprocal_affine_pencil.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_reciprocal_trace_flats(subparsers) -> None:
+    p = subparsers.add_parser(
+        'reciprocal-trace-flats',
+        help='Scalar-normalized accepted flats for the native reciprocal-trace task.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.reciprocal_trace_flats.main.")
+    p.set_defaults(func=command_reciprocal_trace_flats)
+
+
+def command_reciprocal_trace_flats(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.reciprocal_trace_flats import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/reciprocal_trace_flats.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_reciprocal_trace_source_access(subparsers) -> None:
+    p = subparsers.add_parser(
+        'reciprocal-trace-source-access',
+        help='Classical Fourier-source access via known binary elliptic point counting.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.reciprocal_trace_source_access.main.")
+    p.set_defaults(func=command_reciprocal_trace_source_access)
+
+
+def command_reciprocal_trace_source_access(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.reciprocal_trace_source_access import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/reciprocal_trace_source_access.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_rectangular_character_sampler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'rectangular-character-sampler',
+        help='Classical QCT basis-column sampling via the known rim-hook correspondence.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.rectangular_character_sampler.main.")
+    p.set_defaults(func=command_rectangular_character_sampler)
+
+
+def command_rectangular_character_sampler(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.rectangular_character_sampler import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/rectangular_character_sampler.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_recursive_jet_recovery(subparsers) -> None:
+    p = subparsers.add_parser(
+        'recursive-jet-recovery',
+        help='Public section composition and whole-recursion resource contracts.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.recursive_jet_recovery.main.")
+    p.set_defaults(func=command_recursive_jet_recovery)
+
+
+def command_recursive_jet_recovery(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.recursive_jet_recovery import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/recursive_jet_recovery.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_relative_gibbs_worldline(subparsers) -> None:
+    p = subparsers.add_parser(
+        'relative-gibbs-worldline',
+        help='Matched classical sampling audit for the relative-decoding spin-chain target.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.relative_gibbs_worldline.main.")
+    p.set_defaults(func=command_relative_gibbs_worldline)
+
+
+def command_relative_gibbs_worldline(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.relative_gibbs_worldline import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/relative_gibbs_worldline.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_right_abelian_induced_source(subparsers) -> None:
+    p = subparsers.add_parser(
+        'right-abelian-induced-source',
+        help='Noncentral right-fiber Fourier source and a larger-scope Lie witness.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.right_abelian_induced_source.main.")
+    p.set_defaults(func=command_right_abelian_induced_source)
+
+
+def command_right_abelian_induced_source(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.right_abelian_induced_source import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/right_abelian_induced_source.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_scalar_fermat_solver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'scalar-fermat-solver',
+        help='Verified scalar Fermat witnesses for public Rees moment designs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.scalar_fermat_solver.main.")
+    p.set_defaults(func=command_scalar_fermat_solver)
+
+
+def command_scalar_fermat_solver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.scalar_fermat_solver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/scalar_fermat_solver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_singer_residual_hardness(subparsers) -> None:
+    p = subparsers.add_parser(
+        'singer-residual-hardness',
+        help='Singer hidden-shift access audit: reconstruct geometry, expose residual DLog.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.singer_residual_hardness.main.")
+    p.set_defaults(func=command_singer_residual_hardness)
+
+
+def command_singer_residual_hardness(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.singer_residual_hardness import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/singer_residual_hardness.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_singer_shor_access_closure(subparsers) -> None:
+    p = subparsers.add_parser(
+        'singer-shor-access-closure',
+        help='Known-solver closure of public-field Singer membership shifts.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.singer_shor_access_closure.main.")
+    p.set_defaults(func=command_singer_shor_access_closure)
+
+
+def command_singer_shor_access_closure(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.singer_shor_access_closure import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/singer_shor_access_closure.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_state_hsp_dhsp_scope(subparsers) -> None:
+    p = subparsers.add_parser(
+        'state-hsp-dhsp-scope',
+        help='StateHSP literature applicability audit for the existing DHSP source.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.state_hsp_dhsp_scope.main.")
+    p.set_defaults(func=command_state_hsp_dhsp_scope)
+
+
+def command_state_hsp_dhsp_scope(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.state_hsp_dhsp_scope import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/state_hsp_dhsp_scope.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_state_isomorphism_transfer(subparsers) -> None:
+    p = subparsers.add_parser(
+        'state-isomorphism-transfer',
+        help='Evidence-gated circuit-state-isomorphism transfer to native hidden shift.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.state_isomorphism_transfer.main.")
+    p.set_defaults(func=command_state_isomorphism_transfer)
+
+
+def command_state_isomorphism_transfer(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.state_isomorphism_transfer import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/state_isomorphism_transfer.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_structured_edcp_upstream_mixing(subparsers) -> None:
+    p = subparsers.add_parser(
+        'structured-edcp-upstream-mixing',
+        help='Upstream mixing, exact negacyclic carry lifts, and forward source repair for Structured EDCP.',
+    )
+    p.add_argument("--write", action="store_true", help="Write report artifact.")
+    p.set_defaults(func=command_structured_edcp_upstream_mixing)
+
+
+def command_structured_edcp_upstream_mixing(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.structured_edcp_upstream_mixing import build_analytic_scaling_table as _read_fn, write_structured_edcp_upstream_mixing_report as _write_fn
+    payload = _write_fn() if args.write else _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_symbolic_scalar_phase_erasure(subparsers) -> None:
+    p = subparsers.add_parser(
+        'symbolic-scalar-phase-erasure',
+        help='Sparse symbolic-scalar phase-erasure adapter and certified class-descent controller.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.symbolic_scalar_phase_erasure.main.")
+    p.set_defaults(func=command_symbolic_scalar_phase_erasure)
+
+
+def command_symbolic_scalar_phase_erasure(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.symbolic_scalar_phase_erasure import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/symbolic_scalar_phase_erasure.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_tensor_train_pgroup_stabilizer(subparsers) -> None:
+    p = subparsers.add_parser(
+        'tensor-train-pgroup-stabilizer',
+        help='Exact, scoped classical stabilizers of explicit finite-field tensor trains.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.tensor_train_pgroup_stabilizer.main.")
+    p.set_defaults(func=command_tensor_train_pgroup_stabilizer)
+
+
+def command_tensor_train_pgroup_stabilizer(args: argparse.Namespace) -> int:
+    from theorems.tensor_train_pgroup_stabilizer import main as _mod_main
+    try:
+        rc = _mod_main(list(args.extra_args))
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_adaptive_shell(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-adaptive-shell',
+        help='Target-adaptive native shell enumeration with exact simplex/projector cuts.',
+    )
+    p.set_defaults(func=command_ternary_adaptive_shell)
+
+
+def command_ternary_adaptive_shell(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_adaptive_shell import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_affine_line_extractor(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-affine-line-extractor',
+        help='Clean native affine-line extractor and exact random-label coverage gate.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_affine_line_extractor.main.")
+    p.set_defaults(func=command_ternary_affine_line_extractor)
+
+
+def command_ternary_affine_line_extractor(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_affine_line_extractor import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_affine_line_extractor.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_batch_fiber_compiler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-batch-fiber-compiler',
+        help='Balanced native low-frequency fibers and a COSTED batch extractor reference.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_batch_fiber_compiler.main.")
+    p.set_defaults(func=command_ternary_batch_fiber_compiler)
+
+
+def command_ternary_batch_fiber_compiler(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_batch_fiber_compiler import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_batch_fiber_compiler.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_blind_product_gate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-blind-product-gate',
+        help='Label-independent product POVM copy gate, including opposite secrets.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_blind_product_gate.main.")
+    p.set_defaults(func=command_ternary_blind_product_gate)
+
+
+def command_ternary_blind_product_gate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_blind_product_gate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_blind_product_gate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_bpqm_block(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-bpqm-block',
+        help='Extrinsic ternary tree schedules, exact erasure maps, and coherent DAG lowering.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_bpqm_block.main.")
+    p.set_defaults(func=command_ternary_bpqm_block)
+
+
+def command_ternary_bpqm_block(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_bpqm_block import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_bpqm_block.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_bpqm_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-bpqm-certificate',
+        help='One-sided physical degradation certificates for signed ternary BPQM.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_bpqm_certificate.main.")
+    p.set_defaults(func=command_ternary_bpqm_certificate)
+
+
+def command_ternary_bpqm_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_bpqm_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_bpqm_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_carry_packets(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-carry-packets',
+        help='Native odd-level cyclotomic kernel packets, not IID phase-state outputs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_carry_packets.main.")
+    p.set_defaults(func=command_ternary_carry_packets)
+
+
+def command_ternary_carry_packets(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_carry_packets import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_carry_packets.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_character_cyclic_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-character-cyclic-decoder',
+        help='Finite cyclic Fourier-positivity repair of the native character SDP.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_character_cyclic_decoder.main.")
+    p.set_defaults(func=command_ternary_character_cyclic_decoder)
+
+
+def command_ternary_character_cyclic_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_character_cyclic_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_character_cyclic_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_character_cyclic_gap_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-character-cyclic-gap-certificate',
+        help='Exact finite gaps after ALL represented complete cyclic positivity cuts.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_character_cyclic_gap_certificate.main.")
+    p.set_defaults(func=command_ternary_character_cyclic_gap_certificate)
+
+
+def command_ternary_character_cyclic_gap_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_character_cyclic_gap_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_character_cyclic_gap_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_character_joint_plane(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-character-joint-plane',
+        help='Exact nine-sector joint-law probes on represented order-three planes.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_character_joint_plane.main.")
+    p.set_defaults(func=command_ternary_character_joint_plane)
+
+
+def command_ternary_character_joint_plane(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_character_joint_plane import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_character_joint_plane.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_character_sdp_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-character-sdp-decoder',
+        help='A secret-blind SDP/rounding attempt for actual native covariant records.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_character_sdp_decoder.main.")
+    p.set_defaults(func=command_ternary_character_sdp_decoder)
+
+
+def command_ternary_character_sdp_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_character_sdp_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_character_sdp_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_character_sdp_gap_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-character-sdp-gap-certificate',
+        help='Exact finite non-tightness certificates for the native character SDP.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_character_sdp_gap_certificate.main.")
+    p.set_defaults(func=command_ternary_character_sdp_gap_certificate)
+
+
+def command_ternary_character_sdp_gap_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_character_sdp_gap_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_character_sdp_gap_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_character_synchronization(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-character-synchronization',
+        help='Exact native character-consistency audit for sparse Bochner relaxations.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_character_synchronization.main.")
+    p.set_defaults(func=command_ternary_character_synchronization)
+
+
+def command_ternary_character_synchronization(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_character_synchronization import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_character_synchronization.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_classical_sampling(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-classical-sampling',
+        help='Matched UniGen baseline for the ORIGINAL sparse ternary affine-exclusion CSP.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_classical_sampling.main.")
+    p.set_defaults(func=command_ternary_classical_sampling)
+
+
+def command_ternary_classical_sampling(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_classical_sampling import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_classical_sampling.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_coherent_edge_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-coherent-edge-receiver',
+        help='Native full-label coherent-edge least-trit receiver, with charged search.',
+    )
+    p.set_defaults(func=command_ternary_coherent_edge_receiver)
+
+
+def command_ternary_coherent_edge_receiver(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_coherent_edge_receiver import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_coherent_reliability(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-coherent-reliability',
+        help='Exact ternary message circuits and a division-free CORDIC rotation contract.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_coherent_reliability.main.")
+    p.set_defaults(func=command_ternary_coherent_reliability)
+
+
+def command_ternary_coherent_reliability(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_coherent_reliability import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_coherent_reliability.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_collective_character_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-collective-character-receiver',
+        help='Costed collective frequency evaluation with exact character feedforward.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_collective_character_receiver.main.")
+    p.set_defaults(func=command_ternary_collective_character_receiver)
+
+
+def command_ternary_collective_character_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_collective_character_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_collective_character_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_coloring_bpqm(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-coloring-bpqm',
+        help='A natural ternary BPQM-to-coloring hypothesis with singular-source checks.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_coloring_bpqm.main.")
+    p.set_defaults(func=command_ternary_coloring_bpqm)
+
+
+def command_ternary_coloring_bpqm(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_coloring_bpqm import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_coloring_bpqm.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_conditioned_sampling(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-conditioned-sampling',
+        help='Rank-conditioned rejection and count-window ternary isolation sampling.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_conditioned_sampling.main.")
+    p.set_defaults(func=command_ternary_conditioned_sampling)
+
+
+def command_ternary_conditioned_sampling(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_conditioned_sampling import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_conditioned_sampling.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_continuous_loop_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-continuous-loop-certificate',
+        help='Exact torus sum-of-squares search for the actual two-layer self loops.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_continuous_loop_certificate.main.")
+    p.set_defaults(func=command_ternary_continuous_loop_certificate)
+
+
+def command_ternary_continuous_loop_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_continuous_loop_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_continuous_loop_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_cordic_step(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-cordic-step',
+        help='Actual reversible variable-weight CORDIC decisions, updates and rotations.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_cordic_step.main.")
+    p.set_defaults(func=command_ternary_cordic_step)
+
+
+def command_ternary_cordic_step(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_cordic_step import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_cordic_step.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_correlated_packet_acquisition(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-correlated-packet-acquisition',
+        help='Original-native acquisition of correlated carry packets.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_correlated_packet_acquisition.main.")
+    p.set_defaults(func=command_ternary_correlated_packet_acquisition)
+
+
+def command_ternary_correlated_packet_acquisition(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_correlated_packet_acquisition import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_correlated_packet_acquisition.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_cubic_program_factory(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-cubic-program-factory',
+        help='Unmatched one-use native cubic-to-quadratic phase program factory.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_cubic_program_factory.main.")
+    p.set_defaults(func=command_ternary_cubic_program_factory)
+
+
+def command_ternary_cubic_program_factory(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_cubic_program_factory import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_cubic_program_factory.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_decoded_sampler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-decoded-sampler',
+        help='Unconditional q-ary decoder-to-product-coset sampling with actual BPQM gates.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_decoded_sampler.main.")
+    p.set_defaults(func=command_ternary_decoded_sampler)
+
+
+def command_ternary_decoded_sampler(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_decoded_sampler import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_decoded_sampler.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_decoder_filter(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-decoder-filter',
+        help='Executed finite-state audit of the published ternary decoder-to-filter reduction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_decoder_filter.main.")
+    p.set_defaults(func=command_ternary_decoder_filter)
+
+
+def command_ternary_decoder_filter(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_decoder_filter import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_decoder_filter.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_event_triangles(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-event-triangles',
+        help='Exact Boolean-event triangle separation of native pair moments.',
+    )
+    p.set_defaults(func=command_ternary_event_triangles)
+
+
+def command_ternary_event_triangles(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_event_triangles import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_flat_character_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-flat-character-certificate',
+        help='Exact finite-group flat certificate and conditional classical extraction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_flat_character_certificate.main.")
+    p.set_defaults(func=command_ternary_flat_character_certificate)
+
+
+def command_ternary_flat_character_certificate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_flat_character_certificate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_flat_character_certificate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_fourier_information(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-fourier-information',
+        help='Source-aware information cost of local Fourier reads of ridge outputs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_fourier_information.main.")
+    p.set_defaults(func=command_ternary_fourier_information)
+
+
+def command_ternary_fourier_information(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_fourier_information import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_fourier_information.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_full_record_cvp(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-full-record-cvp',
+        help='Full-record Euclidean native decoder with exact public lattice proposals.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_full_record_cvp.main.")
+    p.set_defaults(func=command_ternary_full_record_cvp)
+
+
+def command_ternary_full_record_cvp(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_full_record_cvp import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_full_record_cvp.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_gaussian_drive(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-gaussian-drive',
+        help='Costed Gaussian-endpoint sparse drive, not a hidden-secret decoder.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_gaussian_drive.main.")
+    p.set_defaults(func=command_ternary_gaussian_drive)
+
+
+def command_ternary_gaussian_drive(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_gaussian_drive import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_gaussian_drive.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_graph_reduction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-graph-reduction',
+        help='Graph-coloring test of two-fold ternary decoding and edge subdivision.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_graph_reduction.main.")
+    p.set_defaults(func=command_ternary_graph_reduction)
+
+
+def command_ternary_graph_reduction(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_graph_reduction import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_graph_reduction.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_hot_phase_mixer(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-hot-phase-mixer',
+        help='Actual hot phase/mixer fiber search and one-round native population law.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_hot_phase_mixer.main.")
+    p.set_defaults(func=command_ternary_hot_phase_mixer)
+
+
+def command_ternary_hot_phase_mixer(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_hot_phase_mixer import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_hot_phase_mixer.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_incidence_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-incidence-decoder',
+        help='Native line source and a final-field incidence decoder.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_incidence_decoder.main.")
+    p.set_defaults(func=command_ternary_incidence_decoder)
+
+
+def command_ternary_incidence_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_incidence_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_incidence_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_joint_realizability(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-joint-realizability',
+        help='Bounded joint local-marginal/PSD audit of an original native prefix.',
+    )
+    p.set_defaults(func=command_ternary_joint_realizability)
+
+
+def command_ternary_joint_realizability(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_joint_realizability import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_likelihood_gate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-likelihood-gate',
+        help='Exact orthogonal likelihoods of native ternary MUB measurement records.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_likelihood_gate.main.")
+    p.set_defaults(func=command_ternary_likelihood_gate)
+
+
+def command_ternary_likelihood_gate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_likelihood_gate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_likelihood_gate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_local_marginals(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-local-marginals',
+        help='Exact three-block realizability probes of a certified native PSD gap.',
+    )
+    p.set_defaults(func=command_ternary_local_marginals)
+
+
+def command_ternary_local_marginals(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_local_marginals import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_moment_psd(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-moment-psd',
+        help='Exact native moment positivity and bounded, proof-carrying quadratic cuts.',
+    )
+    p.set_defaults(func=command_ternary_moment_psd)
+
+
+def command_ternary_moment_psd(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_moment_psd import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_moment_psd_mixtures(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-moment-psd-mixtures',
+        help='Exact facial reduction and convex-mixture probes of native moment gaps.',
+    )
+    p.set_defaults(func=command_ternary_moment_psd_mixtures)
+
+
+def command_ternary_moment_psd_mixtures(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_moment_psd_mixtures import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_native_block_walk(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-native-block-walk',
+        help='Costed native block heat-bath sampler and exact local-move falsifiers.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_native_block_walk.main.")
+    p.set_defaults(func=command_ternary_native_block_walk)
+
+
+def command_ternary_native_block_walk(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_native_block_walk import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_native_block_walk.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_native_cvp_reduction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-native-cvp-reduction',
+        help='Source-specific near-exact Euclidean CVP reduction for measured native data.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_native_cvp_reduction.main.")
+    p.set_defaults(func=command_ternary_native_cvp_reduction)
+
+
+def command_ternary_native_cvp_reduction(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_native_cvp_reduction import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_native_cvp_reduction.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_native_dual_separation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-native-dual-separation',
+        help='Exact dual certificates for coupled native prefix infeasibility.',
+    )
+    p.set_defaults(func=command_ternary_native_dual_separation)
+
+
+def command_ternary_native_dual_separation(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_native_dual_separation import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_native_phase_identity(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-native-phase-identity',
+        help='Compact growing-depth native phase merges and randomized identity tests.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_native_phase_identity.main.")
+    p.set_defaults(func=command_ternary_native_phase_identity)
+
+
+def command_ternary_native_phase_identity(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_native_phase_identity import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_native_phase_identity.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_native_spectral_access(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-native-spectral-access',
+        help='Source-native access audit for proposed secret-phase spectral generators.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_native_spectral_access.main.")
+    p.set_defaults(func=command_ternary_native_spectral_access)
+
+
+def command_ternary_native_spectral_access(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_native_spectral_access import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_native_spectral_access.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_noise_degradation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-noise-degradation',
+        help='Conditional noisy-linear-to-native classical transcript reduction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_noise_degradation.main.")
+    p.set_defaults(func=command_ternary_noise_degradation)
+
+
+def command_ternary_noise_degradation(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_noise_degradation import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_noise_degradation.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_nonlinear_cycle_compiler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-nonlinear-cycle-compiler',
+        help='Canonical three-cycle coordinates erase the original index without ranks.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_nonlinear_cycle_compiler.main.")
+    p.set_defaults(func=command_ternary_nonlinear_cycle_compiler)
+
+
+def command_ternary_nonlinear_cycle_compiler(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_nonlinear_cycle_compiler import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_nonlinear_cycle_compiler.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_observable_moment_lift(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-observable-moment-lift',
+        help='Exact higher-rank falsifier and observable-basis repair for native moments.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_observable_moment_lift.main.")
+    p.set_defaults(func=command_ternary_observable_moment_lift)
+
+
+def command_ternary_observable_moment_lift(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_observable_moment_lift import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_observable_moment_lift.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_packet_line_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-packet-line-receiver',
+        help='Exact all-translation affine-line gate for one-use native cubic packets.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_packet_line_receiver.main.")
+    p.set_defaults(func=command_ternary_packet_line_receiver)
+
+
+def command_ternary_packet_line_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_packet_line_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_packet_line_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_packet_pauli_gate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-packet-pauli-gate',
+        help='Conditional native packet Pauli visibility, not a general receiver no-go.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_packet_pauli_gate.main.")
+    p.set_defaults(func=command_ternary_packet_pauli_gate)
+
+
+def command_ternary_packet_pauli_gate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_packet_pauli_gate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_packet_pauli_gate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_pair_conditioning(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-pair-conditioning',
+        help='Local source conditioning before coherent quotient decoding.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_pair_conditioning.main.")
+    p.set_defaults(func=command_ternary_pair_conditioning)
+
+
+def command_ternary_pair_conditioning(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_pair_conditioning import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_pair_conditioning.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_phase_depth(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-phase-depth',
+        help='Exact growing-depth ternary native phase derivatives and visibility gates.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_phase_depth.main.")
+    p.set_defaults(func=command_ternary_phase_depth)
+
+
+def command_ternary_phase_depth(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_phase_depth import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_phase_depth.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_phase_feedback(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-phase-feedback',
+        help='Causal public-phase feedback compiler and costed fixed-trine emulation.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_phase_feedback.main.")
+    p.set_defaults(func=command_ternary_phase_feedback)
+
+
+def command_ternary_phase_feedback(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_phase_feedback import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_phase_feedback.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_phase_qubit_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-phase-qubit-decoder',
+        help='Copy-only F3 phase-qubit base decoder with actual anti-trine readout.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_phase_qubit_decoder.main.")
+    p.set_defaults(func=command_ternary_phase_qubit_decoder)
+
+
+def command_ternary_phase_qubit_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_phase_qubit_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_phase_qubit_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_pointed_triples(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-pointed-triples',
+        help='Nonlinear native pointed three-witness construction and cover interface.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_pointed_triples.main.")
+    p.set_defaults(func=command_ternary_pointed_triples)
+
+
+def command_ternary_pointed_triples(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_pointed_triples import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_pointed_triples.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_prefix_integrality(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-prefix-integrality',
+        help='Exact primal certificates for native prefix relaxations and integrality gaps.',
+    )
+    p.set_defaults(func=command_ternary_prefix_integrality)
+
+
+def command_ternary_prefix_integrality(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_prefix_integrality import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_prefix_modular(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-prefix-modular',
+        help='Exact modulo-two shadows of actual native integer-prefix continuations.',
+    )
+    p.set_defaults(func=command_ternary_prefix_modular)
+
+
+def command_ternary_prefix_modular(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_prefix_modular import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_prefix_moments(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-prefix-moments',
+        help='Exact pairwise native moments conditioned on all assigned prefix equations.',
+    )
+    p.set_defaults(func=command_ternary_prefix_moments)
+
+
+def command_ternary_prefix_moments(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_prefix_moments import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_prefix_schmidt(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-prefix-schmidt',
+        help='Native prefix-measurement Schmidt spectrum and source-weighted MPS audit.',
+    )
+    p.set_defaults(func=command_ternary_prefix_schmidt)
+
+
+def command_ternary_prefix_schmidt(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_prefix_schmidt import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_product_trine(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-product-trine',
+        help='Physical product-trine receivers and a costed joint classical baseline.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_product_trine.main.")
+    p.set_defaults(func=command_ternary_product_trine)
+
+
+def command_ternary_product_trine(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_product_trine import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_product_trine.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_proper_marginal_gap(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-proper-marginal-gap',
+        help='Compressed exact proper-marginal/pair-PSD representation falsifiers.',
+    )
+    p.set_defaults(func=command_ternary_proper_marginal_gap)
+
+
+def command_ternary_proper_marginal_gap(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_proper_marginal_gap import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_psd_support_lift(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-psd-support-lift',
+        help='Lift finite-hull SOS separators to exact support tests of native moments.',
+    )
+    p.set_defaults(func=command_ternary_psd_support_lift)
+
+
+def command_ternary_psd_support_lift(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_psd_support_lift import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_quadratic_program_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-quadratic-program-receiver',
+        help='One-use isotropic-line receiver for supplied quadratic phase programs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_quadratic_program_receiver.main.")
+    p.set_defaults(func=command_ternary_quadratic_program_receiver)
+
+
+def command_ternary_quadratic_program_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_quadratic_program_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_quadratic_program_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_quotient_cvp(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-quotient-cvp',
+        help='Exact elimination of orthogonal code-zero directions; bounded active search.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_quotient_cvp.main.")
+    p.set_defaults(func=command_ternary_quotient_cvp)
+
+
+def command_ternary_quotient_cvp(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_quotient_cvp import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_quotient_cvp.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_quotient_cvp_certifier(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-quotient-cvp-certifier',
+        help='Complete exact sphere search on the compiled periodic objective, or UNKNOWN.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_quotient_cvp_certifier.main.")
+    p.set_defaults(func=command_ternary_quotient_cvp_certifier)
+
+
+def command_ternary_quotient_cvp_certifier(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_quotient_cvp_certifier import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_quotient_cvp_certifier.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_quotient_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-quotient-decoder',
+        help='Certified degree-D quotient decoder for ternary binary-error equations.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_quotient_decoder.main.")
+    p.set_defaults(func=command_ternary_quotient_decoder)
+
+
+def command_ternary_quotient_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_quotient_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_quotient_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_repair_catalog(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-repair-catalog',
+        help='Fixed public repair catalogs: exact decoders and collision-mass falsifiers.',
+    )
+    p.set_defaults(func=command_ternary_repair_catalog)
+
+
+def command_ternary_repair_catalog(args: argparse.Namespace) -> int:
+    import dataclasses as _dc
+    from theorems.ternary_repair_catalog import build_report as _read_fn
+    payload = _read_fn()
+    if _dc.is_dataclass(payload):
+        payload = _dc.asdict(payload)
+    print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_ternary_residual_fiber_cooling(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-residual-fiber-cooling',
+        help='Residual-aware native Gibbs parents: actual moves and cold warm-start test.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_residual_fiber_cooling.main.")
+    p.set_defaults(func=command_ternary_residual_fiber_cooling)
+
+
+def command_ternary_residual_fiber_cooling(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_residual_fiber_cooling import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_residual_fiber_cooling.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_ridge_cancellation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-ridge-cancellation',
+        help='Depth-independent low-ridge cancellation on real native phase programs.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_ridge_cancellation.main.")
+    p.set_defaults(func=command_ternary_ridge_cancellation)
+
+
+def command_ternary_ridge_cancellation(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_ridge_cancellation import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_ridge_cancellation.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_schur_closure(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-schur-closure',
+        help='Costed higher native Schur admission and projective saturation gates.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_schur_closure.main.")
+    p.set_defaults(func=command_ternary_schur_closure)
+
+
+def command_ternary_schur_closure(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_schur_closure import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_schur_closure.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_schur_retention_bound(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-schur-retention-bound',
+        help='Known product-Singleton bounds applied to native adaptive phase restrictions.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_schur_retention_bound.main.")
+    p.set_defaults(func=command_ternary_schur_retention_bound)
+
+
+def command_ternary_schur_retention_bound(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_schur_retention_bound import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_schur_retention_bound.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_schur_tensor(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-schur-tensor',
+        help='Factored native level3 carry tensor and weighted Schur restriction gate.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_schur_tensor.main.")
+    p.set_defaults(func=command_ternary_schur_tensor)
+
+
+def command_ternary_schur_tensor(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_schur_tensor import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_schur_tensor.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_sequential_spectral_extraction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-sequential-spectral-extraction',
+        help='Exact sequential spectral moment extraction under supplied-model premises.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_sequential_spectral_extraction.main.")
+    p.set_defaults(func=command_ternary_sequential_spectral_extraction)
+
+
+def command_ternary_sequential_spectral_extraction(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_sequential_spectral_extraction import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_sequential_spectral_extraction.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_shallow_kernel_cycle(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-shallow-kernel-cycle',
+        help='Known shallow sieve as a polynomial nonlinear cycle; exact unseen-prefix gate.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_shallow_kernel_cycle.main.")
+    p.set_defaults(func=command_ternary_shallow_kernel_cycle)
+
+
+def command_ternary_shallow_kernel_cycle(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_shallow_kernel_cycle import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_shallow_kernel_cycle.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_single_layer_fourier_gate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-single-layer-fourier-gate',
+        help='Native offset-energy obstruction for ONE word-diagonal/Fourier layer.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_single_layer_fourier_gate.main.")
+    p.set_defaults(func=command_ternary_single_layer_fourier_gate)
+
+
+def command_ternary_single_layer_fourier_gate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_single_layer_fourier_gate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_single_layer_fourier_gate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_soft_fiber_cooling(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-soft-fiber-cooling',
+        help='Actual soft-fiber heat-bath parents and a state-specific cooling bound.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_soft_fiber_cooling.main.")
+    p.set_defaults(func=command_ternary_soft_fiber_cooling)
+
+
+def command_ternary_soft_fiber_cooling(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_soft_fiber_cooling import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_soft_fiber_cooling.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_sparse_reduction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-sparse-reduction',
+        help='Solution-preserving ternary addition gadgets do not preserve decodability.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_sparse_reduction.main.")
+    p.set_defaults(func=command_ternary_sparse_reduction)
+
+
+def command_ternary_sparse_reduction(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_sparse_reduction import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_sparse_reduction.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_syndrome_correction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-syndrome-correction',
+        help='Decisive test of nonlinear syndrome correction in the actual ternary filter.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_syndrome_correction.main.")
+    p.set_defaults(func=command_ternary_syndrome_correction)
+
+
+def command_ternary_syndrome_correction(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_syndrome_correction import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_syndrome_correction.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_syndrome_phase_compiler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-syndrome-phase-compiler',
+        help='Constructive removal of initial polynomial frequency chirps for least trit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_syndrome_phase_compiler.main.")
+    p.set_defaults(func=command_ternary_syndrome_phase_compiler)
+
+
+def command_ternary_syndrome_phase_compiler(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_syndrome_phase_compiler import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_syndrome_phase_compiler.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_tilted_type(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-tilted-type',
+        help='Biased ternary phase decoding and a charged prescribed-type transfer.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_tilted_type.main.")
+    p.set_defaults(func=command_ternary_tilted_type)
+
+
+def command_ternary_tilted_type(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_tilted_type import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_tilted_type.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_translation_stability(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-translation-stability',
+        help='Full-root translation rounding: a topology falsifier and a pair repair.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_translation_stability.main.")
+    p.set_defaults(func=command_ternary_translation_stability)
+
+
+def command_ternary_translation_stability(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_translation_stability import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_translation_stability.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_two_layer_path_transfer(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-two-layer-path-transfer',
+        help='Exact full-root two-layer population interference without a native word cube.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_two_layer_path_transfer.main.")
+    p.set_defaults(func=command_ternary_two_layer_path_transfer)
+
+
+def command_ternary_two_layer_path_transfer(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_two_layer_path_transfer import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_two_layer_path_transfer.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ternary_type_transfer(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ternary-type-transfer',
+        help='Exact-type constraints: quotient obstruction and charged sampling transfer.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ternary_type_transfer.main.")
+    p.set_defaults(func=command_ternary_type_transfer)
+
+
+def command_ternary_type_transfer(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ternary_type_transfer import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ternary_type_transfer.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_twisted_relative_recursion(subparsers) -> None:
+    p = subparsers.add_parser(
+        'twisted-relative-recursion',
+        help='Relative scalar-center character-normalizer quotient, quadratic-phase relative abelian base, character-attached weigh...',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.twisted_relative_recursion.main.")
+    p.set_defaults(func=command_twisted_relative_recursion)
+
+
+def command_twisted_relative_recursion(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.twisted_relative_recursion import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/twisted_relative_recursion.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_universal_lazard_words(subparsers) -> None:
+    p = subparsers.add_parser(
+        'universal-lazard-words',
+        help='Exact public inverse-BCH word compilation at any fixed class c<p.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.universal_lazard_words.main.")
+    p.set_defaults(func=command_universal_lazard_words)
+
+
+def command_universal_lazard_words(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.universal_lazard_words import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/universal_lazard_words.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_ut4_affine_phase_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'ut4-affine-phase-receiver',
+        help='Finite UT4 controls for the affine-support phase-erasure proposal.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.ut4_affine_phase_receiver.main.")
+    p.set_defaults(func=command_ut4_affine_phase_receiver)
+
+
+def command_ut4_affine_phase_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.ut4_affine_phase_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/ut4_affine_phase_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_vector_centre_state_hsp_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'vector-centre-state-hsp-receiver',
+        help='Heterogeneous zero-sum block receiver for vector-centre F3 StateHSP.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.vector_centre_state_hsp_receiver.main.")
+    p.set_defaults(func=command_vector_centre_state_hsp_receiver)
+
+
+def command_vector_centre_state_hsp_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.vector_centre_state_hsp_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/vector_centre_state_hsp_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_weighted_two_erasure_cascade(subparsers) -> None:
+    p = subparsers.add_parser(
+        'weighted-two-erasure-cascade',
+        help='Bezout exponent-reduced fixed-degree SDE solver and two-stage weighted-to-ordinary phase-erasure cascade.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.weighted_two_erasure_cascade.main.")
+    p.set_defaults(func=command_weighted_two_erasure_cascade)
+
+
+def command_weighted_two_erasure_cascade(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.weighted_two_erasure_cascade import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/weighted_two_erasure_cascade.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_induced_resource_certificate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'induced-resource-certificate',
+        help='Conditional fixed-class resource schedule for the induced-source route.',
+    )
+    p.add_argument('--write', action='store_true', help='Write research/reductions/induced_resource_certificate.json.')
+    p.set_defaults(func=command_induced_resource_certificate)
+
+
+def command_induced_resource_certificate(args: argparse.Namespace) -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    from theorems.induced_resource_certificate import induced_resource_certificate, report
+    reports = [
+        report(
+            induced_resource_certificate(
+                p=p,
+                ambient_class=9,
+                normal_class=4,
+                quotient_width=2,
+                a_width=7,
+                ideal_width=10,
+                support_model=model,
+            )
+        )
+        for p in (43, 2**127 - 1)
+        for model in ("induced_support", "generic")
+    ]
+    result = {
+        "scope": "conditional single transverse-image call at the strict c9/k4 witness dimensions",
+        "reports": reports,
+    }
+    if getattr(args, "write", False):
+        path = _Path(__file__).resolve().parents[2] / "research/reductions/induced_resource_certificate.json"
+        path.write_text(_json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(_json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+def add_cubic_degree_reduction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'cubic-degree-reduction',
+        help='Cubic degree-reduction finite-control audit.',
+    )
+    p.add_argument('--output', type=Path, default=None, help='Optional JSON output path (defaults to module REPORT).')
+    p.set_defaults(func=command_cubic_degree_reduction)
+
+
+def command_cubic_degree_reduction(args: argparse.Namespace) -> int:
+    import json as _json
+    from theorems.cubic_degree_reduction import REPORT, run_audit
+    report = run_audit()
+    out = args.output if args.output is not None else REPORT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(_json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(_json.dumps({
+        "report": str(out),
+        "native_statuses": [row["status"] for row in report["native_cases"]],
+        "n64_local_failures": sum(row["status"] != "ACCEPTED_FLAT" for row in report["n64_local_flats"]),
+        "n64_expanded_failures": report["n64_expanded_local_campaign"]["flat_failures"],
+        "beyond_64bit_controls": [
+            {"bits": c["bits"], "blocks_tested": c["blocks_tested"], "failures": c["flat_failures"]}
+            for c in report["beyond_64bit_local_controls"]
+        ],
+    }))
+    return 0
+
+
+def add_cubic_flat_polarization(subparsers) -> None:
+    p = subparsers.add_parser(
+        'cubic-flat-polarization',
+        help='Cubic flat-polarization finite-control audit.',
+    )
+    p.add_argument('--output', type=Path, default=None, help='Optional JSON output path (defaults to module REPORT).')
+    p.set_defaults(func=command_cubic_flat_polarization)
+
+
+def command_cubic_flat_polarization(args: argparse.Namespace) -> int:
+    import json as _json
+    from theorems.cubic_flat_polarization import REPORT, run_audit
+    report = run_audit()
+    out = args.output if args.output is not None else REPORT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(_json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(_json.dumps({"report": str(out), "local_n64_failures": report["larger_local_control"]["flat_failures"]}))
+    return 0
+
+
+def add_cubic_rs_affine_flats(subparsers) -> None:
+    p = subparsers.add_parser(
+        'cubic-rs-affine-flats',
+        help='Cubic Reed-Solomon affine-flat countercheck audit.',
+    )
+    p.add_argument('--output', type=Path, default=None, help='Optional JSON output path (defaults to module REPORT).')
+    p.set_defaults(func=command_cubic_rs_affine_flats)
+
+
+def command_cubic_rs_affine_flats(args: argparse.Namespace) -> int:
+    import json as _json
+    from theorems.cubic_rs_affine_flats import REPORT, run_audit
+    report = run_audit()
+    out = args.output if args.output is not None else REPORT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(_json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(_json.dumps({"report": str(out), "statuses": [case["status"] for case in report["cases"]]}))
+    return 0
+
+
+def add_induced_cocycle_formula(subparsers) -> None:
+    p = subparsers.add_parser(
+        'induced-cocycle-formula',
+        help='Universal commuting-adjoint induced cocycle coefficient certificates (classes 1..7).',
+    )
+    p.add_argument('--write', action='store_true', help='Write research/reductions/induced_cocycle_formula.json.')
+    p.set_defaults(func=command_induced_cocycle_formula)
+
+
+def command_induced_cocycle_formula(args: argparse.Namespace) -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    from theorems.induced_cocycle_formula import certificate_report
+    result = {
+        "scope": "universal coefficient identities, not finite-source samples or a receiver",
+        "reports": [certificate_report(k) for k in range(1, 8)],
+    }
+    if getattr(args, "write", False):
+        path = _Path(__file__).resolve().parents[2] / "research/reductions/induced_cocycle_formula.json"
+        path.write_text(_json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        print(path)
+    for row in result["reports"]:
+        print(_json.dumps({key: row[key] for key in ("class_bound", "universal_operator_terms", "universal_word_terms")}))
+    return 0
+
+
+def add_metabelian_induced_phase(subparsers) -> None:
+    p = subparsers.add_parser(
+        'metabelian-induced-phase',
+        help='Public coefficient compiler diagnostics for metabelian induced phases.',
+    )
+    p.add_argument('--write', action='store_true', help='Write research/reductions/metabelian_induced_phase.json.')
+    p.set_defaults(func=command_metabelian_induced_phase)
+
+
+def command_metabelian_induced_phase(args: argparse.Namespace) -> int:
+    import json as _json
+    from pathlib import Path as _Path
+    from theorems.metabelian_induced_phase import diagnostic_report
+    report = diagnostic_report()
+    if getattr(args, "write", False):
+        path = _Path(__file__).resolve().parents[2] / "research/reductions/metabelian_induced_phase.json"
+        path.write_text(_json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(path)
+    print(_json.dumps(report, indent=2))
+    return 0
+
+
+def add_norm_sampler_clock(subparsers) -> None:
+    p = subparsers.add_parser(
+        'norm-sampler-clock',
+        help='Scoped clock falsifier and conditional counting report for norm sampling.',
+    )
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--write', action='store_true', help='Write the norm sampler clock report.')
+    mode.add_argument('--check', action='store_true', help='Verify the committed report matches freshly computed data.')
+    p.set_defaults(func=command_norm_sampler_clock)
+
+
+def command_norm_sampler_clock(args: argparse.Namespace) -> int:
+    import json as _json
+    from theorems.norm_sampler_clock import REPORT, _json_value, make_report
+    data = make_report()
+    encoded = _json.dumps(data, sort_keys=True, indent=2, default=_json_value) + "\n"
+    if args.write:
+        REPORT.write_text(encoded, encoding="utf-8")
+    elif REPORT.read_text(encoding="utf-8") != encoded:
+        raise SystemExit("report mismatch")
+    print(_json.dumps({
+        "status": "PASS",
+        "report": str(REPORT),
+        "forecasts": len(data["fixed_field_forecasts"]),
+        "prefix_controls": len(data["prefix_count_countercontrols"]),
+        "quantum_advantage": False,
+    }))
+    return 0
+

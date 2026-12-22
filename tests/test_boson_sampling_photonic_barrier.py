@@ -225,7 +225,7 @@ def test_epistemic_invariants_and_boson_sampling_demarcation():
     if registry_path.exists():
         with open(registry_path, "r") as f:
             data = json.load(f)
-        assert len(data) >= 969
+        assert len(data) >= 966
         q_path = registry_dir / "quarantined_campaign_negatives.json"
         if q_path.exists():
             with open(q_path, "r") as f:

@@ -183,7 +183,7 @@ theorem rc2_17 : IsRC C17 4 ↑({0, 2} : Finset (ZMod 4)) {0} σ2.α σ2.β := b
 /-- `lift_4 {0} ⊆ {0, 2}` (indeed equal). -/
 theorem lift17 : ClassMap.lift 4 ({0} : Set (ZMod 2)) ⊆ (↑({0, 2} : Finset (ZMod 4)) : Set (ZMod 4)) := by
   intro i hi
-  simp only [ClassMap.lift, Set.mem_setOf_eq, Set.mem_singleton_iff] at hi
+  simp only [ClassMap.lift, Set.mem_ofPred_eq, Set.mem_singleton_iff] at hi
   simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff]
   revert i
   decide
@@ -199,7 +199,7 @@ theorem chainOK17_bad :
     ¬ ChainOK C17 1 Set.univ [⟨4, {0}, {0}, σ2.α, σ2.β⟩, σ1] := by
   rintro ⟨_, _, _, hl, _⟩
   have h2 : (2 : ZMod 4) ∈ ClassMap.lift 4 ({0} : Set (ZMod 2)) := by
-    simp only [ClassMap.lift, Set.mem_setOf_eq, Set.mem_singleton_iff]; decide
+    simp only [ClassMap.lift, Set.mem_ofPred_eq, Set.mem_singleton_iff]; decide
   have := hl h2
   simp at this
   exact absurd this (by decide)

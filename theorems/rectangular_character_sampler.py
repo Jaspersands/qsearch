@@ -56,23 +56,35 @@ def rsk_shape(word):
     return tuple(len(row) for row in rows)
 
 
-def assemble_quotient(quotient):
-    """Littlewood abacus assembly with equal runner populations (empty core)."""
+def assemble_quotient(quotient, charges=None):
+    """Assemble the ordered abacus runners at the given charges (zero by default).
+
+    Uses the N = 0 (mod k) runner-indexing convention: runner r receives
+    length + charges[r] beads (total beads k * length, since sum(charges) == 0),
+    yielding a unique k-core of size sum(k * c * (c - 1) // 2 + r * c).
+    """
     if type(quotient) is not tuple or not quotient:
         raise ValueError("nonempty immutable quotient required")
     for shape in quotient:
         _partition(shape)
     k = len(quotient)
-    length = max(map(len, quotient))
+    if charges is None:
+        charges = (0,) * k
+    if (type(charges) is not tuple or len(charges) != k
+            or any(type(c) is not int for c in charges) or sum(charges) != 0):
+        raise ValueError("one integer charge per runner with total charge zero required")
+    length = max(len(shape) - charge for shape, charge in zip(quotient, charges))
     beta = []
-    for runner, shape in enumerate(quotient):
-        padded = shape+(0,)*(length-len(shape))
-        beta.extend(k*(part+length-i-1)+runner for i, part in enumerate(padded))
+    for runner, (shape, charge) in enumerate(zip(quotient, charges)):
+        population = length + charge
+        padded = shape + (0,) * (population - len(shape))
+        beta.extend(k * (part + population - i - 1) + runner for i, part in enumerate(padded))
     beta.sort(reverse=True)
     shape = tuple(value-len(beta)+i+1 for i, value in enumerate(beta) if value-len(beta)+i+1 > 0)
     _partition(shape)
-    if sum(shape) != k*sum(map(sum, quotient)):
-        raise ArithmeticError("empty-core quotient size identity failed")
+    core_size = sum(k * c * (c - 1) // 2 + r * c for r, c in enumerate(charges))
+    if sum(shape) != core_size + k * sum(map(sum, quotient)):
+        raise ArithmeticError("charged quotient size identity failed")
     return shape
 
 

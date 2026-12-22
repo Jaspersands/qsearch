@@ -193,7 +193,36 @@ def current(func):
 
 def run(argv, parser) -> int:
     add_flags(parser)
-    args = parser.parse_args(argv)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if raw and not any(tok in ("-h", "--help") for tok in raw):
+        known_flags = {f"--{dest.replace('_', '-')}": (module, function) for dest, module, function in DISPATCH}
+        if all(tok in known_flags for tok in raw):
+            for dest, module, function in DISPATCH:
+                flag = f"--{dest.replace('_', '-')}"
+                if flag in raw:
+                    print(json.dumps(getattr(importlib.import_module(module), function)(), indent=2, sort_keys=True))
+                    return 0
+    args, extra = parser.parse_known_args(argv)
+    if extra:
+        if hasattr(args, "extra_args"):
+            cmd = getattr(args, "command", None)
+            tail = None
+            if isinstance(cmd, str):
+                i = 0
+                while i < len(raw):
+                    if raw[i] == "--root":
+                        i += 2
+                        continue
+                    if raw[i].startswith("--root="):
+                        i += 1
+                        continue
+                    if raw[i] == cmd:
+                        tail = raw[i + 1 :]
+                        break
+                    i += 1
+            args.extra_args = tail if tail is not None else [*extra, *list(args.extra_args or [])]
+        else:
+            parser.error("unrecognized arguments: " + " ".join(extra))
     for dest, module, function in DISPATCH:
         if getattr(args, dest, False):
             print(json.dumps(getattr(importlib.import_module(module), function)(), indent=2, sort_keys=True))

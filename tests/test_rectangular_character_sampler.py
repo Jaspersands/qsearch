@@ -148,3 +148,23 @@ def test_native_artifact_replays_without_enumerative_reference():
         assert row["conjugacy_class_size_bits"] > 15000
     assert not report["quantum_algorithm_executed"]
     assert not report["new_algorithm_claimed"]
+
+
+def test_assemble_quotient_nonzero_charges_and_validation():
+    # Nonzero charges yield nonempty k-cores satisfying core_size + k * sum(quotient)
+    shape = r.assemble_quotient(((2,), (1,), ()), charges=(1, 0, -1))
+    # core_size = (3*1*0/2 + 0) + 0 + (3*(-1)*(-2)/2 + 2*(-1)) = 0 + 0 + 1 = 1; total = 1 + 3*3 = 10
+    assert sum(shape) == 10
+    assert r.empty_core_quotient(shape, 3) is None
+
+    # Pure core (empty quotient) with charges=(2, -1, -1): core_size = 3 + (-1 + 3) + (-2 + 3) = 6
+    core = r.assemble_quotient(((), (), ()), charges=(2, -1, -1))
+    assert sum(core) == 6
+    assert r.empty_core_quotient(core, 3) is None
+
+    # Zero charges agree with default
+    assert r.assemble_quotient(((2, 1), (1,)), charges=(0, 0)) == r.assemble_quotient(((2, 1), (1,)))
+
+    for bad_charges in ((1, 0), (1, 1), (True, -1), [1, -1]):
+        with pytest.raises(ValueError):
+            r.assemble_quotient(((1,), ()), charges=bad_charges)

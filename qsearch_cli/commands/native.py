@@ -740,3 +740,849 @@ def command_native_response_path_valuation(args: argparse.Namespace) -> int:
     print(f"Artifact: {REPORT}")
     print("No speedup or general lower bound admitted.")
     return 0
+
+
+# --- Wired unwired commands, hooks, and theorem CLIs ---
+
+def add_native_higher_call_composite_modulus_crt_factorization_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-higher-call-composite-modulus-crt-factorization-audit',
+        help='Native higher-call composite-modulus CRT factorization audit and archimedean window coupling control.',
+    )
+    p.set_defaults(func=command_native_higher_call_composite_modulus_crt_factorization_audit)
+
+
+def command_native_higher_call_composite_modulus_crt_factorization_audit(args: argparse.Namespace) -> int:
+    from theorems.native_higher_call_composite_modulus_crt_factorization_audit import generate_native_higher_call_composite_modulus_crt_factorization_certificate
+    cert = generate_native_higher_call_composite_modulus_crt_factorization_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_native_affine_fibre_relaxation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-affine-fibre-relaxation',
+        help='Unit-minor affine parametrization, native selector filter and F3 countercontrol.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_affine_fibre_relaxation.main.")
+    p.set_defaults(func=command_native_affine_fibre_relaxation)
+
+
+def command_native_affine_fibre_relaxation(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_affine_fibre_relaxation import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_affine_fibre_relaxation.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_carry_diagonal_slice(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-carry-diagonal-slice',
+        help='Actual classical first-carry diagonal restriction with paid MITM search.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_carry_diagonal_slice.main.")
+    p.set_defaults(func=command_native_carry_diagonal_slice)
+
+
+def command_native_carry_diagonal_slice(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_carry_diagonal_slice import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_carry_diagonal_slice.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_classical_modulus_descent(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-classical-modulus-descent',
+        help='Original-data ternary descent, correlated noise and compressed-only information.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_classical_modulus_descent.main.")
+    p.set_defaults(func=command_native_classical_modulus_descent)
+
+
+def command_native_classical_modulus_descent(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_classical_modulus_descent import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_classical_modulus_descent.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_descent_noise_composition(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-descent-noise-composition',
+        help='Adaptive error accounting and exact phase-contrast loss for native descent.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_descent_noise_composition.main.")
+    p.set_defaults(func=command_native_descent_noise_composition)
+
+
+def command_native_descent_noise_composition(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_descent_noise_composition import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_descent_noise_composition.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_diagonal_orbit_channel(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-diagonal-orbit-channel',
+        help='Exact one-copy simulation of word-orbit-preserving native readouts.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_diagonal_orbit_channel.main.")
+    p.set_defaults(func=command_native_diagonal_orbit_channel)
+
+
+def command_native_diagonal_orbit_channel(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_diagonal_orbit_channel import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_diagonal_orbit_channel.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_echo_history_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-echo-history-receiver',
+        help='Multi-round native echo with explicit mediator-history contraction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_echo_history_receiver.main.")
+    p.set_defaults(func=command_native_echo_history_receiver)
+
+
+def command_native_echo_history_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_echo_history_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_echo_history_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_echo_shifted_probe_gate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-echo-shifted-probe-gate',
+        help='Exact shifted-probe Gram and weak-trit gate for one partial phase echo.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_echo_shifted_probe_gate.main.")
+    p.set_defaults(func=command_native_echo_shifted_probe_gate)
+
+
+def command_native_echo_shifted_probe_gate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_echo_shifted_probe_gate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_echo_shifted_probe_gate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_full_root_slice(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-full-root-slice',
+        help='Exact original-label all-root block problem and costed classical reconstruction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_full_root_slice.main.")
+    p.set_defaults(func=command_native_full_root_slice)
+
+
+def command_native_full_root_slice(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_full_root_slice import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_full_root_slice.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_gaussian_prefix_information(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-gaussian-prefix-information',
+        help='Conditional information loss of rounded-Gaussian original-value prefixes.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_gaussian_prefix_information.main.")
+    p.set_defaults(func=command_native_gaussian_prefix_information)
+
+
+def command_native_gaussian_prefix_information(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_gaussian_prefix_information import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_gaussian_prefix_information.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_gaussian_quotient_completion(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-gaussian-quotient-completion',
+        help='Original-record quotient completion and source-correct Gaussian rank budgets.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_gaussian_quotient_completion.main.")
+    p.set_defaults(func=command_native_gaussian_quotient_completion)
+
+
+def command_native_gaussian_quotient_completion(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_gaussian_quotient_completion import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_gaussian_quotient_completion.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_generalized_dihedral_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-generalized-dihedral-bridge',
+        help='Costed native-qutrit to generalized-dihedral phase-state reduction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_generalized_dihedral_bridge.main.")
+    p.set_defaults(func=command_native_generalized_dihedral_bridge)
+
+
+def command_native_generalized_dihedral_bridge(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_generalized_dihedral_bridge import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_generalized_dihedral_bridge.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_known_seed_group_workbench(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-known-seed-group-workbench',
+        help='Actual native group coupling, integer kernel and paid postselection audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_known_seed_group_workbench.main.")
+    p.set_defaults(func=command_native_known_seed_group_workbench)
+
+
+def command_native_known_seed_group_workbench(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_known_seed_group_workbench import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_known_seed_group_workbench.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_label_access_gate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-label-access-gate',
+        help='Collective weak-trit gate for prefix-only quantum label access.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_label_access_gate.main.")
+    p.set_defaults(func=command_native_label_access_gate)
+
+
+def command_native_label_access_gate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_label_access_gate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_label_access_gate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_latent_sampler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-latent-sampler',
+        help='Constructive native latent-constraint sampler and exact rare-event audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_latent_sampler.main.")
+    p.set_defaults(func=command_native_latent_sampler)
+
+
+def command_native_latent_sampler(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_latent_sampler import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_latent_sampler.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_noisy_indexed_access(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-noisy-indexed-access',
+        help='Conditional approximate coherent access to a fixed noisy phase bank.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_noisy_indexed_access.main.")
+    p.set_defaults(func=command_native_noisy_indexed_access)
+
+
+def command_native_noisy_indexed_access(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_noisy_indexed_access import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_noisy_indexed_access.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_noisy_phase_input(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-noisy-phase-input',
+        help='Copy-only approximate even-level native input from independent noisy values.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_noisy_phase_input.main.")
+    p.set_defaults(func=command_native_noisy_phase_input)
+
+
+def command_native_noisy_phase_input(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_noisy_phase_input import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_noisy_phase_input.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_noncentral_filter_tradeoff(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-noncentral-filter-tradeoff',
+        help='Source-weighted rank/depth cut for fixed native orbit filters.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_noncentral_filter_tradeoff.main.")
+    p.set_defaults(func=command_native_noncentral_filter_tradeoff)
+
+
+def command_native_noncentral_filter_tradeoff(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_noncentral_filter_tradeoff import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_noncentral_filter_tradeoff.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_normal_character_channel(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-normal-character-channel',
+        help='Native normal-character measurement versus coherent retention.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_normal_character_channel.main.")
+    p.set_defaults(func=command_native_normal_character_channel)
+
+
+def command_native_normal_character_channel(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_normal_character_channel import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_normal_character_channel.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_orbit_source_access(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-orbit-source-access',
+        help='Costed native-copy orbit source and relative-inverse amplification audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_orbit_source_access.main.")
+    p.set_defaults(func=command_native_orbit_source_access)
+
+
+def command_native_orbit_source_access(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_orbit_source_access import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_orbit_source_access.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_partial_coordinate_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-partial-coordinate-decoder',
+        help='Certified secret-coordinate recovery from possibly rank-deficient F3 features.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_partial_coordinate_decoder.main.")
+    p.set_defaults(func=command_native_partial_coordinate_decoder)
+
+
+def command_native_partial_coordinate_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_partial_coordinate_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_partial_coordinate_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_partial_phase_echo(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-partial-phase-echo',
+        help='Costed partial-frequency phase echo on original native phase samples.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_partial_phase_echo.main.")
+    p.set_defaults(func=command_native_partial_phase_echo)
+
+
+def command_native_partial_phase_echo(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_partial_phase_echo import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_partial_phase_echo.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_phase_source_dominance(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-phase-source-dominance',
+        help='Original classical-source Bayes ceiling for known phase preparation.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_phase_source_dominance.main.")
+    p.set_defaults(func=command_native_phase_source_dominance)
+
+
+def command_native_phase_source_dominance(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_phase_source_dominance import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_phase_source_dominance.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_prefix_carry_lift(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-prefix-carry-lift',
+        help='Exact prefix-native word parametrization and compact first carry equations.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_prefix_carry_lift.main.")
+    p.set_defaults(func=command_native_prefix_carry_lift)
+
+
+def command_native_prefix_carry_lift(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_prefix_carry_lift import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_prefix_carry_lift.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_retained_work_multiplicity_erasure_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-retained-work-multiplicity-erasure-audit',
+        help='Retained work-register multiplicity erasure and preimage equivalence audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_retained_work_multiplicity_erasure_audit.main.")
+    p.set_defaults(func=command_native_retained_work_multiplicity_erasure_audit)
+
+
+def command_native_retained_work_multiplicity_erasure_audit(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_retained_work_multiplicity_erasure_audit import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_retained_work_multiplicity_erasure_audit.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_rlwe_conductor_order(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-rlwe-conductor-order',
+        help='Original-metric conductor-order encoding and scoped principality gate.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_rlwe_conductor_order.main.")
+    p.set_defaults(func=command_native_rlwe_conductor_order)
+
+
+def command_native_rlwe_conductor_order(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_rlwe_conductor_order import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_rlwe_conductor_order.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_rlwe_ideal_class_orbits(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-rlwe-ideal-class-orbits',
+        help='Native conductor-ideal class orbits, not a short-element algorithm.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_rlwe_ideal_class_orbits.main.")
+    p.set_defaults(func=command_native_rlwe_ideal_class_orbits)
+
+
+def command_native_rlwe_ideal_class_orbits(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_rlwe_ideal_class_orbits import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_rlwe_ideal_class_orbits.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_rlwe_quaternion_kernel(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-rlwe-quaternion-kernel',
+        help='Exact native graph-kernel quaternion encodings and scoped metric/source gates.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_rlwe_quaternion_kernel.main.")
+    p.set_defaults(func=command_native_rlwe_quaternion_kernel)
+
+
+def command_native_rlwe_quaternion_kernel(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_rlwe_quaternion_kernel import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_rlwe_quaternion_kernel.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_rounded_gaussian_tolerance(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-rounded-gaussian-tolerance',
+        help='Noise-law compatibility for rounded continuous Gaussian original records.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_rounded_gaussian_tolerance.main.")
+    p.set_defaults(func=command_native_rounded_gaussian_tolerance)
+
+
+def command_native_rounded_gaussian_tolerance(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_rounded_gaussian_tolerance import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_rounded_gaussian_tolerance.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_short_preimage_reduction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-short-preimage-reduction',
+        help='Receipt-checked short-preimage to original noisy-linear recovery reduction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_short_preimage_reduction.main.")
+    p.set_defaults(func=command_native_short_preimage_reduction)
+
+
+def command_native_short_preimage_reduction(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_short_preimage_reduction import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_short_preimage_reduction.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_small_alphabet_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-small-alphabet-decoder',
+        help='Actual full-root classical decoding for explicit small signed error alphabets.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_small_alphabet_decoder.main.")
+    p.set_defaults(func=command_native_small_alphabet_decoder)
+
+
+def command_native_small_alphabet_decoder(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_small_alphabet_decoder import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_small_alphabet_decoder.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_small_multiple_completion(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-small-multiple-completion',
+        help='Conditional completion of actual secret multiples over ternary prime powers.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_small_multiple_completion.main.")
+    p.set_defaults(func=command_native_small_multiple_completion)
+
+
+def command_native_small_multiple_completion(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_small_multiple_completion import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_small_multiple_completion.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_state_hsp_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-state-hsp-bridge',
+        help='Exact native sample-to-StateHSP bridge and fixed-class transfer ceiling.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_state_hsp_bridge.main.")
+    p.set_defaults(func=command_native_state_hsp_bridge)
+
+
+def command_native_state_hsp_bridge(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_state_hsp_bridge import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_state_hsp_bridge.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_uniform_descent_receiver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-uniform-descent-receiver',
+        help='Source-preserving native phase descent with an honest recursive decoder.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_uniform_descent_receiver.main.")
+    p.set_defaults(func=command_native_uniform_descent_receiver)
+
+
+def command_native_uniform_descent_receiver(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_uniform_descent_receiver import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_uniform_descent_receiver.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_word_frame_access(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-word-frame-access',
+        help='Actual original-data word frame, three access primitives and conditional receiver.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_word_frame_access.main.")
+    p.set_defaults(func=command_native_word_frame_access)
+
+
+def command_native_word_frame_access(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_word_frame_access import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_word_frame_access.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_word_local_decision(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-word-local-decision',
+        help='Actual paired-word heat bath, ground-space decision and local classical test.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_word_local_decision.main.")
+    p.set_defaults(func=command_native_word_local_decision)
+
+
+def command_native_word_local_decision(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_word_local_decision import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_word_local_decision.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_native_word_span_decision(subparsers) -> None:
+    p = subparsers.add_parser(
+        'native-word-span-decision',
+        help='Actual word-span decision target and a width-changing prime-power route.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.native_word_span_decision.main.")
+    p.set_defaults(func=command_native_word_span_decision)
+
+
+def command_native_word_span_decision(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.native_word_span_decision import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/native_word_span_decision.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+

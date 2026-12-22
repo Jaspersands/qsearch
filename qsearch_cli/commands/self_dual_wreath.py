@@ -4440,3 +4440,1423 @@ def command_self_dual_wreath_naimark_compressed_permutation_barrier(args: argpar
     print(f"Artifact: {REPORT}")
     print(f"Registry valid: {validation['valid']}")
     return 0 if validation["valid"] else 1
+
+
+# --- Wired unwired commands, hooks, and theorem CLIs ---
+
+def add_code_self_dual_wreath_addressed_cross_map_linear_assembly_normalization_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-addressed-cross-map-linear-assembly-normalization-boundary',
+        help='Run self-dual wreath addressed cross map linear assembly normalization boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_addressed_cross_map_linear_assembly_normalization_boundary)
+
+
+def add_code_self_dual_wreath_addressed_cross_map_pair_polar_gram_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-addressed-cross-map-pair-polar-gram-boundary',
+        help='Run self-dual wreath addressed cross map pair polar gram boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_addressed_cross_map_pair_polar_gram_boundary)
+
+
+def add_code_self_dual_wreath_branch_character_cyclic_polar_compiler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-cyclic-polar-compiler',
+        help='Run self-dual wreath branch character cyclic polar compiler workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_cyclic_polar_compiler)
+
+
+def add_code_self_dual_wreath_branch_character_cyclic_quadrant_overlap(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-cyclic-quadrant-overlap',
+        help='Run self-dual wreath branch character cyclic quadrant overlap workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_cyclic_quadrant_overlap)
+
+
+def add_code_self_dual_wreath_branch_character_equivariant_multiplier_normal_form(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-equivariant-multiplier-normal-form',
+        help='Run self-dual wreath branch character equivariant multiplier normal form workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_equivariant_multiplier_normal_form)
+
+
+def add_code_self_dual_wreath_branch_character_gpe_dilation_separation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-gpe-dilation-separation',
+        help='Run self-dual wreath branch character gpe dilation separation workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_gpe_dilation_separation)
+
+
+def add_code_self_dual_wreath_branch_character_label_coherent_power_map_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-label-coherent-power-map-boundary',
+        help='Run self-dual wreath branch character label coherent power map boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_label_coherent_power_map_boundary)
+
+
+def add_code_self_dual_wreath_branch_character_naimark_autocorrelation_fourier_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-naimark-autocorrelation-fourier-boundary',
+        help='Run self-dual wreath branch character naimark autocorrelation fourier boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_naimark_autocorrelation_fourier_boundary)
+
+
+def add_code_self_dual_wreath_branch_character_natural_frobenius_word_map(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-natural-frobenius-word-map',
+        help='Run self-dual wreath branch character natural frobenius word map workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_natural_frobenius_word_map)
+
+
+def add_code_self_dual_wreath_branch_character_polar_naimark_completion(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-polar-naimark-completion',
+        help='Run self-dual wreath branch character polar naimark completion workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_polar_naimark_completion)
+
+
+def add_code_self_dual_wreath_branch_character_power_map_fourier_access_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-power-map-fourier-access-boundary',
+        help='Run self-dual wreath branch character power map fourier access boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_power_map_fourier_access_boundary)
+
+
+def add_code_self_dual_wreath_branch_character_raw_concentration_central_fourier_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-raw-concentration-central-fourier-bridge',
+        help='Run self-dual wreath branch character raw concentration central fourier bridge workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_raw_concentration_central_fourier_bridge)
+
+
+def add_code_self_dual_wreath_branch_character_raw_polar_matched_filter_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-raw-polar-matched-filter-boundary',
+        help='Run self-dual wreath branch character raw polar matched filter boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_raw_polar_matched_filter_boundary)
+
+
+def add_code_self_dual_wreath_branch_character_sector_resolved_whitening_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-sector-resolved-whitening-no-go',
+        help='Run self-dual wreath branch character sector resolved whitening no go workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_sector_resolved_whitening_no_go)
+
+
+def add_code_self_dual_wreath_branch_character_whole_sum_path_erasure_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-whole-sum-path-erasure-boundary',
+        help='Run self-dual wreath branch character whole sum path erasure boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_branch_character_whole_sum_path_erasure_boundary)
+
+
+def add_code_self_dual_wreath_final_root_byproduct_covariance_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-byproduct-covariance-no-go',
+        help='Run self-dual wreath final root byproduct covariance no go workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_final_root_byproduct_covariance_no_go)
+
+
+def add_code_self_dual_wreath_final_root_metric_access_width_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-metric-access-width-no-go',
+        help='Run self-dual wreath final root metric access width no go workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_final_root_metric_access_width_no_go)
+
+
+def add_code_self_dual_wreath_final_root_physical_preparation_extension_scope_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-physical-preparation-extension-scope-boundary',
+        help='Run self-dual wreath final root physical preparation extension scope boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_final_root_physical_preparation_extension_scope_boundary)
+
+
+def add_code_self_dual_wreath_final_root_program_contraction_normalization_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-program-contraction-normalization-no-go',
+        help='Run self-dual wreath final root program contraction normalization no go workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_final_root_program_contraction_normalization_no_go)
+
+
+def add_code_self_dual_wreath_final_root_purification_naimark_program_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-purification-naimark-program-boundary',
+        help='Run self-dual wreath final root purification naimark program boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_final_root_purification_naimark_program_boundary)
+
+
+def add_code_self_dual_wreath_final_root_scalar_mixer_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-scalar-mixer-no-go',
+        help='Run self-dual wreath final root scalar mixer no go workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_final_root_scalar_mixer_no_go)
+
+
+def add_code_self_dual_wreath_final_root_state_preparation_oracle_query_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-state-preparation-oracle-query-boundary',
+        help='Run self-dual wreath final root state preparation oracle query boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_final_root_state_preparation_oracle_query_boundary)
+
+
+def add_code_self_dual_wreath_joint_character_analysis_map_normalization(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-joint-character-analysis-map-normalization',
+        help='Run self-dual wreath joint character analysis map normalization workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_joint_character_analysis_map_normalization)
+
+
+def add_code_self_dual_wreath_joint_character_natural_sector_mass(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-joint-character-natural-sector-mass',
+        help='Run self-dual wreath joint character natural sector mass workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_joint_character_natural_sector_mass)
+
+
+def add_code_self_dual_wreath_joint_character_purification_access_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-joint-character-purification-access-boundary',
+        help='Run self-dual wreath joint character purification access boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_joint_character_purification_access_boundary)
+
+
+def add_code_self_dual_wreath_natural_q_scale_spectral_window_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-natural-q-scale-spectral-window-no-go',
+        help='Run self-dual wreath natural q scale spectral window no go workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_natural_q_scale_spectral_window_no_go)
+
+
+def add_code_self_dual_wreath_orientation_kernel_character_tensor_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-orientation-kernel-character-tensor-boundary',
+        help='Run self-dual wreath orientation kernel character tensor boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_orientation_kernel_character_tensor_boundary)
+
+
+def add_code_self_dual_wreath_orientation_kernel_hash_normalization_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-orientation-kernel-hash-normalization-no-go',
+        help='Run self-dual wreath orientation kernel hash normalization no go workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_orientation_kernel_hash_normalization_no_go)
+
+
+def add_code_self_dual_wreath_schur_branch_merger_polar_equivalence(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-schur-branch-merger-polar-equivalence',
+        help='Run self-dual wreath schur branch merger polar equivalence workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_schur_branch_merger_polar_equivalence)
+
+
+def add_code_self_dual_wreath_schur_companion_transform_scope_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-schur-companion-transform-scope-boundary',
+        help='Run self-dual wreath schur companion transform scope boundary workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_schur_companion_transform_scope_boundary)
+
+
+def add_code_self_dual_wreath_schur_dilated_multiplicity_access(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-schur-dilated-multiplicity-access',
+        help='Run self-dual wreath schur dilated multiplicity access workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_schur_dilated_multiplicity_access)
+
+
+def add_code_self_dual_wreath_split_sector_branch_regularity(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-split-sector-branch-regularity',
+        help='Run self-dual wreath split sector branch regularity workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_split_sector_branch_regularity)
+
+
+def add_code_self_dual_wreath_trace_biased_coefficient_rank_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-trace-biased-coefficient-rank-no-go',
+        help='Run self-dual wreath trace biased coefficient rank no go workflow.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_sdw_trace_biased_coefficient_rank_no_go)
+
+
+def add_self_dual_wreath_all_level_component_trim(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-all-level-component-trim',
+        help='All-level component trimming from one fixed coefficient register.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_all_level_component_trim)
+
+
+def command_self_dual_wreath_all_level_component_trim(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_all_level_component_trim import write_all_level_component_trim_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_all_level_component_trim_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_all_level_component_trim_report()
+    validation = validate_registry()
+    print('self_dual_wreath_all_level_component_trim complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_branch_character_decoder_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-branch-character-decoder-boundary',
+        help='Boundary for retaining orientation characters in the physical decoder.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_branch_character_decoder_boundary)
+
+
+def command_self_dual_wreath_branch_character_decoder_boundary(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_branch_character_decoder_boundary import write_branch_character_decoder_boundary_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_branch_character_decoder_boundary_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_branch_character_decoder_boundary_report()
+    validation = validate_registry()
+    print('self_dual_wreath_branch_character_decoder_boundary complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_coherent_component_trim_hybrid(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-coherent-component-trim-hybrid',
+        help='Coherent branch-averaged component trimming without child postselection.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_coherent_component_trim_hybrid)
+
+
+def command_self_dual_wreath_coherent_component_trim_hybrid(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_coherent_component_trim_hybrid import write_coherent_component_trim_hybrid_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_coherent_component_trim_hybrid_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_coherent_component_trim_hybrid_report()
+    validation = validate_registry()
+    print('self_dual_wreath_coherent_component_trim_hybrid complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_coherent_gpe_router_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-coherent-gpe-router-boundary',
+        help='Coherent GPE membership is normalized analysis, not an orientation router.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_coherent_gpe_router_boundary)
+
+
+def command_self_dual_wreath_coherent_gpe_router_boundary(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_coherent_gpe_router_boundary import write_coherent_gpe_router_boundary_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_coherent_gpe_router_boundary_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_coherent_gpe_router_boundary_report()
+    validation = validate_registry()
+    print('self_dual_wreath_coherent_gpe_router_boundary complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_collective_point_activation(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-collective-point-activation',
+        help='Collective activation of point signal beyond source Young adjacency.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_collective_point_activation)
+
+
+def command_self_dual_wreath_collective_point_activation(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_collective_point_activation import write_collective_point_activation_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_collective_point_activation_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_collective_point_activation_report()
+    validation = validate_registry()
+    print('self_dual_wreath_collective_point_activation complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_common_window_access_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-common-window-access-boundary',
+        help='Common-window access boundary and recursive cross-polar factorization.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_common_window_access_boundary)
+
+
+def command_self_dual_wreath_common_window_access_boundary(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_common_window_access_boundary import write_common_window_access_boundary_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_common_window_access_boundary_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_common_window_access_boundary_report()
+    validation = validate_registry()
+    print('self_dual_wreath_common_window_access_boundary complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_component_common_codimension_curl_reduction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-component-common-codimension-curl-reduction',
+        help='Remove sibling-common compression at normalized component-curl scale.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_component_common_codimension_curl_reduction)
+
+
+def command_self_dual_wreath_component_common_codimension_curl_reduction(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_component_common_codimension_curl_reduction import write_component_common_codimension_curl_reduction_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_component_common_codimension_curl_reduction_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_component_common_codimension_curl_reduction_report()
+    validation = validate_registry()
+    print('self_dual_wreath_component_common_codimension_curl_reduction complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_component_dependency_ridge_moment_method_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-component-dependency-ridge-moment-method-bridge',
+        help='All-fixed-moment bridge from sibling frames to dependency-ridge tails.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_component_dependency_ridge_moment_method_bridge)
+
+
+def command_self_dual_wreath_component_dependency_ridge_moment_method_bridge(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_component_dependency_ridge_moment_method_bridge import write_component_dependency_ridge_moment_method_bridge_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_component_dependency_ridge_moment_method_bridge_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_component_dependency_ridge_moment_method_bridge_report()
+    validation = validate_registry()
+    print('self_dual_wreath_component_dependency_ridge_moment_method_bridge complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_component_dependency_ridge_parity_stability(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-component-dependency-ridge-parity-stability',
+        help='Ridge stability for dependency-projection parity commutators.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_component_dependency_ridge_parity_stability)
+
+
+def command_self_dual_wreath_component_dependency_ridge_parity_stability(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_component_dependency_ridge_parity_stability import write_component_dependency_ridge_parity_stability_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_component_dependency_ridge_parity_stability_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_component_dependency_ridge_parity_stability_report()
+    validation = validate_registry()
+    print('self_dual_wreath_component_dependency_ridge_parity_stability complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_component_support_geometry_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-component-support-geometry-no-go',
+        help='Nonabelian retained-support geometry and the commuting-classifier no-go.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_component_support_geometry_no_go)
+
+
+def command_self_dual_wreath_component_support_geometry_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_component_support_geometry_no_go import write_component_support_geometry_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_component_support_geometry_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_component_support_geometry_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_component_support_geometry_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_component_support_ridge_poisson_scale_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-component-support-ridge-poisson-scale-no-go',
+        help='Normalization barrier for positive Poisson words at the support-ridge scale.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_component_support_ridge_poisson_scale_no_go)
+
+
+def command_self_dual_wreath_component_support_ridge_poisson_scale_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_component_support_ridge_poisson_scale_no_go import write_component_support_ridge_poisson_scale_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_component_support_ridge_poisson_scale_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_component_support_ridge_poisson_scale_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_component_support_ridge_poisson_scale_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_component_trimmed_support_scalarization(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-component-trimmed-support-scalarization',
+        help='Scalarization of trimmed natural component supports.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_component_trimmed_support_scalarization)
+
+
+def command_self_dual_wreath_component_trimmed_support_scalarization(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_component_trimmed_support_scalarization import write_component_trimmed_support_scalarization_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_component_trimmed_support_scalarization_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_component_trimmed_support_scalarization_report()
+    validation = validate_registry()
+    print('self_dual_wreath_component_trimmed_support_scalarization complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_conjugate_pair_admission_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-conjugate-pair-admission-no-go',
+        help='Stretched-exponential admission no-go for exact conjugate-pair sign twists.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_conjugate_pair_admission_no_go)
+
+
+def command_self_dual_wreath_conjugate_pair_admission_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_conjugate_pair_admission_no_go import write_conjugate_pair_admission_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_conjugate_pair_admission_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_conjugate_pair_admission_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_conjugate_pair_admission_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_constant_arity_joint_freeness(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-constant-arity-joint-freeness',
+        help='Constant-arity natural joint freeness and the eight-way endpoint bulk.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_constant_arity_joint_freeness)
+
+
+def command_self_dual_wreath_constant_arity_joint_freeness(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_constant_arity_joint_freeness import write_constant_arity_joint_freeness_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_constant_arity_joint_freeness_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_constant_arity_joint_freeness_report()
+    validation = validate_registry()
+    print('self_dual_wreath_constant_arity_joint_freeness complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_final_root_common_window_metric(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-common-window-metric',
+        help='A constant-conditioned final-root cross metric on a rank-dense window.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_final_root_common_window_metric)
+
+
+def command_self_dual_wreath_final_root_common_window_metric(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_final_root_common_window_metric import write_final_root_common_window_metric_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_final_root_common_window_metric_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_final_root_common_window_metric_report()
+    validation = validate_registry()
+    print('self_dual_wreath_final_root_common_window_metric complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_final_root_joint_aspect_sharpening(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-joint-aspect-sharpening',
+        help='Joint final-root aspect bound without decoupling one dyadic parameter.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_final_root_joint_aspect_sharpening)
+
+
+def command_self_dual_wreath_final_root_joint_aspect_sharpening(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_final_root_joint_aspect_sharpening import write_final_root_joint_aspect_sharpening_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_final_root_joint_aspect_sharpening_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_final_root_joint_aspect_sharpening_report()
+    validation = validate_registry()
+    print('self_dual_wreath_final_root_joint_aspect_sharpening complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_final_root_relative_jacobi_transfer(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-final-root-relative-jacobi-transfer',
+        help='Natural final-root relative Jacobi law and trace-weighted endpoint trim.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_final_root_relative_jacobi_transfer)
+
+
+def command_self_dual_wreath_final_root_relative_jacobi_transfer(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_final_root_relative_jacobi_transfer import write_final_root_relative_jacobi_transfer_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_final_root_relative_jacobi_transfer_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_final_root_relative_jacobi_transfer_report()
+    validation = validate_registry()
+    print('self_dual_wreath_final_root_relative_jacobi_transfer complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_fixed_arity_support_sum_compiler(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-fixed-arity-support-sum-compiler',
+        help='Conditional post-router compiler from the fixed-arity support-sum law.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_fixed_arity_support_sum_compiler)
+
+
+def command_self_dual_wreath_fixed_arity_support_sum_compiler(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_fixed_arity_support_sum_compiler import write_fixed_arity_support_sum_compiler_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_fixed_arity_support_sum_compiler_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_fixed_arity_support_sum_compiler_report()
+    validation = validate_registry()
+    print('self_dual_wreath_fixed_arity_support_sum_compiler complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_flat_holonomy_component_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-flat-holonomy-component-no-go',
+        help='Flat unitary holonomy cannot realize the natural component POVM.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_flat_holonomy_component_no_go)
+
+
+def command_self_dual_wreath_flat_holonomy_component_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_flat_holonomy_component_no_go import write_flat_holonomy_component_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_flat_holonomy_component_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_flat_holonomy_component_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_flat_holonomy_component_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_interleaved_target_margin_stability(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-interleaved-target-margin-stability',
+        help='Width-dependent nonidentity-target stability for interleaved leaf words.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_interleaved_target_margin_stability)
+
+
+def command_self_dual_wreath_interleaved_target_margin_stability(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_interleaved_target_margin_stability import write_target_margin_stability_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_target_margin_stability_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_target_margin_stability_report()
+    validation = validate_registry()
+    print('self_dual_wreath_interleaved_target_margin_stability complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_joint_character_correlation_decoder(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-joint-character-correlation-decoder',
+        help='Joint group--orientation-character correlation decoder.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_joint_character_correlation_decoder)
+
+
+def command_self_dual_wreath_joint_character_correlation_decoder(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_joint_character_correlation_decoder import write_joint_character_correlation_decoder_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_joint_character_correlation_decoder_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_joint_character_correlation_decoder_report()
+    validation = validate_registry()
+    print('self_dual_wreath_joint_character_correlation_decoder complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_joint_character_multiplicity_gram(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-joint-character-multiplicity-gram',
+        help='Exact projection-Gram form of the joint-character multiplicity operators.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_joint_character_multiplicity_gram)
+
+
+def command_self_dual_wreath_joint_character_multiplicity_gram(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_joint_character_multiplicity_gram import write_joint_multiplicity_gram_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_joint_multiplicity_gram_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_joint_multiplicity_gram_report()
+    validation = validate_registry()
+    print('self_dual_wreath_joint_character_multiplicity_gram complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_joint_character_purity_decoupling(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-joint-character-purity-decoupling',
+        help='Purity/Holevo decoupling bound for the retained joint register.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_joint_character_purity_decoupling)
+
+
+def command_self_dual_wreath_joint_character_purity_decoupling(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_joint_character_purity_decoupling import write_joint_character_purity_decoupling_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_joint_character_purity_decoupling_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_joint_character_purity_decoupling_report()
+    validation = validate_registry()
+    print('self_dual_wreath_joint_character_purity_decoupling complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_orientation_kernel_hash_thinning(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-orientation-kernel-hash-thinning',
+        help='Pairwise-independent hash thinning for the orientation overlap kernel.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_orientation_kernel_hash_thinning)
+
+
+def command_self_dual_wreath_orientation_kernel_hash_thinning(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_orientation_kernel_hash_thinning import write_orientation_kernel_hash_thinning_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_orientation_kernel_hash_thinning_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_orientation_kernel_hash_thinning_report()
+    validation = validate_registry()
+    print('self_dual_wreath_orientation_kernel_hash_thinning complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_orientation_partition_traffic(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-orientation-partition-traffic',
+        help='All-fixed orientation-label traffic for one natural child.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_orientation_partition_traffic)
+
+
+def command_self_dual_wreath_orientation_partition_traffic(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_orientation_partition_traffic import write_orientation_partition_traffic_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_orientation_partition_traffic_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_orientation_partition_traffic_report()
+    validation = validate_registry()
+    print('self_dual_wreath_orientation_partition_traffic complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_partial_holonomy_sheaf_resolver(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-partial-holonomy-sheaf-resolver',
+        help='Partial-isometry sheaf resolver for noncommuting component geometry.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_partial_holonomy_sheaf_resolver)
+
+
+def command_self_dual_wreath_partial_holonomy_sheaf_resolver(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_partial_holonomy_sheaf_resolver import write_partial_holonomy_sheaf_resolver_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_partial_holonomy_sheaf_resolver_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_partial_holonomy_sheaf_resolver_report()
+    validation = validate_registry()
+    print('self_dual_wreath_partial_holonomy_sheaf_resolver complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_physical_branch_erasure_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-physical-branch-erasure-boundary',
+        help='Physical branch coherence alone does not implement the orientation polar.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_physical_branch_erasure_boundary)
+
+
+def command_self_dual_wreath_physical_branch_erasure_boundary(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_physical_branch_erasure_boundary import write_physical_branch_erasure_boundary_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_physical_branch_erasure_boundary_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_physical_branch_erasure_boundary_report()
+    validation = validate_registry()
+    print('self_dual_wreath_physical_branch_erasure_boundary complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_physical_row_copy_erasure_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-physical-row-copy-erasure-no-go',
+        help='Native-state no-go for one-pass erasure after physical row-copy.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_physical_row_copy_erasure_no_go)
+
+
+def command_self_dual_wreath_physical_row_copy_erasure_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_physical_row_copy_erasure_no_go import write_physical_row_copy_erasure_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_physical_row_copy_erasure_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_physical_row_copy_erasure_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_physical_row_copy_erasure_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_plancherel_recoupling_stationarity(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-plancherel-recoupling-stationarity',
+        help='Plancherel stationarity of dimension-weighted Kronecker recoupling.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_plancherel_recoupling_stationarity)
+
+
+def command_self_dual_wreath_plancherel_recoupling_stationarity(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_plancherel_recoupling_stationarity import write_plancherel_recoupling_stationarity_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_plancherel_recoupling_stationarity_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_plancherel_recoupling_stationarity_report()
+    validation = validate_registry()
+    print('self_dual_wreath_plancherel_recoupling_stationarity complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_point_child_star_energy(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-point-child-star-energy',
+        help='Positive child-star decomposition of point information and recoupling witnesses.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_point_child_star_energy)
+
+
+def command_self_dual_wreath_point_child_star_energy(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_point_child_star_energy import write_point_child_star_energy_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_point_child_star_energy_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_point_child_star_energy_report()
+    validation = validate_registry()
+    print('self_dual_wreath_point_child_star_energy complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_point_effect_access_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-point-effect-access-boundary',
+        help='Projected-unitary access and normalization boundary for the linear point POVM.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_point_effect_access_boundary)
+
+
+def command_self_dual_wreath_point_effect_access_boundary(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_point_effect_access_boundary import write_point_effect_access_boundary_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_point_effect_access_boundary_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_point_effect_access_boundary_report()
+    validation = validate_registry()
+    print('self_dual_wreath_point_effect_access_boundary complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_point_effect_qsvt_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-point-effect-qsvt-no-go',
+        help='Typical factorial normalization no-go for generic linear-point QSVT.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_point_effect_qsvt_no_go)
+
+
+def command_self_dual_wreath_point_effect_qsvt_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_point_effect_qsvt_no_go import write_point_effect_qsvt_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_point_effect_qsvt_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_point_effect_qsvt_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_point_effect_qsvt_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_point_linear_povm(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-point-linear-povm',
+        help='Linear covariant point POVM and stable-rank decoder criterion.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_point_linear_povm)
+
+
+def command_self_dual_wreath_point_linear_povm(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_point_linear_povm import write_point_linear_povm_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_point_linear_povm_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_point_linear_povm_report()
+    validation = validate_registry()
+    print('self_dual_wreath_point_linear_povm complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_single_pair_point_signal_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-single-pair-point-signal-no-go',
+        help='Exact one-pair point signal and natural-source no-go.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_single_pair_point_signal_no_go)
+
+
+def command_self_dual_wreath_single_pair_point_signal_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_single_pair_point_signal_no_go import write_single_pair_point_signal_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_single_pair_point_signal_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_single_pair_point_signal_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_single_pair_point_signal_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_sparse_polar_access_composition_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-sparse-polar-access-composition-no-go',
+        help='Why local constant-gap QSVT does not compile the sparse polar hierarchy.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_sparse_polar_access_composition_no_go)
+
+
+def command_self_dual_wreath_sparse_polar_access_composition_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_sparse_polar_access_composition_no_go import write_sparse_polar_access_composition_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_sparse_polar_access_composition_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_sparse_polar_access_composition_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_sparse_polar_access_composition_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_sparse_support_polar_hybrid(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-sparse-support-polar-hybrid',
+        help='Native-state polar stability for the sparse support-surrogate hierarchy.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_sparse_support_polar_hybrid)
+
+
+def command_self_dual_wreath_sparse_support_polar_hybrid(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_sparse_support_polar_hybrid import write_sparse_support_polar_hybrid_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_sparse_support_polar_hybrid_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_sparse_support_polar_hybrid_report()
+    validation = validate_registry()
+    print('self_dual_wreath_sparse_support_polar_hybrid complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_sparse_support_polar_schedule(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-sparse-support-polar-schedule',
+        help='Sparse-frame support scalarization and a tunable early polar schedule.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_sparse_support_polar_schedule)
+
+
+def command_self_dual_wreath_sparse_support_polar_schedule(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_sparse_support_polar_schedule import write_sparse_support_polar_schedule_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_sparse_support_polar_schedule_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_sparse_support_polar_schedule_report()
+    validation = validate_registry()
+    print('self_dual_wreath_sparse_support_polar_schedule complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_support_projector_endpoint_gauge_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-support-projector-endpoint-gauge-boundary',
+        help='A support projector does not determine the physical endpoint gauge.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_support_projector_endpoint_gauge_boundary)
+
+
+def command_self_dual_wreath_support_projector_endpoint_gauge_boundary(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_support_projector_endpoint_gauge_boundary import write_support_projector_endpoint_gauge_boundary_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_support_projector_endpoint_gauge_boundary_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_support_projector_endpoint_gauge_boundary_report()
+    validation = validate_registry()
+    print('self_dual_wreath_support_projector_endpoint_gauge_boundary complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_transpose_edge_admission_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-transpose-edge-admission-no-go',
+        help='Admission no-go for source-level transpose Young-edge sign twists.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_transpose_edge_admission_no_go)
+
+
+def command_self_dual_wreath_transpose_edge_admission_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_transpose_edge_admission_no_go import write_transpose_edge_admission_no_go_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_transpose_edge_admission_no_go_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_transpose_edge_admission_no_go_report()
+    validation = validate_registry()
+    print('self_dual_wreath_transpose_edge_admission_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_self_dual_wreath_windowed_root_flatness_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'code-self-dual-wreath-windowed-root-flatness-bridge',
+        help='Constant-flat native root state inside the proved PGM spectral window.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_self_dual_wreath_windowed_root_flatness_bridge)
+
+
+def command_self_dual_wreath_windowed_root_flatness_bridge(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.self_dual_wreath_windowed_root_flatness_bridge import write_windowed_root_flatness_bridge_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_windowed_root_flatness_bridge_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_windowed_root_flatness_bridge_report()
+    validation = validate_registry()
+    print('self_dual_wreath_windowed_root_flatness_bridge complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+

@@ -15,19 +15,25 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+from types import SimpleNamespace
 import uuid
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-# Standard USD / million tokens; verified 2026-11-06. Unknown names fail closed.
+DEFAULT_ANT_PROFILE = "default"
+# Standard USD / million tokens. The bundle records the check date per model.
 MODEL_RATES = {
+    "claude-fable-5-2": (8, 40),
+    "claude-opus-5-6": (4, 20),
+    "claude-sonnet-5-6": (2, 10),
     "claude-fable-5-1": (10, 50),
     "claude-opus-5-5": (4, 20),
     "claude-sonnet-5-5": (2, 10),
     "claude-sonnet-4-5": (3, 15),
     "claude-sonnet-4-5-20250929": (3, 15),
 }
-EFFORT_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-sonnet-5-5"}
+EFFORT_MODELS = {model for model in MODEL_RATES if model.split("-")[2] == "5"}
 ROLES = {
     "adversarial": "Try to falsify the central claim, cheapest decisive attack first.",
     "constructive": "Seek a concrete end-to-end algorithm that removes a stated blocker.",
@@ -144,6 +150,31 @@ def usage_summary(message, model: str) -> dict:
     return result
 
 
+def ant_request(profile, operation, body):
+    """Send one JSON body on stdin. Never expose CLI diagnostics or credentials."""
+    completed = subprocess.run(
+        ["/usr/local/bin/ant", "--profile", profile, "--format", "json",
+         "--no-color", "messages", operation],
+        input=json.dumps(body).encode("utf-8"), capture_output=True, timeout=2700,
+    )
+    if completed.returncode:
+        error = RuntimeError("ant request failed")
+        stderr_lower = completed.stderr.lower()
+        if b'authentication_error' in stderr_lower:
+            error.status_code = 401
+        elif match := re.search(rb"\b([45]\d\d)\s+[a-z_]+_error\b|(?:http|status)[^\d]{0,8}([45]\d\d)\b", stderr_lower):
+            error.status_code = int(match.group(1) or match.group(2))
+        # Save only known error categories. CLI diagnostics can contain credentials.
+        for kind in ("authentication_error", "rate_limit_error", "overloaded_error",
+                     "invalid_request_error", "permission_error", "billing_error",
+                     "api_error", "deadline exceeded", "timed out"):
+            if kind.encode() in stderr_lower:
+                error.category = kind
+                break
+        raise error
+    return json.loads(completed.stdout)
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     source = result.add_mutually_exclusive_group(required=True)
@@ -151,8 +182,12 @@ def parser() -> argparse.ArgumentParser:
     source.add_argument("--prompt-file", help="UTF-8 repository file containing the question")
     result.add_argument("--context", action="append", default=[], metavar="FILE", help="Explicit repository text; repeat for multiple files")
     result.add_argument("--role", choices=ROLES, default="adversarial")
+    result.add_argument("--ant-profile", choices=["default", "none"], default=DEFAULT_ANT_PROFILE,
+                        help="Use the authenticated ant CLI profile ('default'), or 'none' for direct Anthropic SDK (max_retries=0)")
     result.add_argument("--model", choices=MODEL_RATES, default="claude-opus-5-5")
     result.add_argument("--effort", choices=("high", "max"), help="Adaptive thinking effort on supported Claude 5 models")
+    result.add_argument("--direct-answer", action="store_true",
+                        help="Use Sonnet 5.5 without up-front thinking for a focused proof check")
     result.add_argument("--max-tokens", type=int, default=32768, help="Total output budget, including thinking (1..64000)")
     result.add_argument("--max-budget-usd", default="3", help="Estimated cost limit, not a hard billing cap (greater than 0, at most 200)")
     result.add_argument("--output-dir", type=Path, help="New, nonexisting run bundle directory")
@@ -163,6 +198,8 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     cli = parser()
     args = cli.parse_args(argv)
+    if args.ant_profile == "none":
+        args.ant_profile = None
     if not 1 <= args.max_tokens <= 64000:
         cli.error("--max-tokens must be between 1 and 64000")
     try:
@@ -173,6 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         cli.error("--max-budget-usd must be greater than 0 and at most 200")
     if args.effort and args.model not in EFFORT_MODELS:
         cli.error("--effort is only supported for the allowlisted Claude 5 models")
+    if args.direct_answer and (args.model != "claude-sonnet-5-5" or args.effort == "max"):
+        cli.error("--direct-answer requires Sonnet 5.5 at default or high effort")
 
     # Validate inputs before loading credentials or creating a bundle.
     try:
@@ -207,6 +246,8 @@ def main(argv: list[str] | None = None) -> int:
                "system": SYSTEM + ROLES[args.role], "messages": [{"role": "user", "content": content}]}
     if args.effort:
         request.update(thinking={"type": "adaptive"}, output_config={"effort": args.effort})
+    if args.direct_answer:
+        request["thinking"] = {"type": "between_tools"}
     write_json(bundle / "request.json", request)
     (bundle / "response.md").write_text("", encoding="utf-8")
     result = {
@@ -217,8 +258,18 @@ def main(argv: list[str] | None = None) -> int:
         "rates_usd_per_million": dict(zip(("input", "output"), MODEL_RATES[args.model])),
         "pricing_checked": "2026-11-06", "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
         "billing_status": "not_started", "budget_check": "not_performed", "usage": {},
-        "cost_note": "Estimates only, not an invoice or provider-enforced hard cap. No automatic retries.",
+        "cost_note": (
+            "Estimates only, not an invoice or provider-enforced hard cap. "
+            "ant CLI transport does not expose a max-retries=0 flag; verify provider records before manual retry."
+            if args.ant_profile else
+            "Estimates only, not an invoice or provider-enforced hard cap. No automatic retries."
+        ),
     }
+    if args.ant_profile:
+        result["transport"] = "ant"
+        result["profile"] = args.ant_profile
+    if args.model in {"claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6"}:
+        result["pricing_checked"] = "2026-12-22"
     if args.dry_run:
         result["status"] = "dry_run"
         write_json(bundle / "result.json", result)
@@ -230,9 +281,14 @@ def main(argv: list[str] | None = None) -> int:
     client = None
     exit_code = 1
     try:
-        client = make_client()
+        if not args.ant_profile:
+            client = make_client()
         stage = "count_tokens"
-        counted = client.messages.count_tokens(**{key: value for key, value in request.items() if key != "max_tokens"}).input_tokens
+        count_body = {key: value for key, value in request.items() if key != "max_tokens"}
+        if args.ant_profile:
+            counted = ant_request(args.ant_profile, "count-tokens", count_body)["input_tokens"]
+        else:
+            counted = client.messages.count_tokens(**count_body).input_tokens
         if not isinstance(counted, int) or counted < 0:
             raise ValueError("Invalid token count")
         allowance = counted + max(256, (counted + 49) // 50)
@@ -246,18 +302,34 @@ def main(argv: list[str] | None = None) -> int:
             stage = "generation"
             result.update(status="in_flight", billing_status="unknown", budget_check="passed")
             write_json(bundle / "result.json", result)
-            with client.messages.stream(**request) as stream:
-                with (bundle / "response.md").open("w", encoding="utf-8") as output:
-                    for chunk in stream.text_stream:
-                        output.write(chunk)
-                        output.flush()
-                message = stream.get_final_message()
+            if args.ant_profile:
+                reply = ant_request(args.ant_profile, "create", request)
+                write_json(bundle / "provider-response.json", reply)
+                result["response_id"] = reply.get("id")
+                usage_raw = reply.get("usage")
+                usage_ns = SimpleNamespace(**usage_raw) if isinstance(usage_raw, dict) else None
+                content_raw = reply.get("content") or []
+                message = SimpleNamespace(usage=usage_ns,
+                                          stop_reason=reply.get("stop_reason"),
+                                          content=[SimpleNamespace(**b) for b in content_raw
+                                                   if isinstance(b, dict) and b.get("type") == "text"])
+            else:
+                with client.messages.stream(**request) as stream:
+                    with (bundle / "response.md").open("w", encoding="utf-8") as output:
+                        for chunk in stream.text_stream:
+                            output.write(chunk)
+                            output.flush()
+                    message = stream.get_final_message()
             result.update(usage_summary(message, args.model))
-            result.update(stop_reason=message.stop_reason, billing_status="usage_reported")
+            has_usage = {"input_tokens", "output_tokens"} <= result["usage"].keys()
+            result.update(stop_reason=message.stop_reason,
+                          billing_status="usage_reported" if has_usage else "unknown")
             text = "".join(block.text for block in message.content if getattr(block, "type", None) == "text")
             (bundle / "response.md").write_text(text, encoding="utf-8")
             if message.stop_reason == "max_tokens":
                 result.update(status="truncated", failure_type="MaxTokens")
+            elif message.stop_reason == "refusal":
+                result.update(status="refused", failure_type="Refusal")
             elif not text.strip():
                 result.update(status="empty_response", failure_type="EmptyResponse")
             elif message.stop_reason != "end_turn":
@@ -271,6 +343,8 @@ def main(argv: list[str] | None = None) -> int:
         status = getattr(exc, "status_code", None)
         if isinstance(status, int):
             result["http_status"] = status
+        if args.ant_profile and hasattr(exc, "category"):
+            result["cli_error_category"] = exc.category
         if stage == "generation":
             result["billing_status"] = "unknown"
             result["retry_note"] = "The request may have been billed. Check the provider before any manual retry."

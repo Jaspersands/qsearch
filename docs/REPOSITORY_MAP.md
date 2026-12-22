@@ -1,6 +1,6 @@
 # Repository Map
 
-Q-Search organizes its 792 scientific theorem verification modules within a dedicated `theorems/` package, while keeping core framework engine modules in `core/` and the unified CLI at the repository root.
+Q-Search organizes its 1,447 scientific theorem verification modules within a dedicated `theorems/` package, while keeping 32 core framework engine modules in `core/` and the unified CLI (`1,380` subcommands and `34` certificate flags) at the repository root.
 
 ## Entry Points & Core Framework (`core/`)
 
@@ -47,7 +47,7 @@ Q-Search organizes its 792 scientific theorem verification modules within a dedi
 - `tools/preflight/` - pre-commit checks for what has blocked a merge: JSON under `research/hypotheses`, `research/registry`, `research/audits` and `research/classical_baselines` that does not parse, CLI references (followed through their imports) to `theorems/`, `core/` or `qsearch_cli/` modules missing on disk or not tracked by git, manifest subcommands missing from the registry; prints problems and exits 1, writes nothing.
 - `tools/referee/` - independent referee for review-pending notes: exports judge batches, verifies verbatim quotes on import; outputs in `research/audits/reviews/` and `research/audits/REFEREE_QUEUE.md`.
 - `tools/brief/` - the per-session agent brief: registry ids added and removed in the last week, open arXiv flags and verdict actions, referee flags, preflight problems, cockpit inertia, near duplicates of new negatives and the five checks to run; a missing source reads "Not available"; outputs in `research/audits/AGENT_BRIEF.md` and `research/audits/agent_brief.json`.
-- `formal/` - Lean 4 project formalizing parts of the prime-character exterior bound; built by its own workflow, not by `validate.yml`.
+- `formal/` - Lean 4 project (`103` `.lean` files across the `Formal` library and schedule audit targets); built by its own workflow, not by `validate.yml`.
 - `docs/` - human-readable project maps and research documentation.
 - `docs/papers/classical-competitors/` - draft preprint on three classical or local competitors; every number is generated from a committed report, and `reproduce.sh` regenerates them.
 - `docs/outreach/` - unsent drafts to outside researchers and an open-problems post; nothing there has been sent.

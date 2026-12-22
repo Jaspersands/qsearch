@@ -47,6 +47,7 @@ variable {W : Type*} [AddCommGroup W] [Module K W]
 def AxisRel (ℓ : ℕ) (T : (Fin ℓ → ZMod κ) → W) : Prop :=
   ∀ (r : Fin ℓ) (y : Fin ℓ → ZMod κ), ∑ m : ZMod κ, C.xiPow m • T (Function.update y r m) = 0
 
+omit [DecidableEq K] in
 theorem axisRel_sum {β : Type*} [Fintype β] (ℓ : ℕ) (F : β → (Fin ℓ → ZMod κ) → W)
     (θ : β → K) (h : ∀ μ, AxisRel C ℓ (F μ)) : AxisRel C ℓ (fun y => ∑ μ, θ μ • F μ y) := by
   intro r y
@@ -54,12 +55,14 @@ theorem axisRel_sum {β : Type*} [Fintype β] (ℓ : ℕ) (F : β → (Fin ℓ �
   rw [Finset.sum_comm]
   exact Finset.sum_eq_zero fun μ _ => by rw [← Finset.smul_sum, h μ r y, smul_zero]
 
+omit [DecidableEq K] in
 theorem axisRel_map {W' : Type*} [AddCommGroup W'] [Module K W'] (ℓ : ℕ)
     (T : (Fin ℓ → ZMod κ) → W) (φ : W →ₗ[K] W') (h : AxisRel C ℓ T) :
     AxisRel C ℓ (fun y => φ (T y)) := by
   intro r y
   simp_rw [← φ.map_smul, ← map_sum, h r y, map_zero]
 
+omit [DecidableEq K] in
 /-- **Induction on the number of zero coordinates.** A family with the axis relations
 that vanishes at every `y` without zero coordinate vanishes everywhere. -/
 theorem axis_zero_of_nz (ℓ : ℕ) (G : (Fin ℓ → ZMod κ) → W) (hG : AxisRel C ℓ G)
@@ -158,6 +161,7 @@ theorem card_tIdx (κ a : ℕ) : ∀ ℓ : ℕ,
     show Fintype.card (Fin ((κ - 1) ^ ℓ * a + 1) × tIdx κ a ℓ) = _
     rw [Fintype.card_prod, Fintype.card_fin, card_tIdx κ a ℓ, Finset.prod_range_succ, mul_comm]
 
+omit [NeZero κ] in
 /-- **The constant of Lemma `lem:plus-ell-node`**: `M_ℓ(a) ≤ (κ-1)^{ℓ(ℓ-1)/2} (a+1)^ℓ`
 for `κ ≥ 2`. -/
 theorem card_tIdx_le (hκ2 : 2 ≤ κ) (a ℓ : ℕ) :
@@ -165,7 +169,7 @@ theorem card_tIdx_le (hκ2 : 2 ≤ κ) (a ℓ : ℕ) :
   rw [card_tIdx]
   calc ∏ t ∈ Finset.range ℓ, ((κ - 1) ^ t * a + 1)
       ≤ ∏ t ∈ Finset.range ℓ, ((κ - 1) ^ t * (a + 1)) := by
-        refine Finset.prod_le_prod' fun t _ => ?_
+        refine Finset.prod_le_prod fun t _ => ?_
         have : 1 ≤ (κ - 1) ^ t := Nat.one_le_pow _ _ (by omega)
         nlinarith
     _ = (κ - 1) ^ (∑ t ∈ Finset.range ℓ, t) * (a + 1) ^ ℓ := by
@@ -255,7 +259,7 @@ theorem tensorStep_spec [FiniteDimensional K V] (hκ : κ ∣ N) {ℓ n : ℕ} {
         | none => simp
         | some y' =>
           simp only [Option.map_some, Option.some.injEq, snocZ_inj]
-          rw [if_neg (fun h => hjμ h.2)]
+          rw [ite_eq_right (fun h => hjμ h.2)]
   refine ⟨?_, ?_, ?_⟩
   · -- weights in `P`
     rintro ⟨μ, b⟩ hb
@@ -297,7 +301,7 @@ theorem tensorStep_spec [FiniteDimensional K V] (hκ : κ ∣ N) {ℓ n : ℕ} {
           · simp only [ne_eq, hθμ, not_false_eq_true, true_and, ite_true, smul_smul]
             rw [hzw μ]
           · intro m _ hm
-            rw [if_neg (fun h => hm h.2.symm), smul_zero]
+            rw [ite_eq_right (fun h => hm h.2.symm), smul_zero]
           · simp
       simp_rw [this]
       exact hall _
@@ -310,7 +314,7 @@ theorem tensorStep_spec [FiniteDimensional K V] (hκ : κ ∣ N) {ℓ n : ℕ} {
       rw [Finset.sum_comm]
       refine Finset.sum_eq_zero fun μ _ => ?_
       by_cases hc : θ μ ≠ 0 ∧ j μ = y (Fin.last ℓ)
-      · rw [Finset.sum_congr rfl (fun m _ => by rw [if_pos hc])]
+      · rw [Finset.sum_congr rfl (fun m _ => by rw [ite_eq_left hc])]
         simp_rw [smul_comm (C.xiPow _) (θ μ / C.xiPow (j μ))]
         rw [← Finset.smul_sum, (hsub μ).2.2 r' (Fin.init y), smul_zero]
       · simp [hc]
@@ -384,7 +388,7 @@ theorem ellNode_spec [FiniteDimensional K V] (hκ : κ ∣ N) {ℓ : ℕ} {Ω : 
       | some y =>
         rw [Finset.sum_eq_single y]
         · simp only [ite_true, smul_smul]; congr 1; field_simp
-        · intro y' _ hy'; rw [if_neg (fun h => hy' (Option.some_injective _ h).symm)]; simp
+        · intro y' _ hy'; rw [ite_eq_right (fun h => hy' (Option.some_injective _ h).symm)]; simp
         · simp
     rw [hreg]
     have hzero : ∑ y, Ct y • famT lab wt col y = 0 := by

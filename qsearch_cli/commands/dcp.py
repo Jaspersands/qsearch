@@ -5852,7 +5852,7 @@ def command_dcp_quantum_z_error_detection_stabilizer_iceberg_code_bridge(args: a
     from theorems.dcp_quantum_z_error_detection_stabilizer_iceberg_code_bridge import (
         generate_dcp_quantum_z_error_detection_stabilizer_iceberg_code_certificate,
     )
-    cert = generate_dcp_quantum_z_error_detection_stabilizer_iceberg_code_bridge() if False else generate_dcp_quantum_z_error_detection_stabilizer_iceberg_code_certificate()
+    cert = generate_dcp_quantum_z_error_detection_stabilizer_iceberg_code_certificate()
     print(json.dumps(cert, indent=2, sort_keys=True))
     return 0
 
@@ -6331,3 +6331,2399 @@ def command_dcp_paid_tree_receiver(args: argparse.Namespace) -> int:
     print(f"Artifact: {REPORT}")
     print("Bounded exponential single-parity benchmark, not an efficient DCP solver.")
     return 0
+
+
+# --- Wired unwired commands, hooks, and theorem CLIs ---
+
+def add_dcp_coherent_multi_representative_amplitude_equalization_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-coherent-multi-representative-amplitude-equalization-bridge',
+        help='DCP coherent M-representative fiber concentration and monotone PGM interpolation bridge.',
+    )
+    p.set_defaults(func=command_dcp_coherent_multi_representative_amplitude_equalization_bridge)
+
+
+def command_dcp_coherent_multi_representative_amplitude_equalization_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_coherent_multi_representative_amplitude_equalization_bridge import generate_dcp_coherent_multi_representative_amplitude_equalization_certificate
+    cert = generate_dcp_coherent_multi_representative_amplitude_equalization_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_adaptive_bayesian_posterior_phase_alignment_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-adaptive-bayesian-posterior-phase-alignment-bridge',
+        help='DCP adaptive Bayesian posterior phase-feedforward alignment vs. non-adaptive quadratures bridge.',
+    )
+    p.set_defaults(func=command_dcp_adaptive_bayesian_posterior_phase_alignment_bridge)
+
+
+def command_dcp_adaptive_bayesian_posterior_phase_alignment_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_adaptive_bayesian_posterior_phase_alignment_bridge import generate_dcp_adaptive_bayesian_posterior_phase_alignment_certificate
+    cert = generate_dcp_adaptive_bayesian_posterior_phase_alignment_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_hypergraph_phase_gate_cz_ccz_carry_elimination_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-hypergraph-phase-gate-cz-ccz-carry-elimination-bridge',
+        help='DCP hypergraph phase-gate (CZ / CCZ) carry cross-term elimination bridge.',
+    )
+    p.set_defaults(func=command_dcp_hypergraph_phase_gate_cz_ccz_carry_elimination_bridge)
+
+
+def command_dcp_hypergraph_phase_gate_cz_ccz_carry_elimination_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_hypergraph_phase_gate_cz_ccz_carry_elimination_bridge import generate_dcp_hypergraph_phase_gate_cz_ccz_carry_elimination_certificate
+    cert = generate_dcp_hypergraph_phase_gate_cz_ccz_carry_elimination_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_noisy_syndrome_measurement_readout_bitflip_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-noisy-syndrome-measurement-readout-bitflip-bridge',
+        help='DCP noisy syndrome measurement readout bit-flip and parity-check post-selection bridge.',
+    )
+    p.set_defaults(func=command_dcp_noisy_syndrome_measurement_readout_bitflip_bridge)
+
+
+def command_dcp_noisy_syndrome_measurement_readout_bitflip_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_noisy_syndrome_measurement_readout_bitflip_bridge import generate_dcp_noisy_syndrome_measurement_readout_bitflip_certificate
+    cert = generate_dcp_noisy_syndrome_measurement_readout_bitflip_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_gaussian_vs_sine_window_lwe_fourier_leakage_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-gaussian-vs-sine-window-lwe-fourier-leakage-bridge',
+        help='DCP discrete Gaussian vs. sine vs. box window LWE Fourier leakage and unit-shift optimality bridge.',
+    )
+    p.set_defaults(func=command_dcp_gaussian_vs_sine_window_lwe_fourier_leakage_bridge)
+
+
+def command_dcp_gaussian_vs_sine_window_lwe_fourier_leakage_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_gaussian_vs_sine_window_lwe_fourier_leakage_bridge import generate_dcp_gaussian_vs_sine_window_lwe_fourier_leakage_certificate
+    cert = generate_dcp_gaussian_vs_sine_window_lwe_fourier_leakage_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_non_abelian_wreath_product_pair_swap_commutant_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-non-abelian-wreath-product-pair-swap-commutant-bridge',
+        help='DCP non-abelian wreath-product (S_2 wr S_M) pair-swap commutant and singlet sufficiency bridge.',
+    )
+    p.set_defaults(func=command_dcp_non_abelian_wreath_product_pair_swap_commutant_bridge)
+
+
+def command_dcp_non_abelian_wreath_product_pair_swap_commutant_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_non_abelian_wreath_product_pair_swap_commutant_bridge import generate_dcp_non_abelian_wreath_product_pair_swap_commutant_certificate
+    cert = generate_dcp_non_abelian_wreath_product_pair_swap_commutant_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_modular_inversion_newton_hensel_lifting_quantum_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-modular-inversion-newton-hensel-lifting-quantum-bridge',
+        help='DCP 2-adic Newton-Hensel quadratic matrix inversion and zero-ancilla phase decoupling bridge.',
+    )
+    p.set_defaults(func=command_dcp_modular_inversion_newton_hensel_lifting_quantum_bridge)
+
+
+def command_dcp_modular_inversion_newton_hensel_lifting_quantum_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_modular_inversion_newton_hensel_lifting_quantum_bridge import generate_dcp_modular_inversion_newton_hensel_lifting_quantum_certificate
+    cert = generate_dcp_modular_inversion_newton_hensel_lifting_quantum_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_sparse_parity_with_noise_ldpc_belief_propagation_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-sparse-parity-with-noise-ldpc-belief-propagation-bridge',
+        help='DCP sparse parity-with-noise LDPC hyperbolic-tangent belief propagation bridge.',
+    )
+    p.set_defaults(func=command_dcp_sparse_parity_with_noise_ldpc_belief_propagation_bridge)
+
+
+def command_dcp_sparse_parity_with_noise_ldpc_belief_propagation_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_sparse_parity_with_noise_ldpc_belief_propagation_bridge import generate_dcp_sparse_parity_with_noise_ldpc_belief_propagation_certificate
+    cert = generate_dcp_sparse_parity_with_noise_ldpc_belief_propagation_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_phase_estimation_continued_fraction_q_prime_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-phase-estimation-continued-fraction-q-prime-bridge',
+        help='DCP non-dyadic odd-prime QFT 2-bin capture bound and exact modular rounding bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_phase_estimation_continued_fraction_q_prime_bridge)
+
+
+def command_dcp_quantum_phase_estimation_continued_fraction_q_prime_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_phase_estimation_continued_fraction_q_prime_bridge import generate_dcp_quantum_phase_estimation_continued_fraction_q_prime_certificate
+    cert = generate_dcp_quantum_phase_estimation_continued_fraction_q_prime_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_multi_secret_block_matrix_simultaneous_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-multi-secret-block-matrix-simultaneous-peeling-bridge',
+        help='DCP multi-secret block-matrix simultaneous CNOT peeling and cross-packet difference bridge.',
+    )
+    p.set_defaults(func=command_dcp_multi_secret_block_matrix_simultaneous_peeling_bridge)
+
+
+def command_dcp_multi_secret_block_matrix_simultaneous_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_multi_secret_block_matrix_simultaneous_peeling_bridge import generate_dcp_multi_secret_block_matrix_simultaneous_peeling_certificate
+    cert = generate_dcp_multi_secret_block_matrix_simultaneous_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_clifford_stabilizer_magic_monotone_carry_injection_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-clifford-stabilizer-magic-monotone-carry-injection-bridge',
+        help='DCP Clifford stabilizer Renyi-2 magic monotone carry injection bridge.',
+    )
+    p.set_defaults(func=command_dcp_clifford_stabilizer_magic_monotone_carry_injection_bridge)
+
+
+def command_dcp_clifford_stabilizer_magic_monotone_carry_injection_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_clifford_stabilizer_magic_monotone_carry_injection_bridge import generate_dcp_clifford_stabilizer_magic_monotone_carry_injection_certificate
+    cert = generate_dcp_clifford_stabilizer_magic_monotone_carry_injection_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_post_selected_weak_value_phase_amplification_obstruction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-post-selected-weak-value-phase-amplification-obstruction',
+        help='DCP post-selected weak-value phase amplification vs. total Fisher information conservation obstruction.',
+    )
+    p.set_defaults(func=command_dcp_post_selected_weak_value_phase_amplification_obstruction)
+
+
+def command_dcp_post_selected_weak_value_phase_amplification_obstruction(args: argparse.Namespace) -> int:
+    from theorems.dcp_post_selected_weak_value_phase_amplification_obstruction import generate_dcp_post_selected_weak_value_phase_amplification_certificate
+    cert = generate_dcp_post_selected_weak_value_phase_amplification_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_cyclotomic_ring_rlwe_circulant_cnot_shift_invariance_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-cyclotomic-ring-rlwe-circulant-cnot-shift-invariance-bridge',
+        help='DCP cyclotomic Ring-LWE negacyclic CNOT shift-invariance and wrap-around Pauli-X frame bridge.',
+    )
+    p.set_defaults(func=command_dcp_cyclotomic_ring_rlwe_circulant_cnot_shift_invariance_bridge)
+
+
+def command_dcp_cyclotomic_ring_rlwe_circulant_cnot_shift_invariance_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_cyclotomic_ring_rlwe_circulant_cnot_shift_invariance_bridge import generate_dcp_cyclotomic_ring_rlwe_circulant_cnot_shift_invariance_certificate
+    cert = generate_dcp_cyclotomic_ring_rlwe_circulant_cnot_shift_invariance_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_rejection_sampling_lorentzian_vs_cosine_target_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-rejection-sampling-lorentzian-vs-cosine-target-bridge',
+        help='DCP single-shot quantum rejection sampling box-to-sine vs. Lorentzian window reshaping bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_rejection_sampling_lorentzian_vs_cosine_target_bridge)
+
+
+def command_dcp_quantum_rejection_sampling_lorentzian_vs_cosine_target_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_rejection_sampling_lorentzian_vs_cosine_target_bridge import generate_dcp_quantum_rejection_sampling_lorentzian_vs_cosine_target_certificate
+    cert = generate_dcp_quantum_rejection_sampling_lorentzian_vs_cosine_target_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_bipartite_entanglement_entropy_syndrome_cut_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-bipartite-entanglement-entropy-syndrome-cut-bridge',
+        help='DCP bipartite entanglement entropy across the survivor-syndrome CNOT cut bridge.',
+    )
+    p.set_defaults(func=command_dcp_bipartite_entanglement_entropy_syndrome_cut_bridge)
+
+
+def command_dcp_bipartite_entanglement_entropy_syndrome_cut_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_bipartite_entanglement_entropy_syndrome_cut_bridge import generate_dcp_bipartite_entanglement_entropy_syndrome_cut_certificate
+    cert = generate_dcp_bipartite_entanglement_entropy_syndrome_cut_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_end_to_end_hybrid_cnot_hensel_feedforward_receiver_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-end-to-end-hybrid-cnot-hensel-feedforward-receiver-bridge',
+        help='DCP end-to-end constructive hybrid CNOT + Pauli-X frame + Newton-Hensel + R_Z feedforward receiver bridge.',
+    )
+    p.set_defaults(func=command_dcp_end_to_end_hybrid_cnot_hensel_feedforward_receiver_bridge)
+
+
+def command_dcp_end_to_end_hybrid_cnot_hensel_feedforward_receiver_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_end_to_end_hybrid_cnot_hensel_feedforward_receiver_bridge import generate_dcp_end_to_end_hybrid_cnot_hensel_feedforward_receiver_certificate
+    cert = generate_dcp_end_to_end_hybrid_cnot_hensel_feedforward_receiver_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_singular_value_transformation_pgm_chebyshev_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-singular-value-transformation-pgm-chebyshev-bridge',
+        help='DCP Quantum Singular Value Transformation (QSVT) PGM Chebyshev equalization bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_singular_value_transformation_pgm_chebyshev_bridge)
+
+
+def command_dcp_quantum_singular_value_transformation_pgm_chebyshev_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_singular_value_transformation_pgm_chebyshev_bridge import generate_dcp_quantum_singular_value_transformation_pgm_chebyshev_certificate
+    cert = generate_dcp_quantum_singular_value_transformation_pgm_chebyshev_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_galois_frobenius_automorphism_prime_power_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-galois-frobenius-automorphism-prime-power-peeling-bridge',
+        help='DCP cyclotomic Galois / Frobenius automorphism prime-power peeling bridge.',
+    )
+    p.set_defaults(func=command_dcp_galois_frobenius_automorphism_prime_power_peeling_bridge)
+
+
+def command_dcp_galois_frobenius_automorphism_prime_power_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_galois_frobenius_automorphism_prime_power_peeling_bridge import generate_dcp_galois_frobenius_automorphism_prime_power_peeling_certificate
+    cert = generate_dcp_galois_frobenius_automorphism_prime_power_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_multi_level_richardson_extrapolation_dephasing_mitigation_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-multi-level-richardson-extrapolation-dephasing-mitigation-bridge',
+        help='DCP multi-level Lagrange-Richardson zero-noise extrapolation dephasing mitigation bridge.',
+    )
+    p.set_defaults(func=command_dcp_multi_level_richardson_extrapolation_dephasing_mitigation_bridge)
+
+
+def command_dcp_multi_level_richardson_extrapolation_dephasing_mitigation_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_multi_level_richardson_extrapolation_dephasing_mitigation_bridge import generate_dcp_multi_level_richardson_extrapolation_dephasing_mitigation_certificate
+    cert = generate_dcp_multi_level_richardson_extrapolation_dephasing_mitigation_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quadratic_residue_legendre_gauss_sum_phase_oracle_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quadratic-residue-legendre-gauss-sum-phase-oracle-bridge',
+        help='DCP quadratic residue Legendre-Gauss sum phase oracle bridge.',
+    )
+    p.set_defaults(func=command_dcp_quadratic_residue_legendre_gauss_sum_phase_oracle_bridge)
+
+
+def command_dcp_quadratic_residue_legendre_gauss_sum_phase_oracle_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quadratic_residue_legendre_gauss_sum_phase_oracle_bridge import generate_dcp_quadratic_residue_legendre_gauss_sum_phase_oracle_certificate
+    cert = generate_dcp_quadratic_residue_legendre_gauss_sum_phase_oracle_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_symplectic_clifford_stabilizer_tableau_witness_compiler_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-symplectic-clifford-stabilizer-tableau-witness-compiler-bridge',
+        help='DCP symplectic Clifford stabilizer tableau GL_K(F_2) witness compiler bridge.',
+    )
+    p.set_defaults(func=command_dcp_symplectic_clifford_stabilizer_tableau_witness_compiler_bridge)
+
+
+def command_dcp_symplectic_clifford_stabilizer_tableau_witness_compiler_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_symplectic_clifford_stabilizer_tableau_witness_compiler_bridge import generate_dcp_symplectic_clifford_stabilizer_tableau_witness_compiler_certificate
+    cert = generate_dcp_symplectic_clifford_stabilizer_tableau_witness_compiler_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_coherent_cnot_uncomputation_echo_loschmidt_visibility_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-coherent-cnot-uncomputation-echo-loschmidt-visibility-bridge',
+        help='DCP coherent CNOT uncomputation echo (Loschmidt) visibility vs. syndrome readout bridge.',
+    )
+    p.set_defaults(func=command_dcp_coherent_cnot_uncomputation_echo_loschmidt_visibility_bridge)
+
+
+def command_dcp_coherent_cnot_uncomputation_echo_loschmidt_visibility_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_coherent_cnot_uncomputation_echo_loschmidt_visibility_bridge import generate_dcp_coherent_cnot_uncomputation_echo_loschmidt_visibility_certificate
+    cert = generate_dcp_coherent_cnot_uncomputation_echo_loschmidt_visibility_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_lattice_gram_schmidt_babai_nearest_plane_vs_rounding_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-lattice-gram-schmidt-babai-nearest-plane-vs-rounding-bridge',
+        help='DCP lattice Gram-Schmidt Babai Nearest Plane vs. coordinate-rounding inscribed radius bridge.',
+    )
+    p.set_defaults(func=command_dcp_lattice_gram_schmidt_babai_nearest_plane_vs_rounding_bridge)
+
+
+def command_dcp_lattice_gram_schmidt_babai_nearest_plane_vs_rounding_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_lattice_gram_schmidt_babai_nearest_plane_vs_rounding_bridge import generate_dcp_lattice_gram_schmidt_babai_nearest_plane_vs_rounding_certificate
+    cert = generate_dcp_lattice_gram_schmidt_babai_nearest_plane_vs_rounding_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_composite_crt_coprime_modulus_tensor_factorization_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-composite-crt-coprime-modulus-tensor-factorization-bridge',
+        help='DCP composite CRT coprime modulus (q = 2^t * p) tensor factorization and factor annihilation bridge.',
+    )
+    p.set_defaults(func=command_dcp_composite_crt_coprime_modulus_tensor_factorization_bridge)
+
+
+def command_dcp_composite_crt_coprime_modulus_tensor_factorization_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_composite_crt_coprime_modulus_tensor_factorization_bridge import generate_dcp_composite_crt_coprime_modulus_tensor_factorization_certificate
+    cert = generate_dcp_composite_crt_coprime_modulus_tensor_factorization_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_amplitude_amplification_grover_reflection_witness_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-amplitude-amplification-grover-reflection-witness-bridge',
+        help='DCP coherent Grover-BHMT quantum amplitude amplification of CNOT syndrome branches bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_amplitude_amplification_grover_reflection_witness_bridge)
+
+
+def command_dcp_quantum_amplitude_amplification_grover_reflection_witness_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_amplitude_amplification_grover_reflection_witness_bridge import generate_dcp_quantum_amplitude_amplification_grover_reflection_witness_certificate
+    cert = generate_dcp_quantum_amplitude_amplification_grover_reflection_witness_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_fixed_point_pi_over_3_grover_syndrome_amplification_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-fixed-point-pi-over-3-grover-syndrome-amplification-bridge',
+        help='DCP fixed-point pi/3 Grover syndrome amplification bridge.',
+    )
+    p.set_defaults(func=command_dcp_fixed_point_pi_over_3_grover_syndrome_amplification_bridge)
+
+
+def command_dcp_fixed_point_pi_over_3_grover_syndrome_amplification_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_fixed_point_pi_over_3_grover_syndrome_amplification_bridge import generate_dcp_fixed_point_pi_over_3_grover_syndrome_amplification_certificate
+    cert = generate_dcp_fixed_point_pi_over_3_grover_syndrome_amplification_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_radix_4_quaternary_qft_butterfly_depth_halving_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-radix-4-quaternary-qft-butterfly-depth-halving-bridge',
+        help='DCP radix-4 quaternary QFT butterfly stage-depth halving and truncation dominance bridge.',
+    )
+    p.set_defaults(func=command_dcp_radix_4_quaternary_qft_butterfly_depth_halving_bridge)
+
+
+def command_dcp_radix_4_quaternary_qft_butterfly_depth_halving_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_radix_4_quaternary_qft_butterfly_depth_halving_bridge import generate_dcp_radix_4_quaternary_qft_butterfly_depth_halving_certificate
+    cert = generate_dcp_radix_4_quaternary_qft_butterfly_depth_halving_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_chernoff_information_geodesic_exponent_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-chernoff-information-geodesic-exponent-bridge',
+        help='DCP Quantum Chernoff Information geodesic exponent vs. separable Helstrom Chernoff bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_chernoff_information_geodesic_exponent_bridge)
+
+
+def command_dcp_quantum_chernoff_information_geodesic_exponent_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_chernoff_information_geodesic_exponent_bridge import generate_dcp_quantum_chernoff_information_geodesic_exponent_certificate
+    cert = generate_dcp_quantum_chernoff_information_geodesic_exponent_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_pauli_twirling_coherent_carry_to_stochastic_dephasing_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-pauli-twirling-coherent-carry-to-stochastic-dephasing-bridge',
+        help='DCP Pauli/sign twirling conversion of coherent carry error to stochastic dephasing bridge.',
+    )
+    p.set_defaults(func=command_dcp_pauli_twirling_coherent_carry_to_stochastic_dephasing_bridge)
+
+
+def command_dcp_pauli_twirling_coherent_carry_to_stochastic_dephasing_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_pauli_twirling_coherent_carry_to_stochastic_dephasing_bridge import generate_dcp_pauli_twirling_coherent_carry_to_stochastic_dephasing_certificate
+    cert = generate_dcp_pauli_twirling_coherent_carry_to_stochastic_dephasing_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_reed_muller_boolean_polynomial_degree_cnot_depth_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-reed-muller-boolean-polynomial-degree-cnot-depth-bridge',
+        help='DCP Reed-Muller Boolean polynomial degree to CNOT parity phase-gadget synthesis bridge.',
+    )
+    p.set_defaults(func=command_dcp_reed_muller_boolean_polynomial_degree_cnot_depth_bridge)
+
+
+def command_dcp_reed_muller_boolean_polynomial_degree_cnot_depth_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_reed_muller_boolean_polynomial_degree_cnot_depth_bridge import generate_dcp_reed_muller_boolean_polynomial_degree_cnot_depth_certificate
+    cert = generate_dcp_reed_muller_boolean_polynomial_degree_cnot_depth_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_adaptive_sequential_probability_ratio_test_wald_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-adaptive-sequential-probability-ratio-test-wald-peeling-bridge',
+        help='DCP adaptive Sequential Probability Ratio Test (Wald SPRT) bit-peeling bridge.',
+    )
+    p.set_defaults(func=command_dcp_adaptive_sequential_probability_ratio_test_wald_peeling_bridge)
+
+
+def command_dcp_adaptive_sequential_probability_ratio_test_wald_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_adaptive_sequential_probability_ratio_test_wald_peeling_bridge import generate_dcp_adaptive_sequential_probability_ratio_test_wald_peeling_certificate
+    cert = generate_dcp_adaptive_sequential_probability_ratio_test_wald_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_non_clifford_t_count_resource_tradeoff_cnot_vs_qft_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-non-clifford-t-count-resource-tradeoff-cnot-vs-qft-bridge',
+        help='DCP non-Clifford T-count resource tradeoff between m-qubit QFT and adaptive R_Z bit-peeling bridge.',
+    )
+    p.set_defaults(func=command_dcp_non_clifford_t_count_resource_tradeoff_cnot_vs_qft_bridge)
+
+
+def command_dcp_non_clifford_t_count_resource_tradeoff_cnot_vs_qft_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_non_clifford_t_count_resource_tradeoff_cnot_vs_qft_bridge import generate_dcp_non_clifford_t_count_resource_tradeoff_cnot_vs_qft_certificate
+    cert = generate_dcp_non_clifford_t_count_resource_tradeoff_cnot_vs_qft_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_slepian_prolate_spheroidal_discrete_window_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-slepian-prolate-spheroidal-discrete-window-bridge',
+        help='DCP quantum Slepian Discrete Prolate Spheroidal Sequence (DPSS) mainlobe concentration bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_slepian_prolate_spheroidal_discrete_window_bridge)
+
+
+def command_dcp_quantum_slepian_prolate_spheroidal_discrete_window_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_slepian_prolate_spheroidal_discrete_window_bridge import generate_dcp_quantum_slepian_prolate_spheroidal_discrete_window_certificate
+    cert = generate_dcp_quantum_slepian_prolate_spheroidal_discrete_window_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_fano_holevo_mutual_information_sample_lower_bound_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-fano-holevo-mutual-information-sample-lower-bound-bridge',
+        help='DCP quantum Fano-Holevo mutual information sample complexity lower bound bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_fano_holevo_mutual_information_sample_lower_bound_bridge)
+
+
+def command_dcp_quantum_fano_holevo_mutual_information_sample_lower_bound_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_fano_holevo_mutual_information_sample_lower_bound_bridge import generate_dcp_quantum_fano_holevo_mutual_information_sample_lower_bound_certificate
+    cert = generate_dcp_quantum_fano_holevo_mutual_information_sample_lower_bound_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_non_binary_reed_solomon_vandermonde_qudit_witness_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-non-binary-reed-solomon-vandermonde-qudit-witness-bridge',
+        help='DCP non-binary Reed-Solomon Vandermonde qudit barycentric witness bridge.',
+    )
+    p.set_defaults(func=command_dcp_non_binary_reed_solomon_vandermonde_qudit_witness_bridge)
+
+
+def command_dcp_non_binary_reed_solomon_vandermonde_qudit_witness_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_non_binary_reed_solomon_vandermonde_qudit_witness_bridge import generate_dcp_non_binary_reed_solomon_vandermonde_qudit_witness_certificate
+    cert = generate_dcp_non_binary_reed_solomon_vandermonde_qudit_witness_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_magic_state_distillation_15_to_1_reed_muller_peeling_cost_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-magic-state-distillation-15-to-1-reed-muller-peeling-cost-bridge',
+        help='DCP Bravyi-Kitaev 15-to-1 Reed-Muller magic state distillation factory cost bridge.',
+    )
+    p.set_defaults(func=command_dcp_magic_state_distillation_15_to_1_reed_muller_peeling_cost_bridge)
+
+
+def command_dcp_magic_state_distillation_15_to_1_reed_muller_peeling_cost_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_magic_state_distillation_15_to_1_reed_muller_peeling_cost_bridge import generate_dcp_magic_state_distillation_15_to_1_reed_muller_peeling_cost_certificate
+    cert = generate_dcp_magic_state_distillation_15_to_1_reed_muller_peeling_cost_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_entanglement_assisted_pre_shared_ebit_superdense_phase_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-entanglement-assisted-pre-shared-ebit-superdense-phase-bridge',
+        help='DCP entanglement-assisted pre-shared Bell-pair superdense phase sensing and X-fault immunity bridge.',
+    )
+    p.set_defaults(func=command_dcp_entanglement_assisted_pre_shared_ebit_superdense_phase_bridge)
+
+
+def command_dcp_entanglement_assisted_pre_shared_ebit_superdense_phase_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_entanglement_assisted_pre_shared_ebit_superdense_phase_bridge import generate_dcp_entanglement_assisted_pre_shared_ebit_superdense_phase_certificate
+    cert = generate_dcp_entanglement_assisted_pre_shared_ebit_superdense_phase_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_clifford_cnot_depth_logarithmic_tree_vs_linear_chain_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-clifford-cnot-depth-logarithmic-tree-vs-linear-chain-bridge',
+        help='DCP Clifford CNOT logarithmic binary fan-in tree vs. linear star depth decoherence bridge.',
+    )
+    p.set_defaults(func=command_dcp_clifford_cnot_depth_logarithmic_tree_vs_linear_chain_bridge)
+
+
+def command_dcp_clifford_cnot_depth_logarithmic_tree_vs_linear_chain_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_clifford_cnot_depth_logarithmic_tree_vs_linear_chain_bridge import generate_dcp_clifford_cnot_depth_logarithmic_tree_vs_linear_chain_certificate
+    cert = generate_dcp_clifford_cnot_depth_logarithmic_tree_vs_linear_chain_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_prime_field_f_p_berlekamp_massey_linear_recurrence_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-prime-field-f-p-berlekamp-massey-linear-recurrence-peeling-bridge',
+        help='DCP prime-field F_p Cayley-Hamilton / Hankel linear recurrence peeling bridge.',
+    )
+    p.set_defaults(func=command_dcp_prime_field_f_p_berlekamp_massey_linear_recurrence_peeling_bridge)
+
+
+def command_dcp_prime_field_f_p_berlekamp_massey_linear_recurrence_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_prime_field_f_p_berlekamp_massey_linear_recurrence_peeling_bridge import generate_dcp_prime_field_f_p_berlekamp_massey_linear_recurrence_peeling_certificate
+    cert = generate_dcp_prime_field_f_p_berlekamp_massey_linear_recurrence_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_master_verification_82_subsystem_comprehensive_ledger_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-master-verification-82-subsystem-comprehensive-ledger-bridge',
+        help='DCP master verification 82-subsystem comprehensive cryptographic ledger bridge.',
+    )
+    p.set_defaults(func=command_dcp_master_verification_82_subsystem_comprehensive_ledger_bridge)
+
+
+def command_dcp_master_verification_82_subsystem_comprehensive_ledger_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_master_verification_82_subsystem_comprehensive_ledger_bridge import generate_dcp_master_verification_82_subsystem_comprehensive_ledger_certificate
+    cert = generate_dcp_master_verification_82_subsystem_comprehensive_ledger_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_phase_estimation_kaiser_bessel_chebyshev_dolph_window_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-phase-estimation-kaiser-bessel-chebyshev-dolph-window-bridge',
+        help='DCP Dolph-Chebyshev minimax equiripple QFT sidelobe suppression window bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_phase_estimation_kaiser_bessel_chebyshev_dolph_window_bridge)
+
+
+def command_dcp_quantum_phase_estimation_kaiser_bessel_chebyshev_dolph_window_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_phase_estimation_kaiser_bessel_chebyshev_dolph_window_bridge import generate_dcp_quantum_phase_estimation_kaiser_bessel_chebyshev_dolph_window_certificate
+    cert = generate_dcp_quantum_phase_estimation_kaiser_bessel_chebyshev_dolph_window_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_krawtchouk_polynomial_binary_hamming_scheme_macwilliams_cnot_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-krawtchouk-polynomial-binary-hamming-scheme-macwilliams-cnot-bridge',
+        help='DCP Krawtchouk polynomial binary Hamming association scheme MacWilliams CNOT bridge.',
+    )
+    p.set_defaults(func=command_dcp_krawtchouk_polynomial_binary_hamming_scheme_macwilliams_cnot_bridge)
+
+
+def command_dcp_krawtchouk_polynomial_binary_hamming_scheme_macwilliams_cnot_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_krawtchouk_polynomial_binary_hamming_scheme_macwilliams_cnot_bridge import generate_dcp_krawtchouk_polynomial_binary_hamming_scheme_macwilliams_cnot_certificate
+    cert = generate_dcp_krawtchouk_polynomial_binary_hamming_scheme_macwilliams_cnot_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_fisher_information_matrix_multiparameter_cramer_rao_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-fisher-information-matrix-multiparameter-cramer-rao-bridge',
+        help='DCP multiparameter Quantum Fisher Information Matrix (QFIM) Cramer-Rao and tight-frame bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_fisher_information_matrix_multiparameter_cramer_rao_bridge)
+
+
+def command_dcp_quantum_fisher_information_matrix_multiparameter_cramer_rao_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_fisher_information_matrix_multiparameter_cramer_rao_bridge import generate_dcp_quantum_fisher_information_matrix_multiparameter_cramer_rao_certificate
+    cert = generate_dcp_quantum_fisher_information_matrix_multiparameter_cramer_rao_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_hidden_shift_bent_function_roetteler_involutory_dual_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-hidden-shift-bent-function-roetteler-involutory-dual-bridge',
+        help='DCP hidden-shift bent-function Roetteler involutory dual carry-cancellation bridge.',
+    )
+    p.set_defaults(func=command_dcp_hidden_shift_bent_function_roetteler_involutory_dual_bridge)
+
+
+def command_dcp_hidden_shift_bent_function_roetteler_involutory_dual_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_hidden_shift_bent_function_roetteler_involutory_dual_bridge import generate_dcp_hidden_shift_bent_function_roetteler_involutory_dual_certificate
+    cert = generate_dcp_hidden_shift_bent_function_roetteler_involutory_dual_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_noisy_quantum_ram_bucket_brigade_routing_fault_scaling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-noisy-quantum-ram-bucket-brigade-routing-fault-scaling-bridge',
+        help='DCP noisy Quantum RAM (Bucket-Brigade vs. Fanout Decoder) routing fault scaling bridge.',
+    )
+    p.set_defaults(func=command_dcp_noisy_quantum_ram_bucket_brigade_routing_fault_scaling_bridge)
+
+
+def command_dcp_noisy_quantum_ram_bucket_brigade_routing_fault_scaling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_noisy_quantum_ram_bucket_brigade_routing_fault_scaling_bridge import generate_dcp_noisy_quantum_ram_bucket_brigade_routing_fault_scaling_certificate
+    cert = generate_dcp_noisy_quantum_ram_bucket_brigade_routing_fault_scaling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_modular_hermite_normal_form_determinant_smith_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-modular-hermite-normal-form-determinant-smith-peeling-bridge',
+        help='DCP modular Smith Normal Form (SNF) invariant-factor channel decoupling bridge.',
+    )
+    p.set_defaults(func=command_dcp_modular_hermite_normal_form_determinant_smith_peeling_bridge)
+
+
+def command_dcp_modular_hermite_normal_form_determinant_smith_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_modular_hermite_normal_form_determinant_smith_peeling_bridge import generate_dcp_modular_hermite_normal_form_determinant_smith_peeling_certificate
+    cert = generate_dcp_modular_hermite_normal_form_determinant_smith_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_continuous_variable_gkp_modular_grid_stabilizer_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-continuous-variable-gkp-modular-grid-stabilizer-peeling-bridge',
+        help='DCP finite-Z_q Gottesman-Kitaev-Preskill (GKP) modular grid stabilizer peeling bridge.',
+    )
+    p.set_defaults(func=command_dcp_continuous_variable_gkp_modular_grid_stabilizer_peeling_bridge)
+
+
+def command_dcp_continuous_variable_gkp_modular_grid_stabilizer_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_continuous_variable_gkp_modular_grid_stabilizer_peeling_bridge import generate_dcp_continuous_variable_gkp_modular_grid_stabilizer_peeling_certificate
+    cert = generate_dcp_continuous_variable_gkp_modular_grid_stabilizer_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_shadow_tomography_classical_shadows_pauli_observable_sample_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-shadow-tomography-classical-shadows-pauli-observable-sample-bridge',
+        help='DCP Classical Shadows randomized Pauli tomography vs. commuting X^K witness derandomization bridge.',
+    )
+    p.set_defaults(func=command_dcp_shadow_tomography_classical_shadows_pauli_observable_sample_bridge)
+
+
+def command_dcp_shadow_tomography_classical_shadows_pauli_observable_sample_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_shadow_tomography_classical_shadows_pauli_observable_sample_bridge import generate_dcp_shadow_tomography_classical_shadows_pauli_observable_sample_certificate
+    cert = generate_dcp_shadow_tomography_classical_shadows_pauli_observable_sample_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_ziv_zakai_bellman_minimax_phase_lower_bound_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-ziv-zakai-bellman-minimax-phase-lower-bound-bridge',
+        help='Subsystem 141: Quantum Ziv-Zakai Bayesian Phase Estimation Lower Bound Bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_ziv_zakai_bellman_minimax_phase_lower_bound_bridge)
+
+
+def command_dcp_quantum_ziv_zakai_bellman_minimax_phase_lower_bound_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_ziv_zakai_bellman_minimax_phase_lower_bound_bridge import generate_dcp_quantum_ziv_zakai_bellman_minimax_phase_lower_bound_certificate
+    cert = generate_dcp_quantum_ziv_zakai_bellman_minimax_phase_lower_bound_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_measurement_based_mbqc_cluster_state_cnot_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-measurement-based-mbqc-cluster-state-cnot-peeling-bridge',
+        help='Subsystem 142: Measurement-Based Quantum Computation (MBQC) Cluster State O(1)-Depth CNOT Peeling Bridge.',
+    )
+    p.set_defaults(func=command_dcp_measurement_based_mbqc_cluster_state_cnot_peeling_bridge)
+
+
+def command_dcp_measurement_based_mbqc_cluster_state_cnot_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_measurement_based_mbqc_cluster_state_cnot_peeling_bridge import generate_dcp_measurement_based_mbqc_cluster_state_cnot_peeling_certificate
+    cert = generate_dcp_measurement_based_mbqc_cluster_state_cnot_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_linear_systems_hhl_condition_number_modular_inversion_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-linear-systems-hhl-condition-number-modular-inversion-bridge',
+        help='Subsystem 143: Quantum Linear Systems (HHL) Condition Number vs. Exact Modular Z_q Inversion Bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_linear_systems_hhl_condition_number_modular_inversion_bridge)
+
+
+def command_dcp_quantum_linear_systems_hhl_condition_number_modular_inversion_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_linear_systems_hhl_condition_number_modular_inversion_bridge import generate_dcp_quantum_linear_systems_hhl_condition_number_modular_inversion_certificate
+    cert = generate_dcp_quantum_linear_systems_hhl_condition_number_modular_inversion_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_floquet_dynamical_decoupling_carr_purcell_udds_carry_filter_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-floquet-dynamical-decoupling-carr-purcell-udds-carry-filter-bridge',
+        help='Subsystem 144: Floquet Dynamical Decoupling (CPMG vs. Uhrig UDD) Filter Function Bridge.',
+    )
+    p.set_defaults(func=command_dcp_floquet_dynamical_decoupling_carr_purcell_udds_carry_filter_bridge)
+
+
+def command_dcp_floquet_dynamical_decoupling_carr_purcell_udds_carry_filter_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_floquet_dynamical_decoupling_carr_purcell_udds_carry_filter_bridge import generate_dcp_floquet_dynamical_decoupling_carr_purcell_udds_carry_filter_certificate
+    cert = generate_dcp_floquet_dynamical_decoupling_carr_purcell_udds_carry_filter_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_sanov_theorem_large_deviations_kl_syndrome_hypothesis_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-sanov-theorem-large-deviations-kl-syndrome-hypothesis-bridge',
+        help="Subsystem 145: Quantum Stein's Lemma & Umegaki Relative Entropy Syndrome Hypothesis Bridge.",
+    )
+    p.set_defaults(func=command_dcp_quantum_sanov_theorem_large_deviations_kl_syndrome_hypothesis_bridge)
+
+
+def command_dcp_quantum_sanov_theorem_large_deviations_kl_syndrome_hypothesis_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_sanov_theorem_large_deviations_kl_syndrome_hypothesis_bridge import generate_dcp_quantum_sanov_theorem_large_deviations_kl_syndrome_hypothesis_certificate
+    cert = generate_dcp_quantum_sanov_theorem_large_deviations_kl_syndrome_hypothesis_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_majorana_fermionic_gaussian_matchgate_parity_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-majorana-fermionic-gaussian-matchgate-parity-peeling-bridge',
+        help='Subsystem 146: Majorana Fermionic Gaussian Matchgate SO(2n) Parity Peeling Bridge.',
+    )
+    p.set_defaults(func=command_dcp_majorana_fermionic_gaussian_matchgate_parity_peeling_bridge)
+
+
+def command_dcp_majorana_fermionic_gaussian_matchgate_parity_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_majorana_fermionic_gaussian_matchgate_parity_peeling_bridge import generate_dcp_majorana_fermionic_gaussian_matchgate_parity_peeling_certificate
+    cert = generate_dcp_majorana_fermionic_gaussian_matchgate_parity_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_wasserstein_ornstein_uhlenbeck_cooling_dissipative_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-wasserstein-ornstein-uhlenbeck-cooling-dissipative-peeling-bridge',
+        help='Subsystem 147: Quantum Wasserstein W_1 Distance & Dissipative Ornstein-Uhlenbeck Stabilizer Cooling Bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_wasserstein_ornstein_uhlenbeck_cooling_dissipative_peeling_bridge)
+
+
+def command_dcp_quantum_wasserstein_ornstein_uhlenbeck_cooling_dissipative_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_wasserstein_ornstein_uhlenbeck_cooling_dissipative_peeling_bridge import generate_dcp_quantum_wasserstein_ornstein_uhlenbeck_cooling_dissipative_peeling_certificate
+    cert = generate_dcp_quantum_wasserstein_ornstein_uhlenbeck_cooling_dissipative_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_galois_ring_gr_4_m_nechaev_kloosterman_hensel_carry_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-galois-ring-gr-4-m-nechaev-kloosterman-hensel-carry-bridge',
+        help='Subsystem 148: Galois Ring GR(4, m) Teichmuller Lift & Z_4 Carry Decomposition Bridge.',
+    )
+    p.set_defaults(func=command_dcp_galois_ring_gr_4_m_nechaev_kloosterman_hensel_carry_bridge)
+
+
+def command_dcp_galois_ring_gr_4_m_nechaev_kloosterman_hensel_carry_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_galois_ring_gr_4_m_nechaev_kloosterman_hensel_carry_bridge import generate_dcp_galois_ring_gr_4_m_nechaev_kloosterman_hensel_carry_certificate
+    cert = generate_dcp_galois_ring_gr_4_m_nechaev_kloosterman_hensel_carry_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_network_distributed_teleportation_bell_pair_cnot_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-network-distributed-teleportation-bell-pair-cnot-peeling-bridge',
+        help='Subsystem 149: Distributed Quantum Network Gate Teleportation & BBPSSW Distillation CNOT Peeling Bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_network_distributed_teleportation_bell_pair_cnot_peeling_bridge)
+
+
+def command_dcp_quantum_network_distributed_teleportation_bell_pair_cnot_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_network_distributed_teleportation_bell_pair_cnot_peeling_bridge import generate_dcp_quantum_network_distributed_teleportation_bell_pair_cnot_peeling_certificate
+    cert = generate_dcp_quantum_network_distributed_teleportation_bell_pair_cnot_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_centennial_100_subsystem_master_audit_and_completeness_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-centennial-100-subsystem-master-audit-and-completeness-bridge',
+        help='Subsystem 150: Centennial 100-Subsystem Integration & File-Presence Ledger Audit.',
+    )
+    p.set_defaults(func=command_dcp_centennial_100_subsystem_master_audit_and_completeness_bridge)
+
+
+def command_dcp_centennial_100_subsystem_master_audit_and_completeness_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_centennial_100_subsystem_master_audit_and_completeness_bridge import generate_dcp_centennial_100_subsystem_master_audit_and_completeness_certificate
+    cert = generate_dcp_centennial_100_subsystem_master_audit_and_completeness_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_renyi_petz_sandwiched_divergence_hypothesis_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-renyi-petz-sandwiched-divergence-hypothesis-bridge',
+        help='Subsystem 151: Petz vs. Sandwiched Quantum Renyi Divergence Hypothesis Bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_renyi_petz_sandwiched_divergence_hypothesis_bridge)
+
+
+def command_dcp_quantum_renyi_petz_sandwiched_divergence_hypothesis_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_renyi_petz_sandwiched_divergence_hypothesis_bridge import generate_dcp_quantum_renyi_petz_sandwiched_divergence_hypothesis_certificate
+    cert = generate_dcp_quantum_renyi_petz_sandwiched_divergence_hypothesis_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_expander_graph_margulis_ramanujan_ldpc_syndrome_peeling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-expander-graph-margulis-ramanujan-ldpc-syndrome-peeling-bridge',
+        help='Subsystem 152: Expander Graph Ramanujan Spectral Gap & Tanner Vertex-Expansion Arithmetic Audit.',
+    )
+    p.set_defaults(func=command_dcp_expander_graph_margulis_ramanujan_ldpc_syndrome_peeling_bridge)
+
+
+def command_dcp_expander_graph_margulis_ramanujan_ldpc_syndrome_peeling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_expander_graph_margulis_ramanujan_ldpc_syndrome_peeling_bridge import generate_dcp_expander_graph_margulis_ramanujan_ldpc_syndrome_peeling_certificate
+    cert = generate_dcp_expander_graph_margulis_ramanujan_ldpc_syndrome_peeling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_quantum_kramers_kronig_causal_susceptibility_phase_dispersion_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quantum-kramers-kronig-causal-susceptibility-phase-dispersion-bridge',
+        help='Subsystem 153: Quantum Kramers-Kronig Causal Susceptibility & Dispersive Readout Phase Bridge.',
+    )
+    p.set_defaults(func=command_dcp_quantum_kramers_kronig_causal_susceptibility_phase_dispersion_bridge)
+
+
+def command_dcp_quantum_kramers_kronig_causal_susceptibility_phase_dispersion_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_quantum_kramers_kronig_causal_susceptibility_phase_dispersion_bridge import generate_dcp_quantum_kramers_kronig_causal_susceptibility_phase_dispersion_certificate
+    cert = generate_dcp_quantum_kramers_kronig_causal_susceptibility_phase_dispersion_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_representation_theory_schur_weyl_symmetric_subspace_permutation_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-representation-theory-schur-weyl-symmetric-subspace-permutation-bridge',
+        help='Subsystem 154: Schur-Weyl Duality & Dicke Symmetric Subspace Compression Bridge.',
+    )
+    p.set_defaults(func=command_dcp_representation_theory_schur_weyl_symmetric_subspace_permutation_bridge)
+
+
+def command_dcp_representation_theory_schur_weyl_symmetric_subspace_permutation_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_representation_theory_schur_weyl_symmetric_subspace_permutation_bridge import generate_dcp_representation_theory_schur_weyl_symmetric_subspace_permutation_certificate
+    cert = generate_dcp_representation_theory_schur_weyl_symmetric_subspace_permutation_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_topological_surface_code_lattice_surgery_zz_merge_split_cnot_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-topological-surface-code-lattice-surgery-zz-merge-split-cnot-bridge',
+        help='Subsystem 155: Topological Surface Code Lattice Surgery ZZ-Merge & XX-Split CNOT Bridge.',
+    )
+    p.set_defaults(func=command_dcp_topological_surface_code_lattice_surgery_zz_merge_split_cnot_bridge)
+
+
+def command_dcp_topological_surface_code_lattice_surgery_zz_merge_split_cnot_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_topological_surface_code_lattice_surgery_zz_merge_split_cnot_bridge import generate_dcp_topological_surface_code_lattice_surgery_zz_merge_split_cnot_certificate
+    cert = generate_dcp_topological_surface_code_lattice_surgery_zz_merge_split_cnot_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_bernstein_vazirani_fourier_sampling_vs_nonlinear_bent_walsh_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-bernstein-vazirani-fourier-sampling-vs-nonlinear-bent-walsh-bridge',
+        help='Subsystem 156: Bernstein-Vazirani 1-Query Fourier Sampling vs. Nonlinear Carry Dilution Bridge.',
+    )
+    p.set_defaults(func=command_dcp_bernstein_vazirani_fourier_sampling_vs_nonlinear_bent_walsh_bridge)
+
+
+def command_dcp_bernstein_vazirani_fourier_sampling_vs_nonlinear_bent_walsh_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_bernstein_vazirani_fourier_sampling_vs_nonlinear_bent_walsh_bridge import generate_dcp_bernstein_vazirani_fourier_sampling_vs_nonlinear_bent_walsh_certificate
+    cert = generate_dcp_bernstein_vazirani_fourier_sampling_vs_nonlinear_bent_walsh_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_ternary_pgm_gram_eigenvalue_success_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-ternary-pgm-gram-eigenvalue-success-bridge',
+        help='DCP Pretty Good Measurement (PGM) Gram eigenvalue spectrum and square-root occupancy bridge.',
+    )
+    p.set_defaults(func=command_dcp_ternary_pgm_gram_eigenvalue_success_bridge)
+
+
+def command_dcp_ternary_pgm_gram_eigenvalue_success_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_ternary_pgm_gram_eigenvalue_success_bridge import generate_dcp_ternary_pgm_gram_eigenvalue_success_certificate
+    cert = generate_dcp_ternary_pgm_gram_eigenvalue_success_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_coherent_fiber_support_erasure_inversion_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-coherent-fiber-support-erasure-inversion-bridge',
+        help='DCP coherent fiber-support erasure vs. un-erased pointer dephasing and single-rep postselection bridge.',
+    )
+    p.set_defaults(func=command_dcp_coherent_fiber_support_erasure_inversion_bridge)
+
+
+def command_dcp_coherent_fiber_support_erasure_inversion_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_coherent_fiber_support_erasure_inversion_bridge import generate_dcp_coherent_fiber_support_erasure_inversion_certificate
+    cert = generate_dcp_coherent_fiber_support_erasure_inversion_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_d_ary_qudit_phase_register_cnot_mod_d_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-d-ary-qudit-phase-register-cnot-mod-d-bridge',
+        help='DCP d-ary qudit phase-register modular SUM carry and step-function linearity bridge.',
+    )
+    p.set_defaults(func=command_dcp_d_ary_qudit_phase_register_cnot_mod_d_bridge)
+
+
+def command_dcp_d_ary_qudit_phase_register_cnot_mod_d_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_d_ary_qudit_phase_register_cnot_mod_d_bridge import generate_dcp_d_ary_qudit_phase_register_cnot_mod_d_certificate
+    cert = generate_dcp_d_ary_qudit_phase_register_cnot_mod_d_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_sine_vs_box_window_pair_difference_overlap_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-sine-vs-box-window-pair-difference-overlap-bridge',
+        help='DCP discrete sine vs. flat box window shift-autocorrelation and quadratic dephasing bridge.',
+    )
+    p.set_defaults(func=command_dcp_sine_vs_box_window_pair_difference_overlap_bridge)
+
+
+def command_dcp_sine_vs_box_window_pair_difference_overlap_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_sine_vs_box_window_pair_difference_overlap_bridge import generate_dcp_sine_vs_box_window_pair_difference_overlap_certificate
+    cert = generate_dcp_sine_vs_box_window_pair_difference_overlap_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_ternary_signed_witness_cnot_routing_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-ternary-signed-witness-cnot-routing-bridge',
+        help='DCP ternary signed-support witness extraction and CNOT-syndrome routing bridge.',
+    )
+    p.set_defaults(func=command_dcp_ternary_signed_witness_cnot_routing_bridge)
+
+
+def command_dcp_ternary_signed_witness_cnot_routing_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_ternary_signed_witness_cnot_routing_bridge import generate_dcp_ternary_signed_witness_cnot_routing_certificate
+    cert = generate_dcp_ternary_signed_witness_cnot_routing_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_coherent_syndrome_sign_flip_pauli_frame_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-coherent-syndrome-sign-flip-pauli-frame-bridge',
+        help='DCP coherent Pauli-X label-negation and multi-stage sign-rectified CNOT routing bridge.',
+    )
+    p.set_defaults(func=command_dcp_coherent_syndrome_sign_flip_pauli_frame_bridge)
+
+
+def command_dcp_coherent_syndrome_sign_flip_pauli_frame_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_coherent_syndrome_sign_flip_pauli_frame_bridge import generate_dcp_coherent_syndrome_sign_flip_pauli_frame_certificate
+    cert = generate_dcp_coherent_syndrome_sign_flip_pauli_frame_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_banded_qft_truncation_vs_dyadic_cnot_fidelity_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-banded-qft-truncation-vs-dyadic-cnot-fidelity-bridge',
+        help='DCP banded-QFT truncation phase-leakage vs. exact dyadic sublattice fidelity bridge.',
+    )
+    p.set_defaults(func=command_dcp_banded_qft_truncation_vs_dyadic_cnot_fidelity_bridge)
+
+
+def command_dcp_banded_qft_truncation_vs_dyadic_cnot_fidelity_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_banded_qft_truncation_vs_dyadic_cnot_fidelity_bridge import generate_dcp_banded_qft_truncation_vs_dyadic_cnot_fidelity_certificate
+    cert = generate_dcp_banded_qft_truncation_vs_dyadic_cnot_fidelity_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_multi_packet_collective_helstrom_product_likelihood_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-multi-packet-collective-helstrom-product-likelihood-bridge',
+        help='DCP multi-packet collective Helstrom vs. separable tilted and X-basis decision bridge.',
+    )
+    p.set_defaults(func=command_dcp_multi_packet_collective_helstrom_product_likelihood_bridge)
+
+
+def command_dcp_multi_packet_collective_helstrom_product_likelihood_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_multi_packet_collective_helstrom_product_likelihood_bridge import generate_dcp_multi_packet_collective_helstrom_product_likelihood_certificate
+    cert = generate_dcp_multi_packet_collective_helstrom_product_likelihood_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_multi_target_reusable_syndrome_bank_amortization_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-multi-target-reusable-syndrome-bank-amortization-bridge',
+        help='DCP mod-2 bucket-pairing disjoint kernel capacity and exact binomial expectation bridge.',
+    )
+    p.set_defaults(func=command_dcp_multi_target_reusable_syndrome_bank_amortization_bridge)
+
+
+def command_dcp_multi_target_reusable_syndrome_bank_amortization_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_multi_target_reusable_syndrome_bank_amortization_bridge import generate_dcp_multi_target_reusable_syndrome_bank_amortization_certificate
+    cert = generate_dcp_multi_target_reusable_syndrome_bank_amortization_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_tensor_power_k_moment_dihedral_twirl_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-tensor-power-k-moment-dihedral-twirl-bridge',
+        help='DCP r-copy secret-twirled tensor-power density matrix and ternary kernel moment bridge.',
+    )
+    p.set_defaults(func=command_dcp_tensor_power_k_moment_dihedral_twirl_bridge)
+
+
+def command_dcp_tensor_power_k_moment_dihedral_twirl_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_tensor_power_k_moment_dihedral_twirl_bridge import generate_dcp_tensor_power_k_moment_dihedral_twirl_certificate
+    cert = generate_dcp_tensor_power_k_moment_dihedral_twirl_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_heisenberg_dyadic_boundary_cocycle_repair_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-heisenberg-dyadic-boundary-cocycle-repair-bridge',
+        help='DCP dyadic Heisenberg H_3(Z_{2^t}) coherent boundary-cocycle phase-repair bridge.',
+    )
+    p.set_defaults(func=command_dcp_heisenberg_dyadic_boundary_cocycle_repair_bridge)
+
+
+def command_dcp_heisenberg_dyadic_boundary_cocycle_repair_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_heisenberg_dyadic_boundary_cocycle_repair_bridge import generate_dcp_heisenberg_dyadic_boundary_cocycle_repair_certificate
+    cert = generate_dcp_heisenberg_dyadic_boundary_cocycle_repair_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_correlated_z_fault_syndrome_parity_twirl_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-correlated-z-fault-syndrome-parity-twirl-bridge',
+        help='DCP multi-wire correlated Z-fault syndrome-parity Walsh-Hadamard twirl bridge.',
+    )
+    p.set_defaults(func=command_dcp_correlated_z_fault_syndrome_parity_twirl_bridge)
+
+
+def command_dcp_correlated_z_fault_syndrome_parity_twirl_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_correlated_z_fault_syndrome_parity_twirl_bridge import generate_dcp_correlated_z_fault_syndrome_parity_twirl_certificate
+    cert = generate_dcp_correlated_z_fault_syndrome_parity_twirl_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_cnot_conjugated_schur_weyl_clifford_twirl_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-cnot-conjugated-schur-weyl-clifford-twirl-bridge',
+        help='DCP CNOT-star-conjugated Schur-Weyl projector selection rules and harmonic parity bridge.',
+    )
+    p.set_defaults(func=command_dcp_cnot_conjugated_schur_weyl_clifford_twirl_bridge)
+
+
+def command_dcp_cnot_conjugated_schur_weyl_clifford_twirl_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_cnot_conjugated_schur_weyl_clifford_twirl_bridge import generate_dcp_cnot_conjugated_schur_weyl_clifford_twirl_certificate
+    cert = generate_dcp_cnot_conjugated_schur_weyl_clifford_twirl_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_dihedral_vs_heisenberg_two_copy_commutant_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-dihedral-vs-heisenberg-two-copy-commutant-bridge',
+        help='DCP dihedral sign-inversion vs. Heisenberg H_3(Z_{2^t}) / H_3(Z_p) two-copy commutator bridge.',
+    )
+    p.set_defaults(func=command_dcp_dihedral_vs_heisenberg_two_copy_commutant_bridge)
+
+
+def command_dcp_dihedral_vs_heisenberg_two_copy_commutant_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_dihedral_vs_heisenberg_two_copy_commutant_bridge import generate_dcp_dihedral_vs_heisenberg_two_copy_commutant_certificate
+    cert = generate_dcp_dihedral_vs_heisenberg_two_copy_commutant_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_noisy_cascaded_dyadic_peeling_sample_complexity_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-noisy-cascaded-dyadic-peeling-sample-complexity-bridge',
+        help='DCP noisy cascaded dyadic bit-peeling vs. unpruned CNOT tree sample complexity bridge.',
+    )
+    p.set_defaults(func=command_dcp_noisy_cascaded_dyadic_peeling_sample_complexity_bridge)
+
+
+def command_dcp_noisy_cascaded_dyadic_peeling_sample_complexity_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_noisy_cascaded_dyadic_peeling_sample_complexity_bridge import generate_dcp_noisy_cascaded_dyadic_peeling_sample_complexity_certificate
+    cert = generate_dcp_noisy_cascaded_dyadic_peeling_sample_complexity_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_odd_prime_modulus_cnot_carry_shift_obstruction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-odd-prime-modulus-cnot-carry-shift-obstruction',
+        help='DCP odd-prime modulus Z_p vs. dyadic Z_{2^t} CNOT zero-sum carry-shift obstruction.',
+    )
+    p.set_defaults(func=command_dcp_odd_prime_modulus_cnot_carry_shift_obstruction)
+
+
+def command_dcp_odd_prime_modulus_cnot_carry_shift_obstruction(args: argparse.Namespace) -> int:
+    from theorems.dcp_odd_prime_modulus_cnot_carry_shift_obstruction import generate_dcp_odd_prime_modulus_cnot_carry_shift_certificate
+    cert = generate_dcp_odd_prime_modulus_cnot_carry_shift_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_cascaded_dyadic_adaptive_kernel_weight_pruning_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-cascaded-dyadic-adaptive-kernel-weight-pruning-bridge',
+        help='DCP cascaded multi-stage dyadic adaptive kernel routing and minimum-weight pruning bridge.',
+    )
+    p.set_defaults(func=command_dcp_cascaded_dyadic_adaptive_kernel_weight_pruning_bridge)
+
+
+def command_dcp_cascaded_dyadic_adaptive_kernel_weight_pruning_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_cascaded_dyadic_adaptive_kernel_weight_pruning_bridge import generate_dcp_cascaded_dyadic_adaptive_kernel_weight_pruning_certificate
+    cert = generate_dcp_cascaded_dyadic_adaptive_kernel_weight_pruning_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_multicopy_distinct_header_cyclic_swap_interference_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-multicopy-distinct-header-cyclic-swap-interference-bridge',
+        help='DCP multi-copy distinct-header cyclic-swap and Schur-Weyl bipartite even-flip interference bridge.',
+    )
+    p.set_defaults(func=command_dcp_multicopy_distinct_header_cyclic_swap_interference_bridge)
+
+
+def command_dcp_multicopy_distinct_header_cyclic_swap_interference_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_multicopy_distinct_header_cyclic_swap_interference_bridge import generate_dcp_multicopy_distinct_header_cyclic_swap_interference_certificate
+    cert = generate_dcp_multicopy_distinct_header_cyclic_swap_interference_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_anchor_conditioned_adaptive_syndrome_routing_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-anchor-conditioned-adaptive-syndrome-routing-bridge',
+        help='DCP anchor-conditioned adaptive syndrome routing and coset-gauge invariance bridge.',
+    )
+    p.set_defaults(func=command_dcp_anchor_conditioned_adaptive_syndrome_routing_bridge)
+
+
+def command_dcp_anchor_conditioned_adaptive_syndrome_routing_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_anchor_conditioned_adaptive_syndrome_routing_bridge import generate_dcp_anchor_conditioned_adaptive_syndrome_routing_certificate
+    cert = generate_dcp_anchor_conditioned_adaptive_syndrome_routing_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_multicopy_schur_weyl_symmetric_projection_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-multicopy-schur-weyl-symmetric-projection-bridge',
+        help='DCP multi-copy Schur-Weyl symmetric-subspace projection and classical r-sample majority bridge.',
+    )
+    p.set_defaults(func=command_dcp_multicopy_schur_weyl_symmetric_projection_bridge)
+
+
+def command_dcp_multicopy_schur_weyl_symmetric_projection_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_multicopy_schur_weyl_symmetric_projection_bridge import generate_dcp_multicopy_schur_weyl_symmetric_projection_certificate
+    cert = generate_dcp_multicopy_schur_weyl_symmetric_projection_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_overlapping_cnot_dag_carry_fanout_obstruction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-overlapping-cnot-dag-carry-fanout-obstruction',
+        help='DCP overlapping CNOT DAG carry fanout and multilinear cross-term obstruction.',
+    )
+    p.set_defaults(func=command_dcp_overlapping_cnot_dag_carry_fanout_obstruction)
+
+
+def command_dcp_overlapping_cnot_dag_carry_fanout_obstruction(args: argparse.Namespace) -> int:
+    from theorems.dcp_overlapping_cnot_dag_carry_fanout_obstruction import generate_dcp_overlapping_cnot_dag_carry_fanout_certificate
+    cert = generate_dcp_overlapping_cnot_dag_carry_fanout_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_sine_window_fejer_dirichlet_kernel_cutoff_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-sine-window-fejer-dirichlet-kernel-cutoff-bridge',
+        help='DCP sine-window three-point Dirichlet kernel decomposition and first-lobe survival bridge.',
+    )
+    p.set_defaults(func=command_dcp_sine_window_fejer_dirichlet_kernel_cutoff_bridge)
+
+
+def command_dcp_sine_window_fejer_dirichlet_kernel_cutoff_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_sine_window_fejer_dirichlet_kernel_cutoff_bridge import generate_dcp_sine_window_fejer_dirichlet_kernel_cutoff_certificate
+    cert = generate_dcp_sine_window_fejer_dirichlet_kernel_cutoff_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_cyclic_group_qft_dihedral_coset_interference_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-cyclic-group-qft-dihedral-coset-interference-bridge',
+        help='DCP cyclic-group QFT_{2^m} dihedral coset interference and dyadic progression bridge.',
+    )
+    p.set_defaults(func=command_dcp_cyclic_group_qft_dihedral_coset_interference_bridge)
+
+
+def command_dcp_cyclic_group_qft_dihedral_coset_interference_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_cyclic_group_qft_dihedral_coset_interference_bridge import generate_dcp_cyclic_group_qft_dihedral_coset_interference_certificate
+    cert = generate_dcp_cyclic_group_qft_dihedral_coset_interference_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_adaptive_hybrid_classical_quantum_peeling_sample_complexity_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-adaptive-hybrid-classical-quantum-peeling-sample-complexity-bridge',
+        help='Native witness readout, legal separable competitors and charged erasures.',
+    )
+    p.set_defaults(func=command_dcp_adaptive_hybrid_classical_quantum_peeling_sample_complexity_bridge)
+
+
+def command_dcp_adaptive_hybrid_classical_quantum_peeling_sample_complexity_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_adaptive_hybrid_classical_quantum_peeling_sample_complexity_bridge import generate_dcp_adaptive_hybrid_classical_quantum_peeling_sample_complexity_certificate
+    cert = generate_dcp_adaptive_hybrid_classical_quantum_peeling_sample_complexity_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_bell_conjugate_pair_phase_cancellation_obstruction(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-bell-conjugate-pair-phase-cancellation-obstruction',
+        help='DCP two-copy Bell-basis / conjugate-pair measurement output law and sign-invariance obstruction.',
+    )
+    p.set_defaults(func=command_dcp_bell_conjugate_pair_phase_cancellation_obstruction)
+
+
+def command_dcp_bell_conjugate_pair_phase_cancellation_obstruction(args: argparse.Namespace) -> int:
+    from theorems.dcp_bell_conjugate_pair_phase_cancellation_obstruction import generate_dcp_bell_conjugate_pair_phase_cancellation_certificate
+    cert = generate_dcp_bell_conjugate_pair_phase_cancellation_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_coset_subspace_qft_concentration_and_leakage_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-coset-subspace-qft-concentration-and-leakage-bridge',
+        help='DCP coset-subspace H^{tensor m} concentration and non-half-period leakage bridge.',
+    )
+    p.set_defaults(func=command_dcp_coset_subspace_qft_concentration_and_leakage_bridge)
+
+
+def command_dcp_coset_subspace_qft_concentration_and_leakage_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_coset_subspace_qft_concentration_and_leakage_bridge import generate_dcp_coset_subspace_qft_concentration_and_leakage_certificate
+    cert = generate_dcp_coset_subspace_qft_concentration_and_leakage_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_twisted_convolution_pretty_good_measurement_gram_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-twisted-convolution-pretty-good-measurement-gram-bridge',
+        help='DCP twisted-convolution Pretty Good Measurement (PGM) and collision-fiber Gram spectrum bridge.',
+    )
+    p.set_defaults(func=command_dcp_twisted_convolution_pretty_good_measurement_gram_bridge)
+
+
+def command_dcp_twisted_convolution_pretty_good_measurement_gram_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_twisted_convolution_pretty_good_measurement_gram_bridge import generate_dcp_twisted_convolution_pretty_good_measurement_gram_certificate
+    cert = generate_dcp_twisted_convolution_pretty_good_measurement_gram_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_dyadic_valuation_anchor_invariance_hierarchy_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-dyadic-valuation-anchor-invariance-hierarchy-bridge',
+        help='DCP dyadic valuation and mod-2^k anchor-invariance hierarchy bridge.',
+    )
+    p.set_defaults(func=command_dcp_dyadic_valuation_anchor_invariance_hierarchy_bridge)
+
+
+def command_dcp_dyadic_valuation_anchor_invariance_hierarchy_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_dyadic_valuation_anchor_invariance_hierarchy_bridge import generate_dcp_dyadic_valuation_anchor_invariance_hierarchy_certificate
+    cert = generate_dcp_dyadic_valuation_anchor_invariance_hierarchy_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_even_sublattice_parity_blindness_and_rescaling_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-even-sublattice-parity-blindness-and-rescaling-bridge',
+        help='DCP even-sublattice parity blindness and mod-2^{t-1} rescaling bridge.',
+    )
+    p.set_defaults(func=command_dcp_even_sublattice_parity_blindness_and_rescaling_bridge)
+
+
+def command_dcp_even_sublattice_parity_blindness_and_rescaling_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_even_sublattice_parity_blindness_and_rescaling_bridge import generate_dcp_even_sublattice_parity_blindness_and_rescaling_certificate
+    cert = generate_dcp_even_sublattice_parity_blindness_and_rescaling_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_multi_packet_product_twirl_sq_dimension_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-multi-packet-product-twirl-sq-dimension-audit',
+        help='DCP multi-packet product-twirl statistical query (SQ) dimension and sign-ambiguity audit.',
+    )
+    p.set_defaults(func=command_dcp_multi_packet_product_twirl_sq_dimension_audit)
+
+
+def command_dcp_multi_packet_product_twirl_sq_dimension_audit(args: argparse.Namespace) -> int:
+    from theorems.dcp_multi_packet_product_twirl_sq_dimension_audit import generate_dcp_multi_packet_product_twirl_sq_dimension_certificate
+    cert = generate_dcp_multi_packet_product_twirl_sq_dimension_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_coherent_syndrome_uncomputation_reversible_oracle_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-coherent-syndrome-uncomputation-reversible-oracle-bridge',
+        help='Separate coherent, dephased and discarded CNOT syndromes.',
+    )
+    p.set_defaults(func=command_dcp_coherent_syndrome_uncomputation_reversible_oracle_bridge)
+
+
+def command_dcp_coherent_syndrome_uncomputation_reversible_oracle_bridge(args: argparse.Namespace) -> int:
+    from theorems.dcp_coherent_syndrome_uncomputation_reversible_oracle_bridge import generate_dcp_coherent_syndrome_uncomputation_reversible_oracle_certificate
+    cert = generate_dcp_coherent_syndrome_uncomputation_reversible_oracle_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_sieve_bucket_collision_birthday_tradeoff_audit(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-sieve-bucket-collision-birthday-tradeoff-audit',
+        help='DCP sieve bucket collision birthday tradeoff and multi-layer coherence audit.',
+    )
+    p.set_defaults(func=command_dcp_sieve_bucket_collision_birthday_tradeoff_audit)
+
+
+def command_dcp_sieve_bucket_collision_birthday_tradeoff_audit(args: argparse.Namespace) -> int:
+    from theorems.dcp_sieve_bucket_collision_birthday_tradeoff_audit import generate_dcp_sieve_bucket_collision_birthday_tradeoff_certificate
+    cert = generate_dcp_sieve_bucket_collision_birthday_tradeoff_certificate()
+    print(json.dumps(cert, indent=2, sort_keys=True, default=str))
+    return 0
+
+
+def add_dcp_adaptive_product_readout_bound(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-adaptive-product-readout-bound',
+        help='Fixed-order, outcome-adaptive native phase-readout collision audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_adaptive_product_readout_bound.main.")
+    p.set_defaults(func=command_dcp_adaptive_product_readout_bound)
+
+
+def command_dcp_adaptive_product_readout_bound(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_adaptive_product_readout_bound import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_adaptive_product_readout_bound.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_affine_cube_hierarchy(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-affine-cube-hierarchy',
+        help='Native affine-cube incidence, cube-free caps and dense-tail rank gates.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_affine_cube_hierarchy.main.")
+    p.set_defaults(func=command_dcp_affine_cube_hierarchy)
+
+
+def command_dcp_affine_cube_hierarchy(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_affine_cube_hierarchy import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_affine_cube_hierarchy.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_bell_inference_kernel(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-bell-inference-kernel',
+        help='Source-aware Bell inference geometry, SQ scope and independent readout noise.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_bell_inference_kernel.main.")
+    p.set_defaults(func=command_dcp_bell_inference_kernel)
+
+
+def command_dcp_bell_inference_kernel(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_bell_inference_kernel import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_bell_inference_kernel.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_binary_error_source_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-binary-error-source-bridge',
+        help='Hidden-marker witness reduction and binary-error Fourier source barriers.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_binary_error_source_bridge.main.")
+    p.set_defaults(func=command_dcp_binary_error_source_bridge)
+
+
+def command_dcp_binary_error_source_bridge(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_binary_error_source_bridge import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_binary_error_source_bridge.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_boolean_phase_pullback(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-boolean-phase-pullback',
+        help='Consumed phase programs for source-faithful public Boolean pullbacks.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_boolean_phase_pullback.main.")
+    p.set_defaults(func=command_dcp_boolean_phase_pullback)
+
+
+def command_dcp_boolean_phase_pullback(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_boolean_phase_pullback import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_boolean_phase_pullback.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_carry_packets(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-carry-packets',
+        help='Public parity charts and matched carry-packet Bell readout.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_carry_packets.main.")
+    p.set_defaults(func=command_dcp_carry_packets)
+
+
+def command_dcp_carry_packets(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_carry_packets import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_carry_packets.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_carry_quadratic_extension_boundary(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-carry-quadratic-extension-boundary',
+        help='Exact low-degree carry extension and its natural width obstruction.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_dcp_carry_quadratic_extension_boundary)
+
+
+def command_dcp_carry_quadratic_extension_boundary(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.dcp_carry_quadratic_extension_boundary import write_carry_quadratic_extension_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_carry_quadratic_extension_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_carry_quadratic_extension_report()
+    validation = validate_registry()
+    print('dcp_carry_quadratic_extension_boundary complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_dcp_carry_source_law(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-carry-source-law',
+        help='Exact native source law for low-label-selected q=8 carry extraction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_carry_source_law.main.")
+    p.set_defaults(func=command_dcp_carry_source_law)
+
+
+def command_dcp_carry_source_law(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_carry_source_law import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_carry_source_law.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_carry_throughput_gate(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-carry-throughput-gate',
+        help='Scoped obstruction to fixed-direction, all-outcome carry extraction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_carry_throughput_gate.main.")
+    p.set_defaults(func=command_dcp_carry_throughput_gate)
+
+
+def command_dcp_carry_throughput_gate(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_carry_throughput_gate import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_carry_throughput_gate.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_clean_source_budget(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-clean-source-budget',
+        help='Costed clean-predictor transfer and a public sine-source budget fixed point.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_clean_source_budget.main.")
+    p.set_defaults(func=command_dcp_clean_source_budget)
+
+
+def command_dcp_clean_source_budget(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_clean_source_budget import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_clean_source_budget.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_coarse_readout_information(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-coarse-readout-information',
+        help='Native linear-information readouts: mod2/width3n versus mod4/width5n.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_coarse_readout_information.main.")
+    p.set_defaults(func=command_dcp_coarse_readout_information)
+
+
+def command_dcp_coarse_readout_information(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_coarse_readout_information import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_coarse_readout_information.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_conditional_carry_features(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-conditional-carry-features',
+        help='Conditional fresh carry-bit source in compact physical Boolean features.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_conditional_carry_features.main.")
+    p.set_defaults(func=command_dcp_conditional_carry_features)
+
+
+def command_dcp_conditional_carry_features(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_conditional_carry_features import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_conditional_carry_features.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_conditional_error_frames(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-conditional-error-frames',
+        help='Conditional full-frequency error frames and a costed information-only escape.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_conditional_error_frames.main.")
+    p.set_defaults(func=command_dcp_conditional_error_frames)
+
+
+def command_dcp_conditional_error_frames(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_conditional_error_frames import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_conditional_error_frames.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_correlated_bell(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-correlated-bell',
+        help='Exact correlated Bell readout likelihoods and a restricted parity audit.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_correlated_bell.main.")
+    p.set_defaults(func=command_dcp_correlated_bell)
+
+
+def command_dcp_correlated_bell(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_correlated_bell import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_correlated_bell.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_dense_phase_transport(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-dense-phase-transport',
+        help='Dense native phase transport, sparse sign obstruction and witness reduction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_dense_phase_transport.main.")
+    p.set_defaults(func=command_dcp_dense_phase_transport)
+
+
+def command_dcp_dense_phase_transport(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_dense_phase_transport import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_dense_phase_transport.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_direct_witness_filter(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-direct-witness-filter',
+        help='Direct full-secret DCP readout from an accessible purified witness finder.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_direct_witness_filter.main.")
+    p.set_defaults(func=command_dcp_direct_witness_filter)
+
+
+def command_dcp_direct_witness_filter(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_direct_witness_filter import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_direct_witness_filter.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_fiber_accessible_information(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-fiber-accessible-information',
+        help="All-POVM information certificates from the actual fiber's fourth moment.",
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_fiber_accessible_information.main.")
+    p.set_defaults(func=command_dcp_fiber_accessible_information)
+
+
+def command_dcp_fiber_accessible_information(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_fiber_accessible_information import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_fiber_accessible_information.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_forward_sampler_swap(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-forward-sampler-swap',
+        help='Forward-only sampler/SWAP parity instrument, with its actual history kernel.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_forward_sampler_swap.main.")
+    p.set_defaults(func=command_dcp_forward_sampler_swap)
+
+
+def command_dcp_forward_sampler_swap(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_forward_sampler_swap import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_forward_sampler_swap.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_fourier_noise_decoder_bound(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-fourier-noise-decoder-bound',
+        help='Collision strong converse for measured Boolean-envelope Fourier sources.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_fourier_noise_decoder_bound.main.")
+    p.set_defaults(func=command_dcp_fourier_noise_decoder_bound)
+
+
+def command_dcp_fourier_noise_decoder_bound(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_fourier_noise_decoder_bound import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_fourier_noise_decoder_bound.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_full_bell_source_moments(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-full-bell-source-moments',
+        help='Full Bell source moments across growing moduli, not an unknown-secret decoder.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_full_bell_source_moments.main.")
+    p.set_defaults(func=command_dcp_full_bell_source_moments)
+
+
+def command_dcp_full_bell_source_moments(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_full_bell_source_moments import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_full_bell_source_moments.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_label_incidence_rank_width_no_go(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-label-incidence-rank-width-no-go',
+        help='Linear rank-width theorem for the random DCP label-bit incidence graph.',
+    )
+    p.add_argument("--no-registry", action="store_true")
+    p.set_defaults(func=command_dcp_label_incidence_rank_width_no_go)
+
+
+def command_dcp_label_incidence_rank_width_no_go(args: argparse.Namespace) -> int:
+    from qsearch import initialize_seed_registry, validate_registry
+    from theorems.dcp_label_incidence_rank_width_no_go import write_incidence_rank_width_report
+    initialize_seed_registry(overwrite=False)
+    try:
+        payload = write_incidence_rank_width_report(write_registry=not args.no_registry)
+    except TypeError:
+        payload = write_incidence_rank_width_report()
+    validation = validate_registry()
+    print('dcp_label_incidence_rank_width_no_go complete')
+    if isinstance(payload, dict):
+        print(f"Speedup claim allowed: {payload.get('claim_gate', {}).get('speedup_claim_allowed', False)}")
+    print(f"Registry valid: {validation['valid']}")
+    if validation["issues"]:
+        print(json.dumps(validation["issues"], indent=2))
+        return 1
+    return 0
+
+
+def add_dcp_lowbit_fiber_normalizer(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-lowbit-fiber-normalizer',
+        help='Reversible first-residue-bit normalization, not a growing-q decoder.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_lowbit_fiber_normalizer.main.")
+    p.set_defaults(func=command_dcp_lowbit_fiber_normalizer)
+
+
+def command_dcp_lowbit_fiber_normalizer(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_lowbit_fiber_normalizer import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_lowbit_fiber_normalizer.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_native_parity_bridge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-native-parity-bridge',
+        help='Conditional cyclic-DCP reduction through native single-bit prediction.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_native_parity_bridge.main.")
+    p.set_defaults(func=command_dcp_native_parity_bridge)
+
+
+def command_dcp_native_parity_bridge(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_native_parity_bridge import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_native_parity_bridge.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_native_parity_observables(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-native-parity-observables',
+        help='Native useful-bit measurements: weighted kernels and a scoped sparsity bound.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_native_parity_observables.main.")
+    p.set_defaults(func=command_dcp_native_parity_observables)
+
+
+def command_dcp_native_parity_observables(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_native_parity_observables import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_native_parity_observables.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_native_product_readout_bound(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-native-product-readout-bound',
+        help='Native-source collision converse for nonadaptive individual phase readout.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_native_product_readout_bound.main.")
+    p.set_defaults(func=command_dcp_native_product_readout_bound)
+
+
+def command_dcp_native_product_readout_bound(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_native_product_readout_bound import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_native_product_readout_bound.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_native_schur_expansion(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-native-schur-expansion',
+        help='Native signature obstruction to low-variation physical pivot subcodes.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_native_schur_expansion.main.")
+    p.set_defaults(func=command_dcp_native_schur_expansion)
+
+
+def command_dcp_native_schur_expansion(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_native_schur_expansion import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_native_schur_expansion.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_noisy_completion(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-noisy-completion',
+        help='Noisy known-residue completion, promise-transfer gates and candidate tests.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_noisy_completion.main.")
+    p.set_defaults(func=command_dcp_noisy_completion)
+
+
+def command_dcp_noisy_completion(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_noisy_completion import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_noisy_completion.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_partial_witness_readout(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-partial-witness-readout',
+        help='Seeded partial-witness filtering and direct native vector phase readout.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_partial_witness_readout.main.")
+    p.set_defaults(func=command_dcp_partial_witness_readout)
+
+
+def command_dcp_partial_witness_readout(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_partial_witness_readout import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_partial_witness_readout.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_path_code_fusion(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-path-code-fusion',
+        help='Exact native DCP path-code instrument and measured-fusion comparator.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_path_code_fusion.main.")
+    p.set_defaults(func=command_dcp_path_code_fusion)
+
+
+def command_dcp_path_code_fusion(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_path_code_fusion import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_path_code_fusion.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_pgm_failure_readout(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-pgm-failure-readout',
+        help='All-record comparison-readout reduction and projector-processor hybrid gate.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_pgm_failure_readout.main.")
+    p.set_defaults(func=command_dcp_pgm_failure_readout)
+
+
+def command_dcp_pgm_failure_readout(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_pgm_failure_readout import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_pgm_failure_readout.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_pgm_projected_encoding(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-pgm-projected-encoding',
+        help='Native comparison encoding and its scoped polynomial-normalization gate.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_pgm_projected_encoding.main.")
+    p.set_defaults(func=command_dcp_pgm_projected_encoding)
+
+
+def command_dcp_pgm_projected_encoding(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_pgm_projected_encoding import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_pgm_projected_encoding.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_physical_phase_noise(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-physical-phase-noise',
+        help='Physical Z-mask transport and source-aware Bell dephasing certificates.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_physical_phase_noise.main.")
+    p.set_defaults(func=command_dcp_physical_phase_noise)
+
+
+def command_dcp_physical_phase_noise(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_physical_phase_noise import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_physical_phase_noise.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_pivot_span_obstructions(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-pivot-span-obstructions',
+        help='Full binary carry-polar operators and scoped fixed-pivot-span obstructions.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_pivot_span_obstructions.main.")
+    p.set_defaults(func=command_dcp_pivot_span_obstructions)
+
+
+def command_dcp_pivot_span_obstructions(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_pivot_span_obstructions import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_pivot_span_obstructions.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_prelabel_fault_gauge(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-prelabel-fault-gauge',
+        help='Prelabel basis-fault gauge and exact native correlated-fault Bell moments.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_prelabel_fault_gauge.main.")
+    p.set_defaults(func=command_dcp_prelabel_fault_gauge)
+
+
+def command_dcp_prelabel_fault_gauge(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_prelabel_fault_gauge import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_prelabel_fault_gauge.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_projective_code_admission(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-projective-code-admission',
+        help='Projective-code measurements on native DCP: target and baseline admission.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_projective_code_admission.main.")
+    p.set_defaults(func=command_dcp_projective_code_admission)
+
+
+def command_dcp_projective_code_admission(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_projective_code_admission import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_projective_code_admission.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_quadratic_fiber_coordinates(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-quadratic-fiber-coordinates',
+        help='Exact Clifford compression and structured quadratic coordinates for mod4 fibers.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_quadratic_fiber_coordinates.main.")
+    p.set_defaults(func=command_dcp_quadratic_fiber_coordinates)
+
+
+def command_dcp_quadratic_fiber_coordinates(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_quadratic_fiber_coordinates import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_quadratic_fiber_coordinates.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_relation_walk_stationarity(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-relation-walk-stationarity',
+        help='Actual signed-relation swaps and a scoped native fiber-walk falsifier.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_relation_walk_stationarity.main.")
+    p.set_defaults(func=command_dcp_relation_walk_stationarity)
+
+
+def command_dcp_relation_walk_stationarity(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_relation_walk_stationarity import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_relation_walk_stationarity.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_subset_sum_terminal_catalogue(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-subset-sum-terminal-catalogue',
+        help='Terminal-lattice certificates for density-one subset-sum moments.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_subset_sum_terminal_catalogue.main.")
+    p.set_defaults(func=command_dcp_subset_sum_terminal_catalogue)
+
+
+def command_dcp_subset_sum_terminal_catalogue(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_subset_sum_terminal_catalogue import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_subset_sum_terminal_catalogue.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_systematic_source_transport(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-systematic-source-transport',
+        help='Low-selected systematic native label transport with fixed-secret covariance.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_systematic_source_transport.main.")
+    p.set_defaults(func=command_dcp_systematic_source_transport)
+
+
+def command_dcp_systematic_source_transport(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_systematic_source_transport import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_systematic_source_transport.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_terminal_affine_fibers(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-terminal-affine-fibers',
+        help='Native terminal-fiber affine-plane and fixed-tail-compression gates.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_terminal_affine_fibers.main.")
+    p.set_defaults(func=command_dcp_terminal_affine_fibers)
+
+
+def command_dcp_terminal_affine_fibers(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_terminal_affine_fibers import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_terminal_affine_fibers.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
+
+def add_dcp_weighted_fiber_moment_search(subparsers) -> None:
+    p = subparsers.add_parser(
+        'dcp-weighted-fiber-moment-search',
+        help='Paid native-fiber enumeration and exact witnesses to weighted moment bounds.',
+    )
+    p.add_argument("extra_args", nargs=argparse.REMAINDER, help="Arguments forwarded to theorems.dcp_weighted_fiber_moment_search.main.")
+    p.set_defaults(func=command_dcp_weighted_fiber_moment_search)
+
+
+def command_dcp_weighted_fiber_moment_search(args: argparse.Namespace) -> int:
+    import sys as _sys
+    from theorems.dcp_weighted_fiber_moment_search import main as _mod_main
+    _old_argv = _sys.argv
+    _sys.argv = ['theorems/dcp_weighted_fiber_moment_search.py', *list(args.extra_args)]
+    try:
+        rc = _mod_main()
+    except SystemExit as exc:
+        return 0 if exc.code in (None, 0) else (exc.code if isinstance(exc.code, int) else 1)
+    finally:
+        _sys.argv = _old_argv
+    return 0 if rc is None else int(rc)
+
